@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /regalweise-promo.html
+
+Sitemap: https://regalweiseconsulting.in/sitemap.xml
