@@ -71,7 +71,7 @@ def head(title, desc, url, image, kind="website", extra=""):
 
 def nav(active):
     a = lambda n: ' class="active"' if n == active else ""
-    return f'''<nav><a class="logo" href="index.html"><img src="logo.jpg" alt="RegalWeise Consulting"></a>
+    return f'''<nav><a class="logo" href="index.html"><img src="logo-dark.png" alt="RegalWeise Consulting"></a>
 <div class="nav-links"><a href="index.html"{a("blog")}>Blog</a><a href="consulting.html">Consulting</a>
 <a href="consulting.html#contact">Contact</a><a class="nav-cta" href="{WA}" target="_blank" rel="noopener">💬 Talk to Us</a></div></nav>'''
 
