@@ -41,10 +41,10 @@ def draw(path, title, eyebrow):
     y = 160
     for ln in lines[:4]:
         d.text((80, y), ln, font=f, fill=(255, 255, 255)); y += int(size * 1.28)
-    logo = Image.open(os.path.join(HERE, "logo.jpg")).convert("RGB")
-    lh = 64; logo = logo.resize((int(logo.width * lh / logo.height), lh))
-    pad = Image.new("RGB", (logo.width + 12, lh + 12), (255, 255, 255)); pad.paste(logo, (6, 6))
-    img.paste(pad, (80, H - 120))
+    logo = Image.open(os.path.join(HERE, "logo-horizontal.png")).convert("RGBA")
+    lh = 64; logo = logo.resize((int(logo.width * lh / logo.height), lh), Image.LANCZOS)
+    pad = Image.new("RGBA", (logo.width + 20, lh + 16), (251, 247, 238, 255)); pad.alpha_composite(logo, (10, 8))
+    img.paste(pad.convert("RGB"), (80, H - 136))
     d.text((W - 80, H - 76), "regalweiseconsulting.in", font=ImageFont.truetype(SANS_R, 26),
            fill=(200, 205, 215), anchor="rs")
     os.makedirs(os.path.dirname(path), exist_ok=True)

@@ -5,7 +5,7 @@ html{scroll-behavior:smooth}
 body{font-family:'DM Sans',sans-serif;background:var(--white);color:var(--navy);-webkit-font-smoothing:antialiased;line-height:1.6}
 a{text-decoration:none;color:inherit}img{max-width:100%;display:block}ul{list-style:none}
 nav{position:sticky;top:0;z-index:50;background:rgba(12,26,58,.97);backdrop-filter:blur(12px);height:68px;padding:0 5%;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 30px rgba(0,0,0,.25)}
-.logo{display:flex;align-items:center;gap:12px}.logo img{height:58px;width:auto;background:#FBF7EE;padding:4px 9px;border-radius:10px;box-shadow:0 0 0 1px rgba(201,146,42,.55),0 4px 16px rgba(0,0,0,.25)}
+.logo{display:flex;align-items:center;gap:12px}.logo img{height:52px;width:auto;background:#FBF7EE;padding:6px 14px;border-radius:10px;box-shadow:0 0 0 1px rgba(201,146,42,.55),0 4px 16px rgba(0,0,0,.25)}
 .nav-links{display:flex;align-items:center;gap:30px}
 .nav-links a{font-size:13px;letter-spacing:1.5px;text-transform:uppercase;font-weight:500;color:rgba(255,255,255,.85);padding-bottom:4px;border-bottom:1px solid transparent}
 .nav-links a:hover,.nav-links a.active{color:var(--gold-light);border-color:var(--gold-light)}

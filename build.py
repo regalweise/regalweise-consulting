@@ -53,7 +53,7 @@ for p in posts:
     p["seo_title"], p["desc"] = SEO.get(p["slug"], (p["title"], desc_of(p["body"])))
     p["card_desc"] = desc_of(p["body"])
 
-LOGO = f"{SITE}/logo.jpg"
+LOGO = f"{SITE}/logo.png"
 ORG = {"@type": "Organization", "@id": f"{SITE}/#org", "name": "RegalWeise Consulting", "url": f"{SITE}/",
        "logo": LOGO, "email": "sanjayashok@consultant.com"}
 
@@ -66,12 +66,12 @@ def head(title, desc, url, image, kind="website", extra=""):
 <meta property="og:title" content="{t}"><meta property="og:description" content="{d}"><meta property="og:url" content="{SITE}{url}"><meta property="og:type" content="{kind}"><meta property="og:site_name" content="RegalWeise Consulting"><meta property="og:locale" content="en_GB">
 <meta property="og:image" content="{image}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{t}">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{t}"><meta name="twitter:description" content="{d}"><meta name="twitter:image" content="{image}">
-<link rel="icon" href="logo.jpg"><link rel="alternate" type="application/rss+xml" title="RegalWeise Insights" href="{SITE}/feed.xml">{extra}
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon.png" type="image/png"><link rel="apple-touch-icon" href="favicon.png"><link rel="alternate" type="application/rss+xml" title="RegalWeise Insights" href="{SITE}/feed.xml">{extra}
 {FONTS}<link rel="stylesheet" href="site.css"></head><body>'''
 
 def nav(active):
     a = lambda n: ' class="active"' if n == active else ""
-    return f'''<nav><a class="logo" href="index.html"><img src="logo-color.png" alt="RegalWeise Consulting"></a>
+    return f'''<nav><a class="logo" href="index.html"><img src="logo-horizontal.svg" alt="RegalWeise Consulting"></a>
 <div class="nav-links"><a href="index.html"{a("blog")}>Blog</a><a href="consulting.html">Consulting</a>
 <a href="consulting.html#contact">Contact</a><a class="nav-cta" href="{WA}" target="_blank" rel="noopener">💬 Talk to Us</a></div></nav>'''
 
@@ -229,7 +229,7 @@ def sub_page(kind, key, d, url, seo_title, related_svc, post_slugs, faqs):
                {"@type": "ListItem", "position": 3, "name": d["title"], "item": f"{SITE}{url}"}]},
              {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": strip(a).strip()}} for q, a in faqs]}]
     page = head(seo_title + " | RegalWeise", desc, url, img, extra=ld({"@context": "https://schema.org", "@graph": graph}))
-    page = page.replace('href="logo.jpg"', f'href="{pre}logo.jpg"').replace('href="site.css"', f'href="{pre}site.css"')
+    page = page.replace('href="favicon.svg"', f'href="{pre}favicon.svg"').replace('href="favicon.png"', f'href="{pre}favicon.png"').replace('href="site.css"', f'href="{pre}site.css"')
     tags = "".join(f"<span>{html.escape(t)}</span>" for t in (d.get("tags") or d.get("services") or []))
     outs = "".join(f'<div class="outcome"><b>{o["icon"]}</b>{html.escape(o["text"])}</div>' for o in d["outcomes"])
     relhead = "Industries we serve" if kind == "svc" else "Relevant services"
@@ -304,7 +304,7 @@ open("index.html", "w", encoding="utf-8").write(_home.replace("</main>", "</main
 # ---- 404 page ----
 nf = head("Page not found | RegalWeise", "The page you were looking for has moved. Browse RegalWeise insights and consulting services.", "/404.html", f"{SITE}/og/default.png")
 nf = nf.replace('<meta name="robots" content="index, follow, max-image-preview:large">', '<meta name="robots" content="noindex">')
-nf = nf.replace('href="site.css"', 'href="/site.css"').replace('href="logo.jpg"', 'href="/logo.jpg"')
+nf = nf.replace('href="site.css"', 'href="/site.css"').replace('href="favicon.svg"', 'href="/favicon.svg"').replace('href="favicon.png"', 'href="/favicon.png"')
 nf += sub_nav("/") + '''<header class="hero"><div class="eyebrow">404</div><h1>This page has <em>moved</em></h1>
 <p>Try the latest insights or our consulting services.</p></header><main class="wrap"><div class="grid">''' + "".join(card(p_).replace('href="', 'href="/') for p_ in posts[:3]) + '''</div></main>''' + band().replace('href="', 'href="/') + footer().replace('href="', 'href="/') + "</body></html>"
 open("404.html", "w", encoding="utf-8").write(nf)
