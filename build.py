@@ -63,7 +63,7 @@ def head(title, desc, url, image, kind="website", extra=""):
     t, d = html.escape(title, True), html.escape(desc, True)
     return f'''<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{t}</title><meta name="description" content="{d}"><link rel="canonical" href="{SITE}{url}"><meta name="robots" content="index, follow, max-image-preview:large">
-<meta property="og:title" content="{t}"><meta property="og:description" content="{d}"><meta property="og:url" content="{SITE}{url}"><meta property="og:type" content="{kind}"><meta property="og:site_name" content="RegalWeise Consulting"><meta property="og:locale" content="en_IN">
+<meta property="og:title" content="{t}"><meta property="og:description" content="{d}"><meta property="og:url" content="{SITE}{url}"><meta property="og:type" content="{kind}"><meta property="og:site_name" content="RegalWeise Consulting"><meta property="og:locale" content="en_GB">
 <meta property="og:image" content="{image}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{t}">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{t}"><meta name="twitter:description" content="{d}"><meta name="twitter:image" content="{image}">
 <link rel="icon" href="logo.jpg"><link rel="alternate" type="application/rss+xml" title="RegalWeise Insights" href="{SITE}/feed.xml">{extra}
@@ -105,15 +105,15 @@ except (ImportError, OSError) as e:
 cats = sorted({p["cat"] for p in posts})
 chips = '<button class="chip on" data-f="All">All</button>' + "".join(f'<button class="chip" data-f="{c}">{c}</button>' for c in cats)
 home_ld = ld({"@context": "https://schema.org", "@graph": [ORG,
-    {"@type": "WebSite", "@id": f"{SITE}/#site", "url": f"{SITE}/", "name": "RegalWeise Consulting", "publisher": {"@id": f"{SITE}/#org"}, "inLanguage": "en-IN"},
+    {"@type": "WebSite", "@id": f"{SITE}/#site", "url": f"{SITE}/", "name": "RegalWeise Consulting", "publisher": {"@id": f"{SITE}/#org"}, "inLanguage": "en"},
     {"@type": "Blog", "url": f"{SITE}/", "name": "RegalWeise Insights", "publisher": {"@id": f"{SITE}/#org"},
      "blogPost": [{"@type": "BlogPosting", "headline": p["title"], "url": f"{SITE}/{p['slug']}.html", "datePublished": p["date"]} for p in posts]}]})
 home = head("RegalWeise Insights — Banking, Digital Assets & Agentic AI",
-  "Practitioner insights on banking architecture, payments, stablecoins, DLT, digital assets, ServiceNow and agentic AI from RegalWeise Consulting.",
+  "Practitioner insights on banking, payments, stablecoins, tokenization, digital assets and agentic AI for financial institutions in the Middle East, UK, Europe, US and Asia.",
   "/", f"{SITE}/og/default.png", extra=home_ld)
 home += nav("blog") + f'''<header class="hero"><div class="eyebrow">The RegalWeise Blog</div>
 <h1>Insights on <em>Banking, Digital Assets</em> &amp; Agentic AI</h1>
-<p>Practitioner-written perspectives on stablecoins, DLT, tokenization, ServiceNow, payments, risk and compliance — for people transforming financial services.</p></header>
+<p>Practitioner-written perspectives on stablecoins, DLT, tokenization, ServiceNow, payments, risk and compliance — for people transforming financial services across the Middle East, the UK, Europe, the US and Southeast Asia.</p></header>
 <main class="wrap"><div class="filters">{chips}</div><div class="grid" id="grid">
 {card(posts[0], True)}{"".join(card(p) for p in posts[1:])}</div></main>
 {band()}{footer()}
@@ -129,7 +129,7 @@ for p in posts:
     art = {"@context": "https://schema.org", "@graph": [
         {"@type": "BlogPosting", "headline": p["title"][:110], "description": p["desc"], "image": img,
          "datePublished": p["date"], "dateModified": p.get("updated") or p["date"],
-         "articleSection": p["cat"], "inLanguage": "en-IN", "wordCount": len(strip(p["body"]).split()),
+         "articleSection": p["cat"], "inLanguage": "en", "wordCount": len(strip(p["body"]).split()),
          "author": {"@id": f"{SITE}/#org"}, "publisher": ORG, "mainEntityOfPage": f"{SITE}{url}"},
         {"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Insights", "item": f"{SITE}/"},
@@ -221,7 +221,7 @@ def sub_page(kind, key, d, url, seo_title, related_svc, post_slugs, faqs):
     desc = clip(d["sub"])
     hub = ("Services", f"{SITE}/consulting.html#services") if kind == "svc" else ("Industries", f"{SITE}/consulting.html#industries")
     graph = [{"@type": "Service", "name": d["title"], "serviceType": d["title"], "description": strip(d["sub"]).strip(),
-              "provider": {"@id": f"{SITE}/#org"}, "areaServed": ["India", "Worldwide"], "url": f"{SITE}{url}", "image": img},
+              "provider": {"@id": f"{SITE}/#org"}, "areaServed": ["Middle East", "North Africa", "United States", "United Kingdom", "European Union", "Southeast Asia", "India"], "url": f"{SITE}{url}", "image": img},
              ORG,
              {"@type": "BreadcrumbList", "itemListElement": [
                {"@type": "ListItem", "position": 1, "name": "Consulting", "item": f"{SITE}/consulting.html"},
@@ -268,7 +268,7 @@ for k, d in CD["services"].items():
              "The engagement covers " + andjoin(dl) + ". Each piece can be taken on its own or as one programme." if dl else strip(d["sub"])),
             (f"What outcomes can a bank expect from {d['title'].lower()}?", "; ".join(o["text"] for o in d["outcomes"]) + "."),
             ("Which kinds of institutions do you work with on this?",
-             "We apply this service across " + andjoin(CD["industries"][i]["title"] for i in ind_of_svc[k]) + ", in India and internationally.")]
+             "We apply this service across " + andjoin(CD["industries"][i]["title"] for i in ind_of_svc[k]) + ", for clients across the Middle East, the UK, Europe, the US and Southeast Asia.")]
     rel = [(f"industries/{IND_SLUG[i]}.html", CD["industries"][i]["title"]) for i in ind_of_svc[k]]
     sub_page("svc", k, d, url, SVC_SEO[k], rel, SVC_POSTS[k], faqs)
 for k, d in CD["industries"].items():
@@ -317,7 +317,7 @@ open("sitemap.xml", "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset 
   "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{d}</lastmod><priority>{pr}</priority></url>\n" for u, d, pr in entries) + "</urlset>\n")
 def rfc(d): y, m = d.split("-")[:2]; return datetime(int(y), int(m), 1).strftime("%a, %d %b %Y 00:00:00 +0530")
 open("feed.xml", "w", encoding="utf-8").write('<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel>'
-  f"<title>RegalWeise Insights</title><link>{SITE}/</link><description>Practitioner insights on banking, digital assets and agentic AI.</description><language>en-in</language>" +
+  f"<title>RegalWeise Insights</title><link>{SITE}/</link><description>Practitioner insights on banking, digital assets and agentic AI.</description><language>en</language>" +
   "".join(f"<item><title>{html.escape(p['title'])}</title><link>{SITE}/{p['slug']}.html</link><guid>{SITE}/{p['slug']}.html</guid><pubDate>{rfc(p['date'])}</pubDate><description>{html.escape(p['desc'])}</description></item>" for p in posts)
   + "</channel></rss>\n")
 open("robots.txt", "w").write(f"User-agent: *\nAllow: /\nDisallow: /regalweise-promo.html\n\nSitemap: {SITE}/sitemap.xml\n")
