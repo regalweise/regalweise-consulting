@@ -81,8 +81,8 @@ def footer():
 
 def band():
     return '''<div class="band"><div class="eyebrow">RegalWeise Consulting</div><h2>Need Help Putting This Into <em>Practice</em>?</h2>
-<p>Our consulting practice supports banks and financial institutions on architecture, payments, risk, digital assets and agentic AI.</p>
-<a class="btn" href="consulting.html">Explore Consulting</a></div>'''
+<p>From a focused expert review to an advisory sprint or ongoing programme support, we help banks and financial institutions on architecture, payments, risk, digital assets and agentic AI.</p>
+<a class="btn" href="consulting.html#engagements">See How We Engage</a></div>'''
 
 def card(p, feature=False):
     return f'''<a class="card{" feature" if feature else ""}" data-cat="{html.escape(p["cat"],True)}" href="{p["slug"]}.html">
@@ -243,7 +243,7 @@ def sub_page(kind, key, d, url, seo_title, related_svc, post_slugs, faqs):
 <h2 class="svc-h2">Outcomes we work towards</h2><div class="outcomes">{outs}</div>
 <h2 class="svc-h2">{relhead}</h2><div class="tagrow">{rel}</div>
 <h2 class="svc-h2">Frequently asked questions</h2>{faq_html}
-<div class="cta-inline">Discuss your {html.escape(d["title"])} priorities with us: <a href="{WA}" target="_blank" rel="noopener">message on WhatsApp</a> or <a href="{pre}consulting.html#contact">send an enquiry</a>.</div></article>
+<div class="cta-inline">Available as an <a href="{pre}consulting.html#engagements">expert review, advisory sprint or ongoing programme support</a>. Discuss your {html.escape(d["title"])} priorities: <a href="{pre}consulting.html#contact">send an enquiry</a> or <a href="{WA}" target="_blank" rel="noopener">message on WhatsApp</a>.</div></article>
 <section class="related"><h3>Related insights</h3><div class="grid">{cards}</div></section>
 {band().replace('href="', f'href="{pre}')}{footer().replace('href="', f'href="{pre}')}</body></html>'''
     os.makedirs(os.path.dirname(url.lstrip("/")), exist_ok=True)

@@ -1973,6 +1973,22 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeModal
 </section>
 
 <!-- Contact -->
+<section id="engagements" style="background:var(--white);padding:110px 8% 90px">
+  <div style="max-width:1400px;margin:0 auto">
+    <div class="section-eyebrow dark">How We Engage</div>
+    <h2 class="section-title" style="color:var(--navy)">Flexible <em>Engagement</em> Formats</h2>
+    <div class="divider-gold"></div>
+    <p style="color:var(--text-mid);max-width:720px;line-height:1.85;margin:4px 0 40px">Not every challenge needs a long programme. We work in focused formats sized to the problem, so you get senior expertise exactly where it adds value.</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px">
+      <div style="border:1px solid rgba(12,26,58,.12);padding:30px 26px"><div style="font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);font-weight:600">1 to 2 weeks</div><h3 style="font-family:'Cormorant Garamond',serif;font-size:1.6rem;color:var(--navy);margin:10px 0">Expert Review</h3><p style="color:var(--text-mid);line-height:1.75;font-size:.95rem">An independent assessment of an architecture, ISO 20022 readiness, IFRS 9 models, KYC processes or an AI use case, with clear findings and a prioritised roadmap.</p></div>
+      <div style="border:1px solid rgba(12,26,58,.12);padding:30px 26px"><div style="font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);font-weight:600">2 to 6 weeks</div><h3 style="font-family:'Cormorant Garamond',serif;font-size:1.6rem;color:var(--navy);margin:10px 0">Advisory Sprint</h3><p style="color:var(--text-mid);line-height:1.75;font-size:.95rem">Focused design or strategy work on one question, such as a target architecture, a stablecoin or tokenization position, a vendor selection or a regulatory response.</p></div>
+      <div style="border:1px solid rgba(12,26,58,.12);padding:30px 26px"><div style="font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);font-weight:600">Flexible, ongoing</div><h3 style="font-family:'Cormorant Garamond',serif;font-size:1.6rem;color:var(--navy);margin:10px 0">Programme Support</h3><p style="color:var(--text-mid);line-height:1.75;font-size:.95rem">Subject-matter expertise alongside your team on a live programme: design authority, quality assurance, requirements and vendor oversight.</p></div>
+      <div style="border:1px solid rgba(12,26,58,.12);padding:30px 26px"><div style="font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);font-weight:600">Half day to 1 day</div><h3 style="font-family:'Cormorant Garamond',serif;font-size:1.6rem;color:var(--navy);margin:10px 0">Workshops &amp; Briefings</h3><p style="color:var(--text-mid);line-height:1.75;font-size:.95rem">Executive and team sessions on stablecoins, CBDC, tokenization, ISO 20022 or agentic AI, tailored to your institution and its regulators.</p></div>
+    </div>
+    <p style="margin-top:34px"><a href="#contact" class="btn-primary" style="display:inline-block;padding:15px 34px">Discuss Your Requirement</a></p>
+  </div>
+</section>
+
 <section id="contact" style="background:var(--off-white);padding:0 8% 60px">
   <div class="contact-inner reveal">
     <div class="contact-left">
@@ -1985,7 +2001,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeModal
       <div style="margin-top:40px;display:flex;flex-direction:column;gap:16px">
         <div style="display:flex;align-items:center;gap:14px">
           <div style="width:36px;height:36px;border:1px solid rgba(201,146,42,.3);display:flex;align-items:center;justify-content:center;font-size:16px">📧</div>
-          <span style="color:rgba(255,255,255,.6);font-size:.95rem">sanjayashok@consultant.com</span>
+          <a href="mailto:sanjayashok@consultant.com" style="color:rgba(255,255,255,.75);font-size:.95rem">sanjayashok@consultant.com</a>
         </div>
         
       </div>
@@ -2018,6 +2034,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeModal
         <button class="btn-primary" style="align-self:flex-start;padding:16px 40px" onclick="handleSubmit(event)">
           Submit Enquiry
         </button>
+        <p id="form-note" style="font-size:.9rem;line-height:1.7;color:var(--text-mid);margin-top:4px">We reply within two working days. Prefer chat? <a id="form-wa" href="https://wa.me/919380237423" target="_blank" rel="noopener" style="color:var(--gold)">Message us on WhatsApp</a>.</p>
       </div>
     </div>
   </div>
@@ -2173,13 +2190,20 @@ resize(); initParticles(); drawNetwork();
 /* ── Form Handler ───────────────────────────────────── */
 function handleSubmit(e) {
   e.preventDefault();
-  const btn = e.target;
-  btn.textContent = '✓ Enquiry Submitted';
-  btn.style.background = 'linear-gradient(135deg,#2d6a4f,#40916c)';
-  setTimeout(() => {
-    btn.textContent = 'Submit Enquiry';
-    btn.style.background = '';
-  }, 3500);
+  const f = document.querySelector('.contact-form');
+  const v = sel => (f.querySelector(sel) || {}).value || '';
+  const name = v('input[type=text]'), email = v('input[type=email]');
+  const org = (f.querySelectorAll('input[type=text]')[1] || {}).value || '';
+  const area = v('select'), msg = v('textarea');
+  const note = document.getElementById('form-note');
+  if (!name.trim() || !email.trim() || !msg.trim()) {
+    note.textContent = 'Please add your name, work email and a short description.'; return;
+  }
+  const body = `Name: ${name}\nEmail: ${email}\nOrganisation: ${org}\nArea of interest: ${area}\n\n${msg}`;
+  const subject = `Enquiry: ${area || 'Consulting'}${org ? ' - ' + org : ''}`;
+  window.location.href = 'mailto:sanjayashok@consultant.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+  const wa = 'https://wa.me/919380237423?text=' + encodeURIComponent(subject + '\n\n' + body);
+  note.innerHTML = 'Your email app should open with the enquiry ready to send. If it does not, <a id="form-wa" href="' + wa + '" target="_blank" rel="noopener" style="color:var(--gold)">send it on WhatsApp</a> instead.';
 }
 
 /* ── Active Nav Link Highlight ──────────────────────── */
