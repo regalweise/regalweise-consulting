@@ -8,6 +8,7 @@ import cairosvg
 
 NAVY, NAVY2 = "#1B2442", "#243058"
 GOLD, GOLD_L, GOLD_D = "#D9A23A", "#F0C766", "#B9822A"
+GOLD_TXT = "#A06A14"  # darker gold for the small CONSULTING lettering, readable at small sizes
 WHITE = "#FFFFFF"
 OUT = sys.argv[1] if len(sys.argv) > 1 else "."
 
@@ -133,9 +134,9 @@ def wordmark(cx, y):
     big = "/home/claude/fonts/cinzel700.ttf"
     # "RegalWeise": Cinzel's lowercase are small capitals, matching the original lettering
     d, w = text_path("RegalWeise", big, 70, cx, y, tracking=1)
-    d2, w2 = text_path("CONSULTING", "/home/claude/fonts/cinzel500.ttf", 20, cx, y + 40, tracking=7)
+    d2, w2 = text_path("CONSULTING", "/home/claude/fonts/cinzel700.ttf", 22, cx, y + 40, tracking=7)
     line = (f'<path d="M{cx - w2/2 - 70:.1f},{y + 33} h52 M{cx + w2/2 + 18:.1f},{y + 33} h52" stroke="{GOLD}" stroke-width="2"/>')
-    return f'<path d="{d}" fill="{NAVY}"/><path d="{d2}" fill="{GOLD}"/>{line}', w
+    return f'<path d="{d}" fill="{NAVY}"/><path d="{d2}" fill="{GOLD_TXT}"/>{line}', w
 
 def tight_viewbox(inner, vb):
     """Render once and return a viewBox hugging the drawn pixels (2 px margin)."""
@@ -163,10 +164,10 @@ def build():
     # horizontal lockup: emblem left, two-line name right
     H = 200; k = H / eh
     d1, w1 = text_path("RegalWeise", "/home/claude/fonts/cinzel700.ttf", 84, 0, 0, tracking=1, anchor="start")
-    d2, w2 = text_path("CONSULTING", "/home/claude/fonts/cinzel500.ttf", 26, 0, 0, tracking=11, anchor="start")
+    d2, w2 = text_path("CONSULTING", "/home/claude/fonts/cinzel700.ttf", 30, 0, 0, tracking=10, anchor="start")
     tx = ew * k + 26
     name = (f'<g transform="translate({tx:.1f},112)"><path d="{d1}" fill="{NAVY}"/></g>'
-            f'<g transform="translate({tx + (w1 - w2)/2:.1f},160)"><path d="{d2}" fill="{GOLD}"/></g>'
+            f'<g transform="translate({tx + (w1 - w2)/2:.1f},164)"><path d="{d2}" fill="{GOLD_TXT}"/></g>'
             f'<path d="M{tx:.1f},151 h{(w1 - w2)/2 - 14:.1f} M{tx + (w1 + w2)/2 + 14:.1f},151 h{(w1 - w2)/2 - 14:.1f}" stroke="{GOLD}" stroke-width="2.4"/>')
     hor_inner = f'<g transform="scale({k:.4f}) translate({-ex:.1f},{-ey:.1f})">{emb}</g>{name}'
     hw = tx + w1 + 6
