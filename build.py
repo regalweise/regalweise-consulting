@@ -9,6 +9,7 @@ from datetime import datetime
 sys.path.insert(0, os.path.dirname(__file__))
 from articles_new import NEW
 from seo_meta import SEO
+from articles_long import LONG  # long-form rewrites keyed by slug
 
 SITE = "https://regalweiseconsulting.in"
 WA = "https://wa.me/919380237423"
@@ -43,6 +44,7 @@ for n in NEW:
         b += f'<h2 class="art-h2">{h}</h2><p class="art-p">{p}</p><ul class="art-list">' + "".join(f"<li>{x}</li>" for x in bl) + "</ul>"
     b += f'<div class="art-conclusion"><h4>{n["end"][0]}</h4><p>{n["end"][1]}</p></div>'
     if n.get("body"): b = n["body"]  # optional full HTML body for long-form posts
+    if n["slug"] in LONG: b = LONG[n["slug"]]["body"]; n = dict(n, updated=LONG[n["slug"]]["updated"])
     posts.append(dict(slug=n["slug"], cat=n["cat"], emoji=n["emoji"], date=n["date"], title=n["title"], body=b,
                       updated=n.get("updated")))
 posts.sort(key=lambda p: p["date"], reverse=True)
@@ -289,6 +291,15 @@ for p_ in posts:
            f'<a href="services/{SVC_SLUG[k]}.html">{html.escape(CD["services"][k]["title"])}</a>. '
            f'See how we help banks put this into practice.</div></div>')
     open(f, "w", encoding="utf-8").write(t.replace('<section class="related">', box + '<section class="related">', 1))
+
+# blog home: crawlable links to every service and industry page
+_links = "".join(f'<a href="services/{SVC_SLUG[k]}.html">{html.escape(d["title"])}</a>' for k, d in CD["services"].items())
+_ilinks = "".join(f'<a href="industries/{IND_SLUG[k]}.html">{html.escape(d["title"])}</a>' for k, d in CD["industries"].items())
+_home = open("index.html", encoding="utf-8").read()
+_sec = (f'<section class="wrap" style="padding-bottom:50px"><div class="eyebrow">RegalWeise Consulting</div>'
+        f'<h2 style="font-family:Cormorant Garamond,serif;font-size:2rem;margin-bottom:12px">Consulting services</h2><div class="tagrow">{_links}</div>'
+        f'<h2 style="font-family:Cormorant Garamond,serif;font-size:2rem;margin:26px 0 12px">Industries we serve</h2><div class="tagrow">{_ilinks}</div></section>')
+open("index.html", "w", encoding="utf-8").write(_home.replace("</main>", "</main>" + _sec, 1))
 
 # ---- 404 page ----
 nf = head("Page not found | RegalWeise", "The page you were looking for has moved. Browse RegalWeise insights and consulting services.", "/404.html", f"{SITE}/og/default.png")

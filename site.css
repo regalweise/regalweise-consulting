@@ -75,3 +75,12 @@ footer a:hover{color:var(--gold-light)}footer .links{display:flex;gap:24px}
 .outcome{border:1px solid rgba(12,26,58,.1);padding:18px 18px 16px;font-size:.95rem;line-height:1.6;color:var(--navy)}.outcome b{display:block;font-size:1.5rem;margin-bottom:8px}
 .faq-q{font-family:'DM Sans',sans-serif;font-size:1.08rem;font-weight:600;color:var(--navy);margin:26px 0 8px}.faq-a{color:#3a4455;line-height:1.85;margin:0}
 .cta-inline{margin:34px 0 6px;padding:26px 28px;background:var(--navy);color:#fff}.cta-inline a{color:var(--gold-light);font-weight:600}
+/* Long-form article extras */
+.art-table{width:100%;border-collapse:collapse;margin:18px 0 26px;font-size:.95rem}
+.art-table th,.art-table td{border:1px solid rgba(12,26,58,.14);padding:10px 12px;text-align:left;vertical-align:top;line-height:1.55}
+.art-table th{background:var(--navy);color:#fff;font-weight:600}
+.art-keys{background:var(--off-white);border-left:3px solid var(--gold);padding:18px 24px;margin:0 0 26px}
+.art-keys h3{font-size:.8rem;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold);margin:0 0 10px}
+.art-keys li{list-style:disc;margin-left:18px;line-height:1.7;color:var(--navy)}
+.art-sources{font-size:.9rem;color:var(--text-mid)}.art-sources li{list-style:disc;margin:0 0 6px 18px}.art-sources a{color:var(--gold);text-decoration:underline}
+@media(max-width:700px){.art-table{display:block;overflow-x:auto}}

@@ -1,0 +1,361 @@
+# Long-form versions of the digital-asset, DLT and ServiceNow articles (rewritten December 2026).
+# build.py uses LONG[slug]["body"] in place of the short body from articles_new.py.
+# Facts were checked against the linked sources in December 2026; re-check before each update.
+
+def lead(t): return f'<p class="art-lead">{t}</p><div class="art-divider"></div>'
+def keys(*xs): return '<div class="art-keys"><h3>Key takeaways</h3><ul>' + "".join(f"<li>{x}</li>" for x in xs) + "</ul></div>"
+def h2(t): return f'<h2 class="art-h2">{t}</h2>'
+def p(t): return f'<p class="art-p">{t}</p>'
+def ul(*xs): return '<ul class="art-list">' + "".join(f"<li>{x}</li>" for x in xs) + "</ul>"
+def table(head, *rows):
+    return ('<table class="art-table"><thead><tr>' + "".join(f"<th>{h}</th>" for h in head) + "</tr></thead><tbody>"
+            + "".join("<tr>" + "".join(f"<td>{c}</td>" for c in r) + "</tr>" for r in rows) + "</tbody></table>")
+def faqs(*qa): return h2("Frequently Asked Questions") + "".join(f'<h3 class="faq-q">{q}</h3><p class="faq-a">{a}</p>' for q, a in qa)
+def end(h, t): return f'<div class="art-conclusion"><h4>{h}</h4><p>{t}</p></div>'
+def sources(*links): return h2("Sources") + '<ul class="art-sources">' + "".join(f'<li><a href="{u}" target="_blank" rel="noopener">{n}</a></li>' for n, u in links) + "</ul>"
+
+S_OCC = ("OCC Bulletin 2026-3: GENIUS Act regulations", "https://occ.gov/news-issuances/bulletins/2026/bulletin-2026-3.html")
+S_HKMA = ("HKMA: Granting of stablecoin issuer licences (10 April 2026)", "https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/04/20260410-4/")
+S_MICA = ("EUR-Lex: Regulation (EU) 2023/1114 on markets in crypto-assets (MiCA)", "https://eur-lex.europa.eu/eli/reg/2023/1114/oj")
+S_RBI_FAQ = ("RBI: Digital Rupee (e₹) FAQs", "https://rbi.org.in/scripts/FAQDisplay.aspx?Id=169")
+S_RBI_HB = ("RBI Handbook of Statistics, Table 152: e₹ in circulation", "https://rbi.org.in/scripts/PublicationsView.aspx?id=23977")
+S_JPM = ("J.P. Morgan: JPM Coin (JPMD) USD deposit token for institutional clients", "https://www.jpmorgan.com/payments/newsroom/jpm-coin-usd-deposit-token-institutional-clients")
+S_KC = ("Kansas City Fed: A brief history of deposit tokens and tokenized deposits", "https://www.kansascityfed.org/research/payments-system-research-briefings/a-brief-history-of-deposit-tokens-and-tokenized-deposits/")
+S_RWA = ("RWA.xyz: Tokenized U.S. Treasury funds dashboard", "https://app.rwa.xyz/treasuries")
+S_SNOW = ("ServiceNow: AI Control Tower expansion at Knowledge 2026", "https://investor.servicenow.com/news/news-details/2026/ServiceNow-expands-AI-Control-Tower-to-discover-observe-govern-secure-and-measure-AI-deployed-across-any-system-in-the-enterprise/default.aspx")
+S_SNOW_ALL = ("ServiceNow: Control Tower Alliance (28 October 2026)", "https://investor.servicenow.com/news/news-details/2026/ServiceNow-launches-Control-Tower-Alliance-to-help-enterprises-adopt-AI-safely-at-scale/default.aspx")
+S_FATF = ("FATF: Virtual assets and the Travel Rule (Recommendations 15 and 16)", "https://www.fatf-gafi.org/en/topics/virtual-assets.html")
+S_FIU = ("FIU-IND: Reporting entities including virtual digital asset service providers", "https://fiuindia.gov.in/")
+
+LONG = {}
+
+LONG["stablecoins-banks-position"] = {"updated": "2026-12", "body": lead(
+ "Stablecoins have moved from a crypto-trading tool to a serious settlement option for cross-border payments, treasury and e-commerce. "
+ "Banks do not have to issue one, but every bank now needs a clear, board-approved stance on how it will interact with them.")
+ + keys("Clear rules in the US, EU and Hong Kong have turned stablecoins into a product and infrastructure decision for banks.",
+        "There are four realistic positions: observe, connect, distribute or issue. Each carries different capital, liquidity and compliance work.",
+        "Indian banks face foreign stablecoin rules indirectly through correspondents, corporate clients and overseas branches, even while the RBI remains cautious at home.")
+ + h2("Why the Conversation Has Changed")
+ + p("For most of the last decade, banks treated stablecoins as a risk to monitor. That changed when major jurisdictions wrote dedicated rules. "
+     "The US GENIUS Act was enacted on 18 July 2025, and the OCC finalised its implementing rule in October 2026, ahead of the law taking effect in January 2027. "
+     "Hong Kong's Stablecoins Ordinance took effect on 1 August 2025, and the HKMA granted its first two issuer licences, to HSBC and to Anchorpoint, a Standard Chartered-backed joint venture, on 10 April 2026. "
+     "The EU's MiCA rules for e-money tokens have applied since mid-2024.")
+ + p("Clear rules on reserves, redemption and licensing give regulated institutions a legal route to participate. That moves stablecoins from the risk register into product, treasury and payments strategy.")
+ + ul("Settlement that runs 24/7, outside correspondent banking cut-off times",
+      "Programmable money that can be built into treasury, trade and supply-chain workflows",
+      "Pressure on cross-border payment margins as corporates ask for cheaper alternatives",
+      "A new class of clients (issuers, exchanges and payment firms) that need reserve banking, custody and settlement services")
+ + h2("The Four Positions a Bank Can Take")
+ + p("Most banks will land on one of four postures. The choice should be deliberate and reviewed at least annually, because the regulatory ground is still moving.")
+ + table(["Position", "What it means", "Main work involved"],
+         ["Observe", "Monitor regulation and client demand with no exposure", "Policy statement, horizon scanning, client-demand tracking"],
+         ["Connect", "Bank stablecoin issuers and service providers: reserve accounts, on/off-ramps, custody", "Enhanced due diligence, reserve-account operations, AML monitoring of issuer flows"],
+         ["Distribute", "Give clients access to regulated stablecoins inside existing channels", "Product governance, conduct rules, wallet and custody integration"],
+         ["Issue", "Launch a bank-issued stablecoin or a tokenized deposit", "Licensing, reserve management, smart-contract risk, ledger operations"])
+ + h2("What This Means for Indian Banks")
+ + p("India has taken a different path. The RBI has repeatedly said that central bank money should remain the anchor of the system, and it prefers its own CBDC, the e₹, to private stablecoins. "
+     "In 2026 the RBI also argued for keeping banks insulated from crypto assets and privately issued stablecoins, while the government's Economic Survey signalled that a framework was under consideration.")
+ + p("That does not make the topic irrelevant for Indian banks. Banks with overseas branches, GIFT City units, correspondent relationships or exporter clients will meet stablecoin flows through those channels. The practical steps today are:")
+ + ul("Map which clients, counterparties and group entities already touch stablecoins",
+      "Set an explicit policy on stablecoin-linked flows in correspondent banking and trade finance",
+      "Track the e₹ and the RBI's tokenisation pilots as the domestic alternative",
+      "Prepare a fast-follow plan in case India adopts a framework")
+ + h2("How to Choose Your Position")
+ + p("Start with a capability assessment rather than a technology pilot. Four questions usually settle the answer:")
+ + ul("<strong>Client demand:</strong> which segments (exporters, fintechs, remittance firms, treasury clients) are asking, and how much volume is at stake?",
+      "<strong>Liquidity impact:</strong> what happens to deposits and funding if clients hold balances in stablecoins instead?",
+      "<strong>Compliance readiness:</strong> can your AML, sanctions and Travel Rule controls handle on-chain flows?",
+      "<strong>Operating model:</strong> who owns the decision: payments, treasury, digital or risk?")
+ + faqs(("Do banks need to issue their own stablecoin?", "No. Issuing is the most demanding option. Many banks will create more value by connecting to or distributing regulated stablecoins, or by issuing tokenized deposits instead."),
+        ("Are stablecoins legal in India?", "India has no dedicated stablecoin framework. The RBI has taken a cautious stance and promotes the e₹, so Indian banks should treat stablecoins as an indirect, cross-border exposure for now and keep policies under review."),
+        ("What is the difference between a stablecoin and a tokenized deposit?", "A stablecoin is a token backed by a pool of reserve assets held by an issuer. A tokenized deposit is a commercial bank deposit recorded on a ledger, and it remains a liability of the bank."))
+ + end("The Bottom Line", "Doing nothing is also a position, and it is the one most likely to be decided by someone else. Agree your stance at board level, map your exposure, and revisit it as rules in the US, Hong Kong and India evolve.")
+ + sources(S_OCC, S_HKMA, S_MICA, S_RBI_FAQ)}
+
+LONG["stablecoin-regulation-compared"] = {"updated": "2026-12", "body": lead(
+ "Stablecoin rules are now arriving jurisdiction by jurisdiction, and they are not identical. For banks that operate across borders, the differences in reserves, licensing and permitted issuers shape product design, partner choice and compliance work.")
+ + keys("The US, EU and Hong Kong all require full backing and redemption at par, but differ on who may issue and how they are supervised.",
+        "US issuers may not pay interest or yield to holders, and anti-money-laundering rules come in a separate Treasury rulemaking.",
+        "India has no stablecoin framework; the RBI favours its CBDC and has argued for limiting bank exposure.")
+ + h2("The Major Frameworks at a Glance")
+ + p("The headline regimes share one philosophy: fully backed, redeemable, supervised. The detail is where banks feel the difference. Always check the regulator's current text before acting, because implementing rules are still being finalised.")
+ + table(["", "United States", "European Union", "Hong Kong", "India"],
+         ["Law", "GENIUS Act, enacted 18 July 2025", "MiCA (Regulation 2023/1114)", "Stablecoins Ordinance, in force 1 August 2025", "No dedicated framework"],
+         ["Who may issue", "Permitted payment stablecoin issuers: bank subsidiaries, approved non-banks, qualifying state issuers", "Credit institutions and e-money institutions (for e-money tokens)", "HKMA-licensed issuers", "Not recognised"],
+         ["Reserves", "Full backing with high-quality assets; monthly certification by CEO and CFO under OCC proposals", "Full backing; reserve and liquidity rules", "Full backing with high-quality liquid assets, segregated", "n/a"],
+         ["Interest to holders", "Prohibited", "Prohibited for e-money tokens", "Not permitted", "n/a"],
+         ["Status (Dec 2026)", "OCC final rule October 2026; law effective January 2027", "Applies since 2024", "First licences April 2026 (HSBC, Anchorpoint)", "RBI cautious; government reviewing"])
+ + h2("United States: The GENIUS Act")
+ + p("The GENIUS Act creates a federal framework for payment stablecoins. Only permitted issuers may issue them to US persons. The OCC, which supervises national banks and federal non-bank issuers, published its proposal in February 2026 and finalised it in October 2026. "
+     "The rule covers reserves, redemption, risk management, custody and capital. Bank Secrecy Act, anti-money-laundering and sanctions requirements are being handled in a separate rulemaking with the Treasury.")
+ + h2("European Union: MiCA")
+ + p("MiCA regulates e-money tokens, which reference a single official currency, and asset-referenced tokens, which reference a basket. Issuers need authorisation, must hold reserves and must honour redemption. For EU banks, the main questions are whether to issue under MiCA and how to treat non-compliant tokens in client services.")
+ + h2("Hong Kong: Licensing Through the HKMA")
+ + p("Hong Kong licenses fiat-referenced stablecoin issuers through the HKMA. After assessing 36 applicants from the first round, it granted its first two licences in April 2026. HSBC plans a Hong Kong dollar stablecoin for retail customers, while Anchorpoint plans distribution through business partners. The first batch was deliberately small, signalling a high bar on reserves and AML controls.")
+ + h2("India: A Cautious Path")
+ + p("India does not recognise stablecoins as payment instruments. The RBI has repeatedly warned about risks to monetary sovereignty and financial stability, and promotes the e₹ instead. The government's Economic Survey 2025–26 indicated that a framework was being considered, so the position may change, but banks should plan on today's rules.")
+ + h2("What This Means for Indian and APAC Banks")
+ + p("Even where the home regulator is cautious, banks with global clients meet foreign stablecoin rules through correspondent relationships, treasury clients and group entities.")
+ + ul("Map which stablecoins your clients and counterparties already use, and under which regime each is issued",
+      "Prefer tokens issued under a recognised regime (GENIUS, MiCA, HKMA) when assessing counterparties",
+      "Align AML and sanctions screening with the Travel Rule for any on-chain flows",
+      "Review GIFT City (IFSCA) and overseas-branch opportunities separately from domestic policy")
+ + faqs(("When does the GENIUS Act take effect?", "The Act was enacted on 18 July 2025. Reporting on the OCC's final rule places the effective date in January 2027, with agencies finalising implementing rules before then."),
+        ("Which banks hold Hong Kong stablecoin licences?", "The HKMA granted the first two licences on 10 April 2026, to The Hongkong and Shanghai Banking Corporation and to Anchorpoint Financial, a joint venture of Standard Chartered, Animoca Brands and Hong Kong Telecommunications."),
+        ("Can Indian banks hold stablecoins?", "There is no framework that permits it, and the RBI has argued for limiting bank exposure to crypto assets and private stablecoins. Banks should seek specific regulatory guidance before any exposure."))
+ + end("The Bottom Line", "Stablecoin regulation is converging on full backing and strict redemption, but licensing and supervision still differ. Build one internal view of each regime and apply it consistently across products, partners and branches.")
+ + sources(S_OCC, S_HKMA, S_MICA, S_RBI_FAQ)}
+
+LONG["tokenized-deposits-vs-stablecoins"] = {"updated": "2026-12", "body": lead(
+ "Banks have two routes to on-chain money: tokenize their own deposits, or take part in stablecoin ecosystems. They are often presented as rivals. In practice they solve different problems, and many large banks will use both.")
+ + keys("A tokenized deposit is still a bank deposit: a liability of the bank, inside the regulatory perimeter.",
+        "A stablecoin is backed by a separate pool of reserves and can circulate beyond one bank's clients.",
+        "JPMorgan's JPM Coin (JPMD) shows the deposit-token model running on public blockchains for institutional clients.")
+ + h2("Two Models of On-Chain Money")
+ + p("Both models put money on a distributed ledger so it can move 24/7 and be programmed. The difference is what sits behind the token and who carries the risk.")
+ + table(["", "Tokenized deposit", "Stablecoin"],
+         ["What it is", "A commercial bank deposit recorded on a ledger", "A token backed by a pool of reserve assets"],
+         ["Whose liability", "The issuing bank's", "The issuer's, ring-fenced against reserves"],
+         ["Balance-sheet effect", "Stays on the bank's balance sheet; can fund lending", "Reserves held separately; no lending against them"],
+         ["Who can hold it", "Usually the bank's own (often institutional) clients", "Potentially anyone who passes the issuer's checks"],
+         ["Interest", "Can follow deposit rules", "Prohibited in the US, EU and Hong Kong regimes"],
+         ["Best fit", "Treasury, intraday liquidity, collateral, client payments within a network", "Open, cross-platform payments and settlement"])
+ + h2("What Is Happening in the Market")
+ + p("JPMorgan's blockchain unit Kinexys ran a proof of concept for a USD deposit token, JPMD, from June 2025 with clients including B2C2, Coinbase and Mastercard. It launched JPMD for institutional clients on the Base network in November 2025, announced plans to bring it to the Canton Network in 2026, and extended it to Ethereum in October 2026. "
+     "JPMorgan and DBS have also said they are working on interoperability between their deposit-token networks.")
+ + p("In India, the RBI began a pilot in October 2025 to tokenize certificates of deposit and settle them in wholesale e₹ on its Unified Markets Interface. That is a different instrument, but it points the same way: bank money and securities moving together on shared ledgers.")
+ + h2("When Each Model Makes Sense")
+ + ul("<strong>Choose tokenized deposits</strong> for intra-group liquidity, corporate treasury sweeps, collateral and margin movements, and payments between clients of the same bank or network.",
+      "<strong>Engage with stablecoins</strong> when clients need to pay or settle with counterparties outside your network, or on public platforms where regulated stablecoins are the common settlement asset.",
+      "<strong>Use both</strong> when you serve global corporates: deposit tokens for your own clients, plus on/off-ramps to regulated stablecoins.")
+ + h2("Questions for Your Bank")
+ + ul("Which client flows would gain most from 24/7 settlement?",
+      "Can your core banking and treasury systems reconcile a ledger balance in real time?",
+      "Which networks would your clients actually use, and do they connect to other banks?",
+      "How will deposit insurance, accounting and capital treatment apply to tokenized balances?")
+ + faqs(("Is a tokenized deposit the same as a CBDC?", "No. A CBDC such as India's e₹ is central bank money. A tokenized deposit is commercial bank money: a claim on a private bank, like an ordinary deposit."),
+        ("Why might banks prefer tokenized deposits?", "They stay on the balance sheet, can continue to fund lending and fit existing deposit rules. JPMorgan has said institutional clients can treat JPMD as bank deposits for accounting purposes."),
+        ("Can tokenized deposits work across banks?", "That is the main challenge. Interoperability efforts, such as the one between JPMorgan and DBS, aim to let deposit tokens move between bank networks."))
+ + end("The Bottom Line", "Tokenized deposits and stablecoins are complements, not substitutes. Decide which client problems you are solving first, then pick the model that solves them inside your risk appetite.")
+ + sources(S_JPM, S_KC, S_OCC, S_RBI_FAQ)}
+
+LONG["cbdc-india-digital-rupee"] = {"updated": "2026-12", "body": lead(
+ "Central bank digital currencies are central bank money in digital form. The Reserve Bank of India launched wholesale and retail pilots of the digital rupee (e₹) in late 2022. Four years on, the retail pilot is modest in value but growing in use cases, and the wholesale side is becoming the base for tokenized financial markets.")
+ + keys("The e₹ is legal tender issued by the RBI, held in wallets provided by banks and approved non-banks.",
+        "Retail e₹ in circulation was about ₹772 crore at the end of March 2026, down from ₹1,016 crore a year earlier, even as users and use cases grew.",
+        "The RBI plans cross-border CBDC pilots and wider welfare (DBT) use in 2026–27, and is using wholesale e₹ to settle tokenized certificates of deposit.")
+ + h2("Retail and Wholesale e₹: What Is the Difference?")
+ + table(["", "e₹-R (retail)", "e₹-W (wholesale)"],
+         ["Users", "Individuals and merchants", "Banks and financial institutions"],
+         ["Pilot start", "December 2022", "November 2022"],
+         ["Main uses", "Person-to-person and merchant payments, programmable welfare payments", "Interbank settlement, government securities, tokenized certificates of deposit"],
+         ["Access", "Wallet apps from participating banks and non-banks", "Direct participation by eligible institutions"])
+ + h2("Where the Retail Pilot Stands")
+ + p("The RBI creates retail e₹ and issues it to banks and approved non-banks, much as it issues paper currency. Users hold it in a wallet app and can load or redeem it from their bank account at any time of day.")
+ + p("Adoption has been uneven. RBI data show retail e₹ in circulation fell to about ₹772 crore at the end of March 2026 from ₹1,016 crore a year earlier. At the same time, the RBI Governor said in July 2026 that the pilot had reached about 12 million users and 175 million transactions. "
+     "In other words, more people are using it, but they are not keeping large balances in it.")
+ + p("Programmability is where the retail e₹ is finding a role. In February 2026 a CBDC-based Public Distribution System pilot in Gujarat began delivering food subsidies to over 26,000 families, and the RBI plans to extend CBDC use in direct benefit transfer schemes in 2026–27.")
+ + h2("Wholesale e₹ and Tokenization")
+ + p("The wholesale e₹ is quieter but strategically more important for banks. The RBI has developed the Unified Markets Interface (UMI), a platform for tokenizing financial assets with wholesale CBDC as the settlement asset. "
+     "A pilot to issue and trade certificates of deposit in tokenized form, settled in e₹-W, started in October 2025 with a small group of banks. RBI officials have said other money-market instruments, such as commercial paper, could follow.")
+ + h2("Cross-Border Ambitions")
+ + p("The RBI says it will explore bilateral and multilateral cross-border CBDC pilots in 2026–27. It has signed a digital assets arrangement with the Monetary Authority of Singapore and has held discussions with the Central Bank of the UAE about a cross-border pilot.")
+ + h2("What Indian Banks Should Prepare")
+ + ul("<strong>Treasury and markets:</strong> build operational readiness for tokenized money-market instruments settled in e₹-W.",
+      "<strong>Retail and government business:</strong> design programmable payment use cases with state governments and welfare schemes.",
+      "<strong>Technology:</strong> plan integration of CBDC wallets and ledgers with core banking, reconciliation and fraud monitoring.",
+      "<strong>Cross-border:</strong> follow the Singapore and UAE pilots for trade and remittance corridors.")
+ + faqs(("Is the digital rupee legal tender?", "Yes. The e₹ is issued by the RBI and is at par with physical currency."),
+        ("Does the e₹ pay interest?", "No. Like cash, the retail e₹ does not earn interest."),
+        ("How is the e₹ different from UPI?", "UPI moves commercial bank money between bank accounts. The e₹ is central bank money held in a digital wallet, so a payment in e₹ is settled in central bank money itself."),
+        ("Which banks offer e₹ wallets?", "The RBI's FAQ lists participating banks, including SBI, ICICI Bank, IDFC First Bank and Yes Bank, along with approved non-banks. The list changes as the pilot expands."))
+ + end("The Bottom Line", "The retail e₹ is still a pilot, but the wholesale e₹ is becoming the settlement layer for tokenized markets in India. Banks that prepare their treasury, technology and government-business teams now will be ready when pilots become production.")
+ + sources(S_RBI_FAQ, S_RBI_HB)}
+
+LONG["tokenized-real-world-assets"] = {"updated": "2026-12", "body": lead(
+ "Tokenization represents ownership of traditional assets as digital tokens on a ledger. The appeal is operational: faster settlement, fractional access, automated servicing and 24/7 transferability. In 2026 the market moved from pilots to meaningful scale, led by tokenized money-market and Treasury funds.")
+ + keys("RWA.xyz put distributed on-chain real-world assets, excluding stablecoins, at roughly $38–39 billion in late 2026.",
+        "Tokenized US Treasury funds are the largest segment, at about $14 billion in December 2026.",
+        "In India, the RBI's tokenized certificate-of-deposit pilot shows how domestic tokenization will likely run on wholesale CBDC.")
+ + h2("Where Tokenization Is Working")
+ + table(["Asset class", "Why it suits tokenization", "Where it stands"],
+         ["Money-market and Treasury funds", "Simple, liquid, high demand as on-chain collateral and cash management", "Largest segment; products from BlackRock, Franklin Templeton, Ondo and Circle"],
+         ["Bonds", "Faster issuance and settlement, automated coupons", "Repeated issues by governments, development banks and corporates"],
+         ["Private credit", "Fractional access, better data on loan performance", "Growing, but valuation and liquidity remain issues"],
+         ["Commodities (mainly gold)", "Easy fractional ownership", "Several billion dollars on-chain"],
+         ["Deposits and CDs", "Pair cash and securities on one ledger", "Bank deposit tokens; RBI tokenized CD pilot"])
+ + h2("How the Market Has Grown")
+ + p("Data providers measure the market differently, so numbers vary. RWA.xyz showed distributed on-chain real-world assets at roughly $38–39 billion in September and October 2026, up from about $6 billion at the start of 2025. "
+     "Its Treasury dashboard showed tokenized Treasury funds at about $14.4 billion in December 2026. The largest single products, such as BlackRock's BUIDL, each held a few billion dollars.")
+ + h2("What Institutions Need to Get Right")
+ + ul("<strong>Legal structure:</strong> the token must give enforceable rights to the underlying asset. That usually means a regulated fund, trust or special-purpose vehicle.",
+      "<strong>Settlement asset:</strong> the cash leg matters as much as the asset. Options include stablecoins, tokenized deposits and wholesale CBDC.",
+      "<strong>Custody:</strong> who holds the keys, and how client assets are segregated.",
+      "<strong>Transfer restrictions:</strong> eligibility checks (KYC, investor type, jurisdiction) built into the token or the platform.",
+      "<strong>Interoperability:</strong> a token on one chain is of limited use if your counterparties are on another.")
+ + h2("The India Angle")
+ + p("India is approaching tokenization through central bank infrastructure. The RBI's Unified Markets Interface is designed to tokenize financial assets with wholesale e₹ as the settlement asset, and a tokenized certificate-of-deposit pilot started in October 2025. "
+     "For Indian banks and asset managers, the practical path is to build capability around these pilots and, for international products, through GIFT City.")
+ + faqs(("What is a real-world asset (RWA) in tokenization?", "A traditional financial or physical asset, such as a bond, fund unit, loan or gold, whose ownership is recorded as a token on a blockchain."),
+        ("Is tokenization the same as crypto?", "No. Tokenization uses similar ledger technology, but the token represents an existing regulated asset, and the issuer, custodian and investor rules still apply."),
+        ("What is the biggest barrier to scale?", "Fragmented liquidity and the lack of a widely accepted on-chain cash leg. Progress on tokenized deposits, regulated stablecoins and wholesale CBDC is addressing this."))
+ + end("The Bottom Line", "Tokenization is scaling first where assets are simple and demand for on-chain collateral is high. Start with a clear use case, a sound legal wrapper and a settlement asset your counterparties accept.")
+ + sources(S_RWA, S_JPM, S_RBI_FAQ)}
+
+LONG["digital-asset-custody-institutions"] = {"updated": "2026-12", "body": lead(
+ "Custody is the gate through which institutional capital enters digital assets. Holding a private key safely is a different problem from holding a security in a depository, and regulators expect banks to show they understand the difference before they hold tokens for themselves or for clients.")
+ + keys("Whoever controls the private key controls the asset, so key management is the core of digital-asset custody.",
+        "Regulated stablecoin and tokenization regimes now include custody standards, as in the OCC's GENIUS Act rule.",
+        "Banks should decide early whether to build custody, buy technology, or partner with a regulated custodian.")
+ + h2("Why Digital-Asset Custody Is Different")
+ + p("In traditional custody, a depository or registrar keeps the record of ownership, and errors can usually be reversed. On a blockchain, whoever controls the private key can move the asset, and transfers are generally final. Custody therefore becomes a question of key security, operational control and legal segregation.")
+ + table(["", "Traditional securities custody", "Digital-asset custody"],
+         ["Record of ownership", "Central depository or registrar", "Distributed ledger"],
+         ["Control", "Account instructions through intermediaries", "Private keys"],
+         ["Error correction", "Usually reversible through the operator", "Transfers are generally final"],
+         ["Operating hours", "Market hours", "24/7"])
+ + h2("The Building Blocks")
+ + ul("<strong>Key management:</strong> hardware security modules, multi-party computation (MPC) or multi-signature wallets, with clear key-ceremony and recovery procedures.",
+      "<strong>Wallet tiers:</strong> cold storage for most assets, warm or hot wallets for operational liquidity, with limits and approvals between them.",
+      "<strong>Segregation:</strong> client assets held separately from the bank's own, with legal opinions on bankruptcy remoteness.",
+      "<strong>Transaction controls:</strong> whitelisted addresses, policy engines, maker-checker approval and real-time screening.",
+      "<strong>Reconciliation:</strong> continuous matching of on-chain balances to the books and records.",
+      "<strong>Resilience:</strong> business continuity, insurance where available, and tested incident response.")
+ + h2("What Regulators Are Asking For")
+ + p("Custody is now written into the main stablecoin regimes. The OCC's GENIUS Act rule, finalised in October 2026, includes standards for custody activities at OCC-supervised firms alongside reserve and redemption rules. Hong Kong's licensing regime requires reserve assets to be segregated. In India, banks should seek specific RBI guidance before taking any custody exposure, given the RBI's cautious stance on crypto assets.")
+ + h2("Build, Buy or Partner?")
+ + table(["Option", "Best for", "Watch out for"],
+         ["Build in-house", "Large banks with long-term digital-asset strategies", "Cost, scarce skills, time to market"],
+         ["Buy technology", "Banks that want control but faster delivery", "Vendor concentration and integration effort"],
+         ["Partner with a regulated custodian", "Banks testing demand or serving a few clients", "Third-party risk, client experience, revenue share"])
+ + faqs(("What is MPC custody?", "Multi-party computation splits the signing of a transaction across several parties or devices, so no single key holder can move assets alone."),
+        ("Can banks custody crypto assets in India?", "There is no specific framework permitting it, and the RBI has argued for limiting bank exposure to crypto assets. Banks should take regulatory advice first. Tokenized instruments on RBI-led platforms are a different matter."),
+        ("Is self-custody by clients a risk for banks?", "It can be. Banks that move funds to self-hosted wallets need Travel Rule and sanctions controls on those transfers."))
+ + end("The Bottom Line", "Custody is not an IT add-on. Treat it as a regulated business line with its own risk framework, and choose build, buy or partner based on your strategy and the regulators you answer to.")
+ + sources(S_OCC, S_HKMA, S_FATF)}
+
+LONG["aml-digital-assets-travel-rule"] = {"updated": "2026-12", "body": lead(
+ "Digital assets create financial-crime risk, but they also produce unusually transparent data. Banks that serve crypto businesses or hold tokens need controls designed for public ledgers, not ones borrowed from card or wire monitoring.")
+ + keys("FATF standards extend AML obligations to virtual asset service providers (VASPs), including the Travel Rule.",
+        "In India, VASPs have been reporting entities under the PMLA since March 2023 and must register with FIU-IND.",
+        "On-chain analytics adds source-of-funds and counterparty insight that traditional monitoring cannot see.")
+ + h2("The Regulatory Baseline")
+ + p("The Financial Action Task Force (FATF) applies its standards to virtual assets through Recommendation 15. Its Travel Rule, which builds on Recommendation 16 for wire transfers, requires VASPs to obtain, hold and send originator and beneficiary information with transfers.")
+ + p("In India, the government brought VASPs under the Prevention of Money Laundering Act in March 2023. They must register with the Financial Intelligence Unit – India (FIU-IND), carry out customer due diligence, keep records and report suspicious transactions. Stablecoin regimes abroad are adding their own rules: in the US, AML and sanctions requirements for stablecoin issuers are being set in a separate Treasury rulemaking under the GENIUS Act.")
+ + h2("Where Banks Are Exposed")
+ + ul("Banking VASPs and exchanges as corporate clients",
+      "Customers sending money to or receiving money from exchanges",
+      "Correspondent relationships with banks that serve digital-asset firms",
+      "The bank's own digital-asset activities: custody, tokenized products or stablecoin services")
+ + h2("Using On-Chain Analytics")
+ + p("Blockchain analytics tools trace fund flows across addresses and score wallet risk. Combined with traditional transaction monitoring, they give a fuller picture of where money came from and where it is going.")
+ + table(["Control", "What it does", "Example red flags"],
+         ["Wallet screening", "Checks addresses against sanctions and risk lists", "Sanctioned addresses, darknet markets, mixers"],
+         ["Source-of-funds tracing", "Follows funds back several hops", "Funds originating from hacks or scams"],
+         ["Behavioural monitoring", "Spots unusual patterns", "Rapid in-and-out flows, structuring, chain-hopping"],
+         ["Travel Rule exchange", "Shares originator and beneficiary data", "Missing or inconsistent counterparty information"])
+ + h2("Designing the Control Framework")
+ + ul("Extend KYC and EDD to cover VASP clients, including their licensing, ownership and own AML controls",
+      "Integrate on-chain analytics with your case management, not as a separate silo",
+      "Agree a Travel Rule messaging solution and counterparty due-diligence process",
+      "Document alert handling so regulators and auditors can follow decisions",
+      "Train investigators in blockchain tracing")
+ + faqs(("What is the Travel Rule?", "A FATF requirement for virtual asset service providers to share originator and beneficiary information when they transfer virtual assets, similar to rules for wire transfers."),
+        ("Do Indian crypto exchanges have AML obligations?", "Yes. Since March 2023, VASPs have been reporting entities under the PMLA and must register with FIU-IND, do customer due diligence and report suspicious transactions."),
+        ("Can blockchain analytics replace transaction monitoring?", "No. It adds data that traditional monitoring lacks, so the two work best together."))
+ + end("The Bottom Line", "Treat digital-asset AML as an extension of your KYC and monitoring architecture with extra data sources, not as a separate silo. The ledger's transparency is an advantage if your controls are built to use it.")
+ + sources(S_FATF, S_FIU, S_OCC)}
+
+LONG["dlt-capital-markets-production"] = {"updated": "2026-12", "body": lead(
+ "After years of pilots, distributed ledger technology (DLT) is now running in production in specific corners of capital markets, notably repo, collateral mobility and tokenized funds. The lesson from what works is clear: start with a narrow, high-volume use case where both legs of the trade can live on the ledger.")
+ + keys("DLT succeeds where it removes reconciliation and settlement friction in high-volume, short-dated activity.",
+        "A reliable on-chain cash leg (tokenized deposits, regulated stablecoins or wholesale CBDC) is what turns pilots into production.",
+        "In India, the RBI's tokenized CD pilot on wholesale e₹ is the most important domestic signal.")
+ + h2("Where DLT Is in Production")
+ + table(["Use case", "Why DLT helps", "Examples"],
+         ["Intraday repo", "Atomic swap of cash and collateral; repo terms measured in hours", "Bank-run repo platforms, including JPMorgan's Kinexys network"],
+         ["Collateral mobility", "Move collateral between venues and accounts 24/7", "Tokenized money-market fund units used as margin"],
+         ["Tokenized funds", "Instant subscriptions and redemptions, on-chain transfer", "Tokenized Treasury and money-market funds"],
+         ["Bond issuance", "Faster issuance, automated servicing", "Digital bonds from governments and development banks"],
+         ["Money-market instruments", "Shorter settlement, single ledger for asset and cash", "RBI tokenized certificates of deposit"])
+ + h2("What Separates Production From Pilots")
+ + ul("<strong>A narrow scope:</strong> one product, one set of participants, measurable benefit.",
+      "<strong>Both legs on-chain:</strong> without on-chain cash, settlement still depends on legacy rails.",
+      "<strong>Legal certainty:</strong> clear finality, ownership and insolvency treatment of tokens.",
+      "<strong>Integration:</strong> connections to existing booking, risk, accounting and regulatory reporting.",
+      "<strong>Network effect:</strong> enough counterparties to make the platform worth joining.")
+ + h2("The Cash Leg Is the Turning Point")
+ + p("The biggest shift since 2025 is the arrival of credible on-chain money. JPMorgan's deposit token (JPMD) went live for institutional clients on public chains in late 2025 and 2026. Regulated stablecoins now have legal frameworks in the US, EU and Hong Kong. India's RBI is using wholesale e₹ to settle tokenized certificates of deposit on its Unified Markets Interface.")
+ + h2("A Practical Roadmap")
+ + ul("<strong>Assess:</strong> rank use cases by volume, settlement pain and counterparty readiness.",
+      "<strong>Pilot with intent:</strong> choose one where you can measure cost, capital or liquidity gains.",
+      "<strong>Integrate:</strong> plan reconciliation, accounting and reporting from day one.",
+      "<strong>Scale:</strong> join or build networks that your counterparties already use.")
+ + faqs(("Is DLT replacing central securities depositories?", "Not yet. Most production uses sit alongside existing infrastructure. Some regulators are testing tokenized securities inside existing market infrastructure."),
+        ("What is atomic settlement?", "Delivery of an asset and payment of cash happen together in one step, so neither side carries settlement risk."),
+        ("What is India doing on DLT in capital markets?", "The RBI is piloting tokenized certificates of deposit settled in wholesale e₹ on its Unified Markets Interface, and officials have said other money-market instruments may follow."))
+ + end("The Bottom Line", "DLT pays off where it removes reconciliation and settlement friction at volume. Pick a narrow use case, secure an on-chain cash leg, and build for integration rather than for a demo.")
+ + sources(S_JPM, S_RWA, S_RBI_FAQ)}
+
+LONG["servicenow-agentic-ai-enterprise"] = {"updated": "2026-12", "body": lead(
+ "ServiceNow built its franchise on workflows. Its agentic AI push extends that foundation: AI agents that reason, decide and act across IT, customer and risk processes, using the same data and controls as the workflows they sit in. For regulated firms, the governance layer matters as much as the agents.")
+ + keys("ServiceNow's agents work inside governed workflows, which gives them context, permissions and an audit trail.",
+        "Its AI Control Tower, expanded in 2026, aims to discover, observe, govern, secure and measure AI across the enterprise, including AI that runs outside ServiceNow.",
+        "Success depends on clean data, clear human-in-the-loop rules and measurable outcomes.")
+ + h2("From Workflow Automation to Agents")
+ + p("Traditional automation follows fixed rules. Agentic AI can interpret a request, plan the steps, call tools and complete tasks, asking a human only when needed. ServiceNow's advantage is that its platform already holds the records, approvals and service catalogues that agents need to act safely.")
+ + table(["", "Workflow automation", "Agentic AI on ServiceNow"],
+         ["Logic", "Fixed rules and scripts", "Reasoning over context, with guardrails"],
+         ["Scope", "Single process steps", "Multi-step tasks across processes"],
+         ["Human role", "Handles every exception", "Approves high-risk actions, reviews outcomes"],
+         ["Control", "Process design", "Policies, permissions and monitoring of agent behaviour"])
+ + h2("Governance: The AI Control Tower")
+ + p("ServiceNow introduced the AI Control Tower at Knowledge 2025 and expanded it at Knowledge 2026. It now covers five areas: discovering, observing, governing, securing and measuring AI systems and agents, including those running on other platforms. "
+     "ServiceNow added runtime observability of agent behaviour through its acquisition of Traceloop, and in October 2026 launched a Control Tower Alliance of partners to extend governance and security integrations.")
+ + p("For banks and insurers, this matters because regulators will ask how an automated decision was made. An audit trail that records what an agent did and why is a prerequisite for using agents in regulated processes.")
+ + h2("Where Enterprises Start")
+ + ul("<strong>IT service management:</strong> triage, resolution of common incidents and request fulfilment.",
+      "<strong>Customer service:</strong> case summarisation, next-best action and routine resolutions.",
+      "<strong>HR and employee service:</strong> answers and transactions for policy questions.",
+      "<strong>Risk and compliance:</strong> control testing, evidence gathering and issue management.")
+ + h2("Making It Work")
+ + ul("Fix data quality in the CMDB, knowledge base and case records before scaling agents",
+      "Define which actions agents may take alone and which need approval",
+      "Measure outcomes (time to resolve, cost per case, error rates), not just usage",
+      "Set up an AI governance forum that includes risk, compliance and business owners")
+ + faqs(("What is ServiceNow AI Control Tower?", "ServiceNow's control plane for enterprise AI. It is designed to discover, observe, govern, secure and measure AI models and agents, both on ServiceNow and on other platforms."),
+        ("Is agentic AI safe for regulated industries?", "It can be, with the right controls: limited permissions, human approval for high-risk actions, full audit trails and ongoing monitoring of outcomes."),
+        ("Do agents replace workflows?", "No. On ServiceNow, agents work within workflows, which supply the data, approvals and records that make their actions accountable."))
+ + end("The Bottom Line", "ServiceNow's agentic AI is most valuable where workflows and data are already in good shape. Start with well-understood processes, put governance in place from day one, and scale what you can measure.")
+ + sources(S_SNOW, S_SNOW_ALL)}
+
+LONG["servicenow-ai-agents-banking-use-cases"] = {"updated": "2026-12", "body": lead(
+ "Banks already run large parts of operations, risk and service management on ServiceNow. That makes it a practical place to deploy AI agents, because governed workflows and clean data already exist there. Here are five use cases that deliver value without stretching risk appetite.")
+ + keys("Start where ServiceNow already holds the process and the data.",
+        "Keep humans in the loop for credit, payments and customer-impacting decisions.",
+        "Use an AI governance layer, such as ServiceNow's AI Control Tower, to keep an audit trail of every agent action.")
+ + h2("1. Customer Service Case Handling")
+ + p("Agents can summarise cases, retrieve account context, draft responses and resolve routine requests such as address changes or statement copies. Complex or sensitive cases go to a human with the work already prepared.")
+ + ul("Faster first response and resolution", "Consistent answers drawn from approved knowledge", "Human review for complaints and vulnerable customers")
+ + h2("2. Card Disputes and Chargebacks")
+ + p("Disputes are document-heavy and rule-driven. ServiceNow offers a disputes solution built with Visa, and agents can gather evidence, classify disputes, check scheme rules and prepare submissions for an analyst to approve.")
+ + h2("3. Operational Resilience and Incident Response")
+ + p("Agents can correlate alerts, identify affected business services, draft regulator and customer communications, and track remediation. This supports operational resilience expectations, where banks must show they can stay within impact tolerances.")
+ + h2("4. Risk and Control Testing")
+ + p("In integrated risk management, agents can collect evidence, test controls against defined criteria, flag exceptions and draft issue records. Control owners stay accountable, but spend less time gathering evidence.")
+ + h2("5. KYC Refresh and Onboarding Operations")
+ + p("Periodic KYC reviews involve chasing documents, checking registries and updating records. Agents can orchestrate these steps, pre-fill reviews and route exceptions, while final risk decisions stay with analysts.")
+ + h2("Comparing the Five Use Cases")
+ + table(["Use case", "Value", "Risk level", "Human role"],
+         ["Customer service cases", "High volume, quick wins", "Low to medium", "Complaints, exceptions"],
+         ["Card disputes", "Cost and speed", "Medium", "Approves submissions"],
+         ["Incident response", "Resilience and speed", "Medium", "Decides on communications"],
+         ["Control testing", "Analyst productivity", "Low", "Signs off results"],
+         ["KYC refresh", "Backlog reduction", "Medium to high", "Makes risk decisions"])
+ + h2("Governance First")
+ + p("ServiceNow's AI Control Tower, expanded in 2026, is designed to discover, observe, govern, secure and measure AI agents across the enterprise. Banks should use it, or an equivalent, to log what each agent did and why, enforce permissions, and monitor outcomes. Regulators will expect that evidence.")
+ + faqs(("Which banking use case should come first?", "Usually customer service case handling or control testing: high volume, well-defined and lower risk, with clear metrics."),
+        ("Can AI agents make credit decisions on ServiceNow?", "They can support them by gathering data and preparing analysis, but credit decisions should stay with approved models and human decision-makers under your model-risk policy."),
+        ("How do we measure success?", "Track time to resolve, cost per case, backlog, error and rework rates, and customer satisfaction before and after deployment."))
+ + end("The Bottom Line", "The best first agents in a bank sit inside processes ServiceNow already runs. Start small, keep humans on the decisions that matter, and use governance tooling to prove every action to auditors and regulators.")
+ + sources(S_SNOW, S_SNOW_ALL)}
