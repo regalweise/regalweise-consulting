@@ -63,3 +63,15 @@ footer a:hover{color:var(--gold-light)}footer .links{display:flex;gap:24px}
 .art-conclusion p{color:rgba(255,255,255,.65);font-size:.95rem;line-height:1.85;margin:0;}
 
 @media(max-width:760px){.nav-links a:not(.nav-cta){display:none}.card.feature{flex-direction:column}.feature .card-img{width:100%;min-height:150px}.hero{padding:64px 6% 56px}}
+/* Service and industry pages */
+.crumbs{font-size:12px;letter-spacing:1px;color:rgba(255,255,255,.55);margin-bottom:22px}.crumbs a{color:var(--gold-light)}
+.svc-p,.ind-p{color:#3a4455;font-size:1.05rem;line-height:1.9;margin:0 0 18px}
+.svc-h2,.ind-section-title{font-family:'Cormorant Garamond',serif;font-size:1.9rem;font-weight:600;color:var(--navy);margin:38px 0 16px}
+.ind-divider{height:1px;background:rgba(201,146,42,.35);margin:30px 0}
+.svc-callout{border-left:3px solid var(--gold);background:var(--off-white);padding:20px 26px;margin:28px 0;font-style:italic;color:var(--navy)}
+.tagrow{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 10px}.tagrow a,.tagrow span{font-size:12px;letter-spacing:1px;padding:8px 14px;border:1px solid rgba(201,146,42,.45);color:var(--navy)}
+.tagrow a:hover{background:var(--navy);color:var(--gold-light)}
+.outcomes{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin:10px 0 8px}
+.outcome{border:1px solid rgba(12,26,58,.1);padding:18px 18px 16px;font-size:.95rem;line-height:1.6;color:var(--navy)}.outcome b{display:block;font-size:1.5rem;margin-bottom:8px}
+.faq-q{font-family:'DM Sans',sans-serif;font-size:1.08rem;font-weight:600;color:var(--navy);margin:26px 0 8px}.faq-a{color:#3a4455;line-height:1.85;margin:0}
+.cta-inline{margin:34px 0 6px;padding:26px 28px;background:var(--navy);color:#fff}.cta-inline a{color:var(--gold-light);font-weight:600}

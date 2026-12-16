@@ -1,0 +1,1040 @@
+{
+ "services": {
+  "sv_bian": {
+   "num": "01",
+   "icon": "🏗️",
+   "cat": "Banking Architecture",
+   "title": "Banking Architecture & BIAN Consulting",
+   "sub": "Modernise core banking with BIAN-aligned frameworks, API standardisation, and microservices transformation — eliminating integration debt and accelerating digital delivery.",
+   "body": "<p class=\"svc-p\">Legacy banking architectures weren't designed to be opened up. Every new digital channel, every fintech partnership, every regulatory requirement adds to an ever-growing integration tax. BIAN (Banking Industry Architecture Network) provides the standardised architectural language that eliminates this tax — giving every system a shared vocabulary and a consistent API contract by design.</p>\n    <h2 class=\"svc-h2\">What We Deliver</h2>\n    <p class=\"svc-p\"><strong>BIAN Consulting & Assessment:</strong> We map your current banking capabilities against the BIAN Service Landscape, identifying integration gaps, redundancies, and the highest-value domains for standardisation. This creates a rational, evidence-based foundation for your digital architecture investment.</p>\n    <p class=\"svc-p\"><strong>API Governance & Standardisation:</strong> We define canonical API specifications, data models, and behavioural contracts for each banking domain — ensuring new systems integrate predictably and without custom middleware overhead.</p>\n    <p class=\"svc-p\"><strong>Cloud-Native & Microservices Transformation:</strong> We help banks migrate from monolithic cores to cloud-native, microservices-based architectures — BIAN-aligned by design, enabling rapid product launch and independent service scaling.</p>\n    <p class=\"svc-p\"><strong>Open Banking Enablement:</strong> BIAN-aligned APIs are structurally compatible with PSD2, RBI Account Aggregator, and MAS open banking frameworks. We build the API layer that makes open banking compliance a by-product of good architecture.</p>\n    <div class=\"svc-callout\"><p>\"The banks that invest in BIAN-first architecture now are building compound interest into their technology estate. Every new capability built on a standardised foundation is faster, cheaper, and more interoperable than the last.\"</p></div>",
+   "tags": [
+    "BIAN Consulting",
+    "Enterprise Architecture Assessment",
+    "API Governance",
+    "Microservices Architecture",
+    "Open Banking",
+    "Legacy Modernisation",
+    "Cloud-Native Transformation",
+    "Banking Integration",
+    "Capability Mapping"
+   ],
+   "outcomes": [
+    {
+     "icon": "⚡",
+     "text": "Faster digital transformation with standardised APIs"
+    },
+    {
+     "icon": "🔗",
+     "text": "Reduced integration complexity across all systems"
+    },
+    {
+     "icon": "📦",
+     "text": "Faster product delivery via reusable service domains"
+    },
+    {
+     "icon": "☁️",
+     "text": "Cloud-native scalability built in from the start"
+    },
+    {
+     "icon": "🌐",
+     "text": "Open banking ecosystem readiness by design"
+    },
+    {
+     "icon": "💰",
+     "text": "Reduced IT spend on custom integration maintenance"
+    }
+   ]
+  },
+  "sv_pay": {
+   "num": "02",
+   "icon": "💳",
+   "cat": "Payments Transformation",
+   "title": "Payments Transformation",
+   "sub": "Real-time payments, ISO 20022 migration, SWIFT modernisation, UPI & digital wallets, cross-border payments — built on architecture that is fast, interoperable, and future-proof.",
+   "body": "<p class=\"svc-p\">The payments industry is undergoing the most significant infrastructure transition in decades. ISO 20022 migration, real-time payment network expansion, digital wallets, embedded payments, and cross-border modernisation are all creating simultaneous pressure on technology stacks that weren't built for this pace of change. We help banks and payment firms navigate every layer of this transformation.</p>\n    <h2 class=\"svc-h2\">What We Deliver</h2>\n    <p class=\"svc-p\"><strong>ISO 20022 Migration:</strong> Full-stack migration — not just gateway compliance, but internal data model transformation, AML engine reconfiguration, reconciliation system uplift, and regulatory reporting alignment. We close the truncation trap that leaves most banks exposed.</p>\n    <p class=\"svc-p\"><strong>Payment Hub Transformation:</strong> Modern payment hub architectures supporting multiple rails — SWIFT, SEPA, UPI, RTP, card schemes — from a single, unified processing platform with real-time transaction visibility.</p>\n    <p class=\"svc-p\"><strong>Real-Time & Cross-Border Payments:</strong> SWIFT gpi, correspondent banking optimisation, and emerging real-time cross-border payment integration for the transparency, speed, and traceability demands of modern clients.</p>\n    <p class=\"svc-p\"><strong>UPI & Digital Wallet Integration:</strong> Architecture for UPI, IMPS, and digital wallet connectivity — enabling banks to participate in the digital payments ecosystem as both issuers and acquirers.</p>",
+   "tags": [
+    "Real-Time Payments",
+    "ISO 20022 Migration",
+    "SWIFT Modernisation",
+    "Payment Hub",
+    "Merchant & Acquiring",
+    "UPI & Digital Wallets",
+    "Payment Gateway",
+    "Reconciliation Systems",
+    "Cross-Border Payments",
+    "Transaction Processing"
+   ],
+   "outcomes": [
+    {
+     "icon": "⚡",
+     "text": "Faster payment processing across all rails"
+    },
+    {
+     "icon": "🌐",
+     "text": "Improved cross-border transaction visibility"
+    },
+    {
+     "icon": "🔄",
+     "text": "Better interoperability with global payment networks"
+    },
+    {
+     "icon": "📈",
+     "text": "Scalable payment infrastructure for growth"
+    },
+    {
+     "icon": "✅",
+     "text": "ISO 20022 compliance — surface and substantive"
+    },
+    {
+     "icon": "🛡️",
+     "text": "Intelligent fraud detection with lower false positives"
+    }
+   ]
+  },
+  "sv_data": {
+   "num": "03",
+   "icon": "🗄️",
+   "cat": "Data Governance & EDM",
+   "title": "Data Governance & Enterprise Data Management",
+   "sub": "Establish trusted, governed, and scalable enterprise data ecosystems — from MDM and data lineage to regulatory reporting architecture and data quality management.",
+   "body": "<p class=\"svc-p\">The data advantage that banks theoretically possess is only realised with proper governance, master data management, and analytics infrastructure. Most banks have data — but fragmented, duplicated, and inconsistently defined data that creates compliance risk, undermines reporting confidence, and prevents the AI adoption that requires clean, governed data as its foundation.</p>\n    <h2 class=\"svc-h2\">What We Deliver</h2>\n    <p class=\"svc-p\"><strong>Data Governance Frameworks:</strong> We design and implement enterprise data governance frameworks — policies, standards, accountability structures, and tooling — that create the trusted data foundation required for regulatory compliance and advanced analytics.</p>\n    <p class=\"svc-p\"><strong>Master Data Management (MDM):</strong> Party, product, account, and reference data MDM implementations that eliminate the duplicate and conflicting records that inflate operational cost and undermine regulatory reporting.</p>\n    <p class=\"svc-p\"><strong>Data Lineage & Metadata Management:</strong> End-to-end data lineage from source systems through transformations to consumption — providing the audit trail that regulators increasingly require and that enables confident data quality management.</p>\n    <p class=\"svc-p\"><strong>Regulatory Reporting Architecture:</strong> Data architectures designed specifically for BCBS 239, IFRS 9, AML transaction monitoring, and local regulatory submissions — clean, governed data flowing directly to reporting without manual intervention.</p>",
+   "tags": [
+    "Data Governance Frameworks",
+    "Master Data Management",
+    "Data Lineage",
+    "Metadata Management",
+    "Data Quality Management",
+    "Regulatory Reporting Architecture",
+    "Enterprise Data Modelling",
+    "Data Privacy & Compliance",
+    "Data Cataloguing",
+    "Data Stewardship"
+   ],
+   "outcomes": [
+    {
+     "icon": "✅",
+     "text": "Improved regulatory compliance through data trust"
+    },
+    {
+     "icon": "📊",
+     "text": "Better data quality across all enterprise systems"
+    },
+    {
+     "icon": "📋",
+     "text": "Trusted, auditable enterprise reporting"
+    },
+    {
+     "icon": "🔐",
+     "text": "Stronger data governance and privacy controls"
+    },
+    {
+     "icon": "🤖",
+     "text": "Clean data foundation enabling AI adoption"
+    },
+    {
+     "icon": "💰",
+     "text": "Reduced cost from eliminated data duplication"
+    }
+   ]
+  },
+  "sv_credit": {
+   "num": "04",
+   "icon": "📊",
+   "cat": "Credit Risk",
+   "title": "Credit Risk Consulting",
+   "sub": "Build intelligent lending and credit risk management capabilities — from loan origination to Basel compliance, IFRS9 implementation, and risk-adjusted pricing.",
+   "body": "<p class=\"svc-p\">Credit risk sits at the heart of banking. The institutions that get it right — making faster, smarter decisions while maintaining rigorous risk discipline — create durable competitive advantage. We help banks and NBFCs build the end-to-end credit risk management capabilities that support both growth and resilience.</p>\n    <h2 class=\"svc-h2\">What We Deliver</h2>\n    <p class=\"svc-p\"><strong>Loan Origination Systems:</strong> Modern LOS platforms that compress credit decision timelines from days to hours — integrating bureau connectivity, document processing, credit policy rule engines, and automated decisioning with full audit trails.</p>\n    <p class=\"svc-p\"><strong>Credit Scoring Frameworks:</strong> Scorecards and ML-based models that go beyond bureau data — integrating GST data, bank statement analysis, UPI transaction patterns, and behavioural signals to underwrite segments traditional scoring cannot reach.</p>\n    <p class=\"svc-p\"><strong>Basel Compliance & IFRS9:</strong> Basel III/IV capital framework implementation and IFRS 9 Expected Credit Loss modelling — from methodology design through production deployment and ongoing model governance.</p>\n    <p class=\"svc-p\"><strong>Risk Analytics & Portfolio Monitoring:</strong> Early warning systems, dynamic behavioural scoring, and portfolio surveillance dashboards that surface credit quality signals before they become NPL problems.</p>",
+   "tags": [
+    "Credit Lifecycle Management",
+    "Loan Origination Systems",
+    "Credit Scoring Frameworks",
+    "Exposure Management",
+    "Basel Compliance",
+    "IFRS9 Implementation",
+    "Risk Analytics",
+    "Lending Workflow Automation",
+    "Risk-Adjusted Pricing"
+   ],
+   "outcomes": [
+    {
+     "icon": "🎯",
+     "text": "Better credit decisions with richer data signals"
+    },
+    {
+     "icon": "📉",
+     "text": "Reduced risk exposure through proactive monitoring"
+    },
+    {
+     "icon": "✅",
+     "text": "Improved Basel & IFRS9 compliance posture"
+    },
+    {
+     "icon": "⚡",
+     "text": "Faster lending operations end-to-end"
+    },
+    {
+     "icon": "🔄",
+     "text": "Intelligent collections reducing NPL formation"
+    },
+    {
+     "icon": "💰",
+     "text": "Risk-adjusted pricing improving portfolio yield"
+    }
+   ]
+  },
+  "sv_market": {
+   "num": "05",
+   "icon": "📈",
+   "cat": "Market Risk & Treasury",
+   "title": "Market Risk & Treasury Consulting",
+   "sub": "Strengthen market risk management through VaR & stress testing, treasury transformation, liquidity risk modelling, and regulatory scenario analysis and reporting.",
+   "body": "<p class=\"svc-p\">Market risk and treasury management require both analytical sophistication and operational precision. Boards and regulators expect real-time risk visibility, robust stress testing, and governance frameworks that hold up under scrutiny. We help financial institutions build the risk infrastructure that delivers genuine insight — not just regulatory box-ticking.</p>\n    <h2 class=\"svc-h2\">What We Deliver</h2>\n    <p class=\"svc-p\"><strong>Market Risk Analytics:</strong> VaR, expected shortfall, PFE, and CVA modelling frameworks — built on clean, governed risk data and designed to provide genuine trading and portfolio decision support, not just regulatory output.</p>\n    <p class=\"svc-p\"><strong>VaR & Stress Testing:</strong> Historical simulation, Monte Carlo, and parametric VaR implementations with scenario analysis frameworks that cover regulatory stress scenarios (EBA, RBI, MAS) and management-defined risk scenarios.</p>\n    <p class=\"svc-p\"><strong>Treasury Transformation:</strong> Treasury management system modernisation, real-time cash and liquidity visibility, FX exposure monitoring, and AI-driven treasury operations that give CFOs the intelligence they need at the moment they need it.</p>\n    <p class=\"svc-p\"><strong>Regulatory Reporting:</strong> FRTB, IRRBB, and local market risk regulatory reporting — data architecture and automation designed for accuracy, timeliness, and minimal manual intervention.</p>",
+   "tags": [
+    "Market Risk Analytics",
+    "VaR & Stress Testing",
+    "Treasury Transformation",
+    "Liquidity Risk Management",
+    "Interest Rate Risk Modelling",
+    "Trading Risk Monitoring",
+    "Regulatory Reporting",
+    "Scenario Analysis",
+    "Risk Data Aggregation"
+   ],
+   "outcomes": [
+    {
+     "icon": "📊",
+     "text": "Improved real-time risk visibility for decision-makers"
+    },
+    {
+     "icon": "🏦",
+     "text": "Better treasury controls and liquidity management"
+    },
+    {
+     "icon": "⚡",
+     "text": "Faster regulatory reporting with automated pipelines"
+    },
+    {
+     "icon": "✅",
+     "text": "Stronger governance and audit-ready documentation"
+    },
+    {
+     "icon": "🎯",
+     "text": "FRTB and IRRBB compliance built into architecture"
+    },
+    {
+     "icon": "💹",
+     "text": "Risk-informed trading and portfolio decisions"
+    }
+   ]
+  },
+  "sv_alm": {
+   "num": "06",
+   "icon": "⚖️",
+   "cat": "Asset Liability Management",
+   "title": "Asset Liability Management (ALM)",
+   "sub": "Optimise balance sheet, liquidity forecasting, FTP framework implementation, interest rate risk management, and regulatory liquidity compliance.",
+   "body": "<p class=\"svc-p\">ALM is the discipline that connects a bank's balance sheet position to its interest rate exposure, liquidity profile, and capital adequacy — all simultaneously. Most ALM functions operate with data that is too slow, too fragmented, and too manual to support the quality of decision-making that regulators and boards now demand. We help build the infrastructure that changes this.</p>\n    <h2 class=\"svc-h2\">What We Deliver</h2>\n    <p class=\"svc-p\"><strong>ALM Platform Consulting:</strong> We help institutions select, implement, and integrate modern ALM platforms — or build custom architectures — that consolidate balance sheet data, cash flow modelling, and liquidity risk management in a single, real-time view.</p>\n    <p class=\"svc-p\"><strong>FTP Framework Implementation:</strong> Funds Transfer Pricing frameworks that accurately allocate the cost and benefit of liquidity and interest rate risk across business lines — creating the right incentives and enabling transparent performance measurement.</p>\n    <p class=\"svc-p\"><strong>Interest Rate Risk Management:</strong> IRRBB modelling (NII sensitivity, EVE), repricing gap analysis, and behavioural modelling for non-maturity deposits — meeting regulatory requirements while providing genuine strategic insight to ALCO.</p>\n    <p class=\"svc-p\"><strong>Liquidity Risk & Compliance:</strong> LCR, NSFR, and intraday liquidity frameworks — data architecture and monitoring dashboards that provide both regulatory compliance and genuine operational liquidity management capability.</p>",
+   "tags": [
+    "ALM Platform Consulting",
+    "Liquidity Forecasting",
+    "Balance Sheet Optimisation",
+    "FTP Framework",
+    "Interest Rate Risk Management",
+    "Treasury Data Integration",
+    "Cash Flow Modelling",
+    "Regulatory Liquidity Compliance"
+   ],
+   "outcomes": [
+    {
+     "icon": "💧",
+     "text": "Better liquidity planning and real-time visibility"
+    },
+    {
+     "icon": "⚖️",
+     "text": "Improved balance sheet optimisation"
+    },
+    {
+     "icon": "🏛️",
+     "text": "Stronger ALCO decision-making with better data"
+    },
+    {
+     "icon": "✅",
+     "text": "LCR, NSFR & IRRBB regulatory compliance"
+    },
+    {
+     "icon": "💰",
+     "text": "Optimised funding cost through intelligent FTP"
+    },
+    {
+     "icon": "📊",
+     "text": "Real-time cash flow visibility across all entities"
+    }
+   ]
+  },
+  "sv_finance": {
+   "num": "07",
+   "icon": "💼",
+   "cat": "Finance Transformation",
+   "title": "Finance Transformation",
+   "sub": "Modernise enterprise finance operations — general ledger, FP&A, regulatory reporting automation, EPM, and finance operating model redesign.",
+   "body": "<p class=\"svc-p\">Finance functions in financial institutions face a dual challenge: the volume and complexity of reporting obligations is increasing while business leaders demand faster, more granular financial insight. Legacy general ledgers, manual month-end processes, and fragmented reporting systems are structurally unable to meet both demands simultaneously. Transformation is the only path.</p>\n    <h2 class=\"svc-h2\">What We Deliver</h2>\n    <p class=\"svc-p\"><strong>General Ledger Modernisation:</strong> Migration from legacy GL platforms to cloud-native, sub-ledger integrated accounting architectures — enabling real-time financial position visibility, faster close, and flexible reporting dimensionality.</p>\n    <p class=\"svc-p\"><strong>Financial Planning & Analysis (FP&A):</strong> Integrated planning, budgeting, forecasting, and scenario modelling implementations — connecting operational drivers to financial outcomes and enabling rolling forecast models that reflect business reality.</p>\n    <p class=\"svc-p\"><strong>Regulatory Reporting Automation:</strong> Automated regulatory reporting pipelines — from source system data through transformation logic to submission format — reducing the manual intervention, error risk, and resource cost of regulatory compliance.</p>\n    <p class=\"svc-p\"><strong>Finance Operating Model Redesign:</strong> We help finance functions redesign their operating model around automation — identifying which activities should be centralised, automated, or eliminated, and designing the organisational structure that delivers both efficiency and insight.</p>",
+   "tags": [
+    "Finance Transformation",
+    "General Ledger Modernisation",
+    "Financial Planning & Analysis",
+    "Regulatory Reporting Automation",
+    "Enterprise Performance Management",
+    "Financial Data Integration",
+    "Cost Optimisation",
+    "Finance Operating Model"
+   ],
+   "outcomes": [
+    {
+     "icon": "⚡",
+     "text": "Faster financial close — days not weeks"
+    },
+    {
+     "icon": "📋",
+     "text": "Improved financial governance and accuracy"
+    },
+    {
+     "icon": "🤖",
+     "text": "Automated regulatory reporting reducing manual effort"
+    },
+    {
+     "icon": "💰",
+     "text": "Better operational efficiency and cost reduction"
+    },
+    {
+     "icon": "📊",
+     "text": "Real-time financial insight for leadership"
+    },
+    {
+     "icon": "🔄",
+     "text": "Integrated FP&A with rolling forecasts"
+    }
+   ]
+  },
+  "sv_auto": {
+   "num": "08",
+   "icon": "🤖",
+   "cat": "Hyperautomation",
+   "title": "Hyperautomation & Intelligent Operations",
+   "sub": "Automate banking operations with AI-driven workflows: RPA, intelligent document processing, process mining, and enterprise automation architecture.",
+   "body": "<p class=\"svc-p\">Hyperautomation is not RPA with a new name. It is the combination of multiple automation technologies — RPA, AI, IDP, process mining, and orchestration platforms — applied intelligently across end-to-end business processes to achieve outcomes that no single technology can deliver alone. In banking, the opportunity is enormous: high-volume, rules-intensive processes that have historically required large operations teams.</p>\n    <h2 class=\"svc-h2\">What We Deliver</h2>\n    <p class=\"svc-p\"><strong>Robotic Process Automation (RPA):</strong> Bot implementation across high-volume banking operations — account opening, transaction processing, reconciliations, regulatory reporting, and customer servicing — with governance frameworks that keep the bot estate manageable at scale.</p>\n    <p class=\"svc-p\"><strong>Intelligent Document Processing:</strong> AI-powered document ingestion — KYC documents, financial statements, trade confirmations, contracts, regulatory filings — processed with human-level accuracy and structured output. Seconds, not hours.</p>\n    <p class=\"svc-p\"><strong>Process Mining:</strong> Data-driven discovery of process inefficiencies, bottlenecks, and automation opportunities — grounding transformation programmes in operational reality rather than assumption or anecdote.</p>\n    <p class=\"svc-p\"><strong>Agentic Workflow Orchestration:</strong> Next-generation automation where AI agents manage multi-step processes autonomously — escalating to humans only when genuinely necessary, and learning from each interaction.</p>",
+   "tags": [
+    "Robotic Process Automation",
+    "AI-Powered Workflow Automation",
+    "Intelligent Document Processing",
+    "Process Mining",
+    "Workflow Orchestration",
+    "Enterprise Automation Architecture",
+    "Operational Efficiency",
+    "Digital Operations Transformation"
+   ],
+   "outcomes": [
+    {
+     "icon": "💰",
+     "text": "40–70% reduction in targeted operational costs"
+    },
+    {
+     "icon": "⚡",
+     "text": "Faster processing time across all automated workflows"
+    },
+    {
+     "icon": "📈",
+     "text": "Increased automation efficiency and accuracy"
+    },
+    {
+     "icon": "🔄",
+     "text": "Improved operational scalability without headcount growth"
+    },
+    {
+     "icon": "🤖",
+     "text": "AI-powered document processing at human accuracy"
+    },
+    {
+     "icon": "🔍",
+     "text": "Process mining revealing real automation opportunity"
+    }
+   ]
+  },
+  "sv_capital": {
+   "num": "09",
+   "icon": "🏦",
+   "cat": "Capital Markets",
+   "title": "Capital Markets Front-to-Back Transformation",
+   "sub": "End-to-end capital markets consulting — front-office trading, middle-office risk, back-office settlement, trade lifecycle management, and post-trade automation.",
+   "body": "<p class=\"svc-p\">Capital markets technology has accumulated decades of tactical complexity — siloed systems, manual reconciliation, and fragmented data architectures that create operational risk and operational cost simultaneously. The firms investing now in clean, integrated, front-to-back architectures are building structural advantages that will compound for years.</p>\n    <h2 class=\"svc-h2\">What We Deliver</h2>\n    <p class=\"svc-p\"><strong>Front-to-Back Integration:</strong> Eliminating the silos and reconciliation overhead that characterise most capital markets stacks — building integrated data flows from pre-trade through settlement that provide real-time position and P&L visibility with minimal operational intervention.</p>\n    <p class=\"svc-p\"><strong>Middle-Office Risk Integration:</strong> Risk systems that provide traders, risk managers, and senior leadership with real-time exposure visibility — VaR, PFE, limits monitoring — integrated directly with front-office execution systems.</p>\n    <p class=\"svc-p\"><strong>Settlement Modernisation:</strong> T+1 readiness, CSD integration, and securities processing modernisation — building the operational capability to meet current and future settlement cycle compression requirements.</p>\n    <p class=\"svc-p\"><strong>Regulatory Trade Reporting:</strong> EMIR, MiFID II, SFTR, and jurisdictional trade reporting architectures designed for accuracy, timeliness, and operational efficiency — with automated reconciliation and exception management built in.</p>",
+   "tags": [
+    "Front-Office Trading Platforms",
+    "Middle-Office Risk Integration",
+    "Back-Office Settlement",
+    "Trade Lifecycle Management",
+    "Securities Processing",
+    "Clearing & Settlement",
+    "Trading Data Integration",
+    "Regulatory Trade Reporting",
+    "Post-Trade Automation"
+   ],
+   "outcomes": [
+    {
+     "icon": "🔗",
+     "text": "Improved trade lifecycle visibility across F2B"
+    },
+    {
+     "icon": "⚡",
+     "text": "Faster settlement processing and T+1 readiness"
+    },
+    {
+     "icon": "📉",
+     "text": "Reduced operational risk at every handoff point"
+    },
+    {
+     "icon": "✅",
+     "text": "EMIR, MiFID II & SFTR compliance built in"
+    },
+    {
+     "icon": "🔄",
+     "text": "Straight-through processing for standard trades"
+    },
+    {
+     "icon": "💰",
+     "text": "Reduced operational cost across the trade lifecycle"
+    }
+   ]
+  },
+  "sv_kyc": {
+   "num": "10",
+   "icon": "🔍",
+   "cat": "Compliance & KYC",
+   "title": "KYC, Customer Onboarding & AML",
+   "sub": "Accelerate onboarding and strengthen compliance: digital KYC transformation, AML monitoring, fraud detection, sanctions screening, and compliance workflow automation.",
+   "body": "<p class=\"svc-p\">KYC and AML compliance is broken at most banks — not from lack of investment, but from wrong architecture. Manual review bottlenecks, inconsistent analyst judgement, fragmented data, and point-in-time KYC snapshots create both poor customer experience and genuine compliance risk. We redesign the architecture from first principles.</p>\n    <h2 class=\"svc-h2\">What We Deliver</h2>\n    <p class=\"svc-p\"><strong>Digital Customer Onboarding:</strong> End-to-end digital onboarding journeys — reducing time-to-account from weeks to minutes using intelligent document processing, real-time data enrichment, and risk-adaptive workflow orchestration.</p>\n    <p class=\"svc-p\"><strong>KYC Transformation:</strong> AI-driven KYC platforms that process identity documents, company filings, and source-of-wealth evidence with analyst-level accuracy — producing structured, auditable outputs rather than analyst notes.</p>\n    <p class=\"svc-p\"><strong>AML Monitoring Systems:</strong> Modern transaction monitoring architectures — rules-based and ML-based — with lower false positive rates, better explainability, and tighter integration with the customer risk profile than legacy systems can achieve.</p>\n    <p class=\"svc-p\"><strong>Sanctions Screening & CDD/EDD:</strong> Real-time sanctions screening against global lists, automated PEP identification, CDD/EDD workflow orchestration with risk-adaptive depth of due diligence, and continuous monitoring that fires when customer risk profiles change.</p>",
+   "tags": [
+    "Digital Customer Onboarding",
+    "KYC Transformation",
+    "AML Monitoring",
+    "Fraud Detection",
+    "Customer Due Diligence",
+    "Enhanced Due Diligence",
+    "Sanctions Screening",
+    "Compliance Workflow Automation",
+    "Identity Verification"
+   ],
+   "outcomes": [
+    {
+     "icon": "⚡",
+     "text": "Onboarding reduced from weeks to minutes"
+    },
+    {
+     "icon": "✅",
+     "text": "Improved AML compliance and audit readiness"
+    },
+    {
+     "icon": "🛡️",
+     "text": "Reduced fraud exposure through intelligent detection"
+    },
+    {
+     "icon": "😊",
+     "text": "Better customer experience through digital journeys"
+    },
+    {
+     "icon": "🎯",
+     "text": "Lower false positive rates in transaction monitoring"
+    },
+    {
+     "icon": "🔄",
+     "text": "Continuous KYC monitoring replacing point-in-time reviews"
+    }
+   ]
+  },
+  "sv_ai": {
+   "num": "11",
+   "icon": "✦",
+   "cat": "Agentic AI — Flagship Practice",
+   "title": "Agentic AI & Intelligent Banking Solutions",
+   "sub": "Autonomous AI systems that reason, act, and orchestrate across banking operations — from credit decisions to regulatory reporting — without waiting to be told what to do next.",
+   "body": "<p class=\"svc-p\">Agentic AI is not a smarter chatbot or a more capable RPA bot. It is a fundamentally new class of system — one that can reason across multiple steps, invoke tools autonomously, adapt to unexpected situations, and pursue goals without requiring human intervention at every decision point. In banking, this unlocks a new frontier of operational capability.</p>\n    <h2 class=\"svc-h2\">What We Deliver</h2>\n    <p class=\"svc-p\"><strong>Agentic AI Architecture:</strong> We design the full agent infrastructure stack — orchestration layer (LangGraph, AutoGen, or bespoke), tool registry, memory architecture, guardrail framework, and audit trail — purpose-built for the compliance and governance requirements of regulated banking environments.</p>\n    <p class=\"svc-p\"><strong>AI Banking Assistants:</strong> Intelligent assistants for relationship managers, credit analysts, compliance officers, and treasury teams — providing real-time intelligence, automating routine tasks, and surfacing insights from data that humans cannot process at speed.</p>\n    <p class=\"svc-p\"><strong>Decision Intelligence Systems:</strong> AI systems that augment human decision-making in credit, risk, and compliance — providing explainable recommendations backed by evidence, with full audit trails that satisfy model risk governance requirements.</p>\n    <p class=\"svc-p\"><strong>AI Governance Frameworks:</strong> Model risk management, AI policy frameworks, bias testing, and regulatory compliance architecture for AI systems — ensuring that AI deployment in your organisation meets both internal governance standards and emerging regulatory expectations.</p>\n    <div class=\"svc-callout\"><p>\"The banks that will lead the next decade are already building the architectural infrastructure — tool registries, orchestration frameworks, governance models — that allow agentic systems to operate safely at enterprise scale.\"</p></div>",
+   "tags": [
+    "Agentic AI Architecture",
+    "AI Banking Assistants",
+    "Conversational AI",
+    "Decision Intelligence",
+    "Autonomous Workflow Orchestration",
+    "Enterprise AI Enablement",
+    "AI Governance Frameworks",
+    "Intelligent Operations",
+    "AI-Powered Compliance"
+   ],
+   "outcomes": [
+    {
+     "icon": "🤖",
+     "text": "Intelligent process automation beyond RPA limitations"
+    },
+    {
+     "icon": "🎯",
+     "text": "Improved decision-making with explainable AI"
+    },
+    {
+     "icon": "⚡",
+     "text": "Enhanced operational productivity across all functions"
+    },
+    {
+     "icon": "📈",
+     "text": "Scalable AI transformation without proportionate cost growth"
+    },
+    {
+     "icon": "✅",
+     "text": "AI governance meeting regulatory expectations"
+    },
+    {
+     "icon": "🔮",
+     "text": "Future-ready architecture for continued AI advancement"
+    }
+   ]
+  }
+ },
+ "industries": {
+  "retail": {
+   "icon": "🏪",
+   "label": "Industry Focus",
+   "title": "Retail Banking",
+   "sub": "Helping retail banks reimagine how they serve millions of customers — from core modernisation to hyper-personalised digital experiences powered by AI.",
+   "body": "<p class=\"ind-p\">Retail banking is undergoing its most fundamental transformation since the introduction of ATMs. Customer expectations — shaped by digital-native platforms, super-apps, and embedded finance — have moved far beyond what most retail banking architectures were designed to deliver. At the same time, margin pressure, regulatory intensity, and the threat of fintech competition have made the cost of standing still unacceptably high.</p>\n    <div class=\"ind-divider\"></div>\n    <div class=\"ind-section-title\">Where We Focus</div>\n    <p class=\"ind-p\"><strong>Core Banking Modernisation:</strong> We help retail banks move off brittle legacy cores — whether through phased migration, strangler-fig API wrapping, or full replacement — with BIAN-aligned architectures that support rapid product innovation without integration debt.</p>\n    <p class=\"ind-p\"><strong>Digital Onboarding & KYC:</strong> We redesign customer acquisition journeys end-to-end — reducing onboarding from days to minutes using intelligent document processing, real-time data enrichment, and risk-adaptive workflow orchestration.</p>\n    <p class=\"ind-p\"><strong>Personalisation at Scale:</strong> We build the data and AI infrastructure that enables true behavioural personalisation — product recommendations, proactive financial guidance, and contextual engagement that increases wallet share without increasing acquisition cost.</p>\n    <p class=\"ind-p\"><strong>Operational Efficiency:</strong> Hyperautomation applied to back-office retail banking operations — account servicing, dispute management, loan processing, and complaints handling — delivers 40–70% cost reduction in targeted process areas.</p>",
+   "services": [
+    "Core Banking Modernisation",
+    "BIAN Architecture",
+    "Digital Onboarding",
+    "KYC & AML",
+    "Hyperautomation",
+    "Data Governance",
+    "Customer Analytics",
+    "Open Banking APIs",
+    "Regulatory Reporting",
+    "Agentic AI Banking"
+   ],
+   "outcomes": [
+    {
+     "icon": "⚡",
+     "text": "Onboarding reduced from days to minutes"
+    },
+    {
+     "icon": "💰",
+     "text": "30–50% reduction in operational cost per account"
+    },
+    {
+     "icon": "📈",
+     "text": "Faster product launch via BIAN-aligned APIs"
+    },
+    {
+     "icon": "🎯",
+     "text": "AI-driven personalisation increasing wallet share"
+    },
+    {
+     "icon": "✅",
+     "text": "Improved KYC & AML compliance posture"
+    },
+    {
+     "icon": "🔗",
+     "text": "Open banking ecosystem readiness"
+    }
+   ]
+  },
+  "corporate": {
+   "icon": "🏢",
+   "label": "Industry Focus",
+   "title": "Corporate Banking",
+   "sub": "Supporting corporate banks in building the sophisticated, data-rich platforms their institutional clients demand — from complex lending to transaction banking excellence.",
+   "body": "<p class=\"ind-p\">Corporate banking clients are more sophisticated, more demanding, and better-informed than ever. They compare their bank's digital capabilities against every other platform they use professionally. They expect real-time visibility into their positions, seamless cross-border transaction execution, and relationship managers backed by data rather than gut instinct. Meeting these expectations requires a fundamental rethink of both technology architecture and operating model.</p>\n    <div class=\"ind-divider\"></div>\n    <div class=\"ind-section-title\">Where We Focus</div>\n    <p class=\"ind-p\"><strong>Transaction Banking Platforms:</strong> We architect modern cash management, trade finance, and liquidity management platforms that provide corporates with the real-time treasury visibility and control they expect — built on open APIs and event-driven architecture.</p>\n    <p class=\"ind-p\"><strong>Commercial Lending Transformation:</strong> Complex credit origination, structuring, and monitoring workflows redesigned around intelligent automation — reducing credit decision timelines from weeks to days without compromising risk rigour.</p>\n    <p class=\"ind-p\"><strong>Corporate Data Intelligence:</strong> Relationship managers equipped with AI-generated client intelligence — proactive alerts, cross-sell signals, early warning indicators — derived from transaction data, market signals, and external feeds.</p>\n    <p class=\"ind-p\"><strong>Regulatory & Compliance Architecture:</strong> Basel compliance, IFRS 9 implementation, and AML monitoring architectures built to handle the complexity and counterparty diversity of corporate banking portfolios.</p>",
+   "services": [
+    "Transaction Banking Architecture",
+    "Commercial Lending Systems",
+    "Credit Risk Frameworks",
+    "Basel Compliance",
+    "IFRS9 Implementation",
+    "Cash Management Platforms",
+    "Trade Finance Technology",
+    "KYC & Due Diligence",
+    "Data Governance",
+    "Regulatory Reporting"
+   ],
+   "outcomes": [
+    {
+     "icon": "⏱️",
+     "text": "Credit decisions accelerated from weeks to days"
+    },
+    {
+     "icon": "🌐",
+     "text": "Real-time treasury visibility for corporate clients"
+    },
+    {
+     "icon": "📊",
+     "text": "AI-powered relationship intelligence for RMs"
+    },
+    {
+     "icon": "✅",
+     "text": "Basel & IFRS9 compliance built into architecture"
+    },
+    {
+     "icon": "🔄",
+     "text": "Straight-through processing for routine transactions"
+    },
+    {
+     "icon": "💼",
+     "text": "Reduced cost-to-serve per corporate client"
+    }
+   ]
+  },
+  "investment": {
+   "icon": "📉",
+   "label": "Industry Focus",
+   "title": "Investment Banking",
+   "sub": "Enabling investment banks to modernise their front-to-back infrastructure, reduce operational risk, and move faster in markets that reward agility.",
+   "body": "<p class=\"ind-p\">Investment banking technology has long been defined by complexity — complex instruments, complex workflows, complex regulatory requirements, and the accumulated complexity of decades of tactical solutions layered on top of each other. The banks that win in the next decade will be those that find ways to reduce this complexity systematically, building clean, integrated front-to-back architectures that support both speed and control.</p>\n    <div class=\"ind-divider\"></div>\n    <div class=\"ind-section-title\">Where We Focus</div>\n    <p class=\"ind-p\"><strong>Front-to-Back Transformation:</strong> We help investment banks design integrated technology architectures that span front-office trading, middle-office risk and compliance, and back-office settlement — eliminating the reconciliation overhead and operational risk that accumulates at every handoff point.</p>\n    <p class=\"ind-p\"><strong>Market Risk & Analytics:</strong> VaR modelling, stress testing, and scenario analysis frameworks that provide genuine risk transparency — not just regulatory compliance — and feed directly into trading and portfolio decisions.</p>\n    <p class=\"ind-p\"><strong>Regulatory Trade Reporting:</strong> EMIR, MiFID II, DTCC, and ASIC trade reporting architectures designed for accuracy, completeness, and operational efficiency — with automated reconciliation and exception management.</p>\n    <p class=\"ind-p\"><strong>Post-Trade Modernisation:</strong> Settlement system modernisation, clearing and custody integration, and corporate actions processing redesigned for the speed and accuracy demands of modern markets.</p>",
+   "services": [
+    "Capital Markets F2B",
+    "Front-Office Trading Platforms",
+    "Market Risk Analytics",
+    "VaR & Stress Testing",
+    "Trade Lifecycle Management",
+    "Regulatory Trade Reporting",
+    "Post-Trade Automation",
+    "Settlement Modernisation",
+    "Data Governance",
+    "Clearing & Custody Integration"
+   ],
+   "outcomes": [
+    {
+     "icon": "⚡",
+     "text": "Faster trade lifecycle from execution to settlement"
+    },
+    {
+     "icon": "🎯",
+     "text": "Reduced operational risk across F2B workflows"
+    },
+    {
+     "icon": "📋",
+     "text": "Automated regulatory reporting with audit trail"
+    },
+    {
+     "icon": "💹",
+     "text": "Real-time market risk transparency for traders"
+    },
+    {
+     "icon": "🔄",
+     "text": "Straight-through processing for standard trades"
+    },
+    {
+     "icon": "✅",
+     "text": "EMIR, MiFID II, DTCC compliance readiness"
+    }
+   ]
+  },
+  "digital": {
+   "icon": "📱",
+   "label": "Industry Focus",
+   "title": "Digital Banking",
+   "sub": "Helping digital banks and neobanks build the scalable, intelligent, and cost-efficient platforms needed to compete, grow, and sustain profitability.",
+   "body": "<p class=\"ind-p\">Digital banks were born with the advantage of a clean sheet — no legacy core, no branch network overhead, no accumulated technical debt. But clean sheets don't stay clean for long. As digital banks scale, they face their own version of complexity: data governance gaps, growing regulatory obligations, the need for more sophisticated credit and risk capabilities, and the challenge of building profitability on a unit economics model that requires scale to work.</p>\n    <div class=\"ind-divider\"></div>\n    <div class=\"ind-section-title\">Where We Focus</div>\n    <p class=\"ind-p\"><strong>Scalable Architecture Design:</strong> We help digital banks design technology architectures that scale gracefully — API-first, cloud-native, BIAN-aligned — so that the infrastructure built at 100,000 customers still works efficiently at 10 million.</p>\n    <p class=\"ind-p\"><strong>Data Infrastructure & Governance:</strong> The data advantage that digital banks theoretically possess is only realised with proper data governance, MDM, and analytics infrastructure. We help digital banks build the data foundations that enable real personalisation, intelligent credit decisions, and regulatory compliance at scale.</p>\n    <p class=\"ind-p\"><strong>Credit & Risk Capability Build:</strong> Digital banks moving into lending need sophisticated credit scoring, underwriting, and monitoring capabilities. We build these from the ground up — cloud-native, data-driven, and regulatory-compliant from day one.</p>\n    <p class=\"ind-p\"><strong>Regulatory Scaling:</strong> As digital banks grow, regulatory obligations grow with them. We help design compliance architecture — AML, KYC, data privacy, prudential requirements — that scales without proportionally scaling the compliance team headcount.</p>",
+   "services": [
+    "Cloud-Native Architecture",
+    "BIAN API Design",
+    "Data Governance & MDM",
+    "Credit Scoring Frameworks",
+    "AML & KYC Automation",
+    "Regulatory Reporting",
+    "Agentic AI Integration",
+    "Open Banking APIs",
+    "Hyperautomation",
+    "Finance Transformation"
+   ],
+   "outcomes": [
+    {
+     "icon": "🚀",
+     "text": "Architecture that scales from launch to maturity"
+    },
+    {
+     "icon": "💰",
+     "text": "Improved unit economics through automation"
+    },
+    {
+     "icon": "📊",
+     "text": "Data infrastructure enabling real personalisation"
+    },
+    {
+     "icon": "✅",
+     "text": "Compliance readiness without headcount scaling"
+    },
+    {
+     "icon": "⚡",
+     "text": "Credit capability built for digital-native speed"
+    },
+    {
+     "icon": "🔗",
+     "text": "Open banking ecosystem integration"
+    }
+   ]
+  },
+  "fintech": {
+   "icon": "🚀",
+   "label": "Industry Focus",
+   "title": "Fintech",
+   "sub": "Partnering with fintech companies to build robust, scalable, and regulation-ready platforms that can compete with established financial institutions.",
+   "body": "<p class=\"ind-p\">Fintechs move fast — and that speed is their greatest competitive advantage. But speed without architecture creates fragility. The fintechs that graduate from startup to scale-up to sustainable business are those that invest at the right moments in the infrastructure, governance, and regulatory capability that allow them to operate at enterprise scale without slowing down.</p>\n    <div class=\"ind-divider\"></div>\n    <div class=\"ind-section-title\">Where We Focus</div>\n    <p class=\"ind-p\"><strong>Architecture for Scale:</strong> We help fintechs identify the architectural debt that will bite them at scale and design the right remediation path — whether that's API standardisation, data model rationalisation, or cloud infrastructure redesign — without stopping product development.</p>\n    <p class=\"ind-p\"><strong>Regulatory & Licensing Support:</strong> As fintechs seek banking licences, payment institution authorisations, or expanded regulatory permissions, we help design the compliance architecture, governance frameworks, and operational controls that regulators require.</p>\n    <p class=\"ind-p\"><strong>Banking Partnership Integration:</strong> Fintechs integrating with banks as partners, sponsors, or embedded finance providers need robust, standardised integration architecture. We design these integrations to be durable, auditable, and scalable.</p>\n    <p class=\"ind-p\"><strong>AI & Automation Advantage:</strong> We help fintechs embed intelligent automation and agentic AI across their operations — converting the cost advantage of a lean team into a structural efficiency advantage that grows with scale.</p>",
+   "services": [
+    "Scalable Platform Architecture",
+    "Regulatory Compliance Design",
+    "API Governance",
+    "Banking Integration",
+    "KYC & AML Frameworks",
+    "Data Governance",
+    "Agentic AI",
+    "Hyperautomation",
+    "Payment Architecture",
+    "Risk Frameworks"
+   ],
+   "outcomes": [
+    {
+     "icon": "📈",
+     "text": "Architecture that supports rapid scale"
+    },
+    {
+     "icon": "✅",
+     "text": "Regulatory readiness for licensing milestones"
+    },
+    {
+     "icon": "🔗",
+     "text": "Durable banking partner integrations"
+    },
+    {
+     "icon": "🤖",
+     "text": "AI advantage embedded across operations"
+    },
+    {
+     "icon": "🛡️",
+     "text": "Compliance governance without slowing velocity"
+    },
+    {
+     "icon": "💰",
+     "text": "Unit economics improvement through automation"
+    }
+   ]
+  },
+  "payments": {
+   "icon": "💳",
+   "label": "Industry Focus",
+   "title": "Payments & Cards",
+   "sub": "Modernising payment infrastructures, card platforms, and acquiring ecosystems for the era of real-time, cross-border, and embedded payments.",
+   "body": "<p class=\"ind-p\">The payments industry is in the middle of the most significant infrastructure transition in decades. ISO 20022 migration, real-time payment network expansion, the rise of digital wallets and embedded payments, cross-border payment modernisation, and the continued evolution of card scheme requirements are all creating simultaneous pressure on payment technology stacks that were not built for this pace of change.</p>\n    <div class=\"ind-divider\"></div>\n    <div class=\"ind-section-title\">Where We Focus</div>\n    <p class=\"ind-p\"><strong>Payment Hub Transformation:</strong> We design and implement modern payment hub architectures that support multiple payment rails — SWIFT, SEPA, UPI, RTP, card schemes — from a single, unified processing platform with real-time visibility across all transaction flows.</p>\n    <p class=\"ind-p\"><strong>ISO 20022 Migration:</strong> End-to-end ISO 20022 migration programmes — not just messaging gateway compliance, but full data model transformation, AML engine reconfiguration, and regulatory reporting alignment.</p>\n    <p class=\"ind-p\"><strong>Card Platform Modernisation:</strong> Issuer and acquirer processing platform modernisation — from authorisation and clearing to settlement and dispute management — with modern APIs that support digital wallet integration and embedded finance use cases.</p>\n    <p class=\"ind-p\"><strong>Cross-Border Payments:</strong> SWIFT gpi, correspondent banking optimisation, and emerging real-time cross-border payment integration designed for the transparency, speed, and traceability demands of modern corporates and consumers.</p>",
+   "services": [
+    "Payment Hub Architecture",
+    "ISO 20022 Migration",
+    "Real-Time Payments",
+    "SWIFT Modernisation",
+    "Card Platform Modernisation",
+    "UPI & Digital Wallets",
+    "Cross-Border Payments",
+    "Reconciliation Systems",
+    "Fraud Detection",
+    "Merchant Acquiring"
+   ],
+   "outcomes": [
+    {
+     "icon": "⚡",
+     "text": "Real-time payment processing across all rails"
+    },
+    {
+     "icon": "🌐",
+     "text": "Seamless cross-border payment capability"
+    },
+    {
+     "icon": "📊",
+     "text": "Full transaction visibility and traceability"
+    },
+    {
+     "icon": "✅",
+     "text": "ISO 20022 compliance — surface and substantive"
+    },
+    {
+     "icon": "🔄",
+     "text": "Unified hub replacing fragmented payment silos"
+    },
+    {
+     "icon": "🛡️",
+     "text": "Intelligent fraud detection with lower false positives"
+    }
+   ]
+  },
+  "insurance": {
+   "icon": "🛡️",
+   "label": "Industry Focus",
+   "title": "Insurance",
+   "sub": "Helping insurers modernise their data, technology, and operating models to compete in an industry being reshaped by AI, embedded distribution, and real-time risk.",
+   "body": "<p class=\"ind-p\">Insurance is experiencing a structural transformation driven by three forces simultaneously: the availability of new data sources that fundamentally change how risk can be priced and monitored; the shift to embedded and platform-based distribution that is changing how products reach customers; and the growing expectation of digital-first claims and servicing experiences that legacy infrastructure was not built to support.</p>\n    <div class=\"ind-divider\"></div>\n    <div class=\"ind-section-title\">Where We Focus</div>\n    <p class=\"ind-p\"><strong>Core System Modernisation:</strong> Policy administration, claims management, and billing system modernisation — replacing brittle legacy platforms with cloud-native, API-first architectures that support product agility and digital distribution.</p>\n    <p class=\"ind-p\"><strong>Data & Analytics Platforms:</strong> We build the data infrastructure that allows insurers to leverage telematics, IoT, alternative data, and behavioural signals for more accurate risk pricing, fraud detection, and proactive customer engagement.</p>\n    <p class=\"ind-p\"><strong>AI-Driven Claims:</strong> Intelligent claims triage, automated straight-through processing for low-complexity claims, and AI-assisted assessment for complex cases — dramatically reducing claims cycle time and leakage.</p>\n    <p class=\"ind-p\"><strong>Regulatory Compliance:</strong> Solvency II, IFRS 17, and local regulatory reporting frameworks — data architecture and reporting automation designed to meet evolving requirements without proportionate compliance cost growth.</p>",
+   "services": [
+    "Policy Administration Modernisation",
+    "Claims Automation",
+    "Data Governance & Analytics",
+    "AI-Driven Risk Pricing",
+    "Fraud Detection",
+    "Regulatory Reporting",
+    "IFRS 17 Implementation",
+    "Digital Onboarding",
+    "Hyperautomation",
+    "Embedded Insurance APIs"
+   ],
+   "outcomes": [
+    {
+     "icon": "⚡",
+     "text": "Claims cycle time reduced by 40–60%"
+    },
+    {
+     "icon": "🎯",
+     "text": "More accurate risk pricing using alternative data"
+    },
+    {
+     "icon": "✅",
+     "text": "IFRS 17 & Solvency II compliance readiness"
+    },
+    {
+     "icon": "🤖",
+     "text": "AI-automated straight-through claims processing"
+    },
+    {
+     "icon": "📊",
+     "text": "Real-time portfolio risk visibility"
+    },
+    {
+     "icon": "💰",
+     "text": "Reduced claims leakage through intelligent triage"
+    }
+   ]
+  },
+  "lending": {
+   "icon": "🏘️",
+   "label": "Industry Focus",
+   "title": "Lending & NBFCs",
+   "sub": "Building modern, data-driven lending platforms that enable NBFCs and specialist lenders to underwrite smarter, serve faster, and manage risk with greater precision.",
+   "body": "<p class=\"ind-p\">Non-bank financial companies and specialist lenders occupy one of the most dynamic and competitively intense segments of financial services. They serve customer segments that traditional banks under-serve, move faster than banks, and increasingly compete with digital-native lenders that have rebuilt credit underwriting from first principles using alternative data and machine learning. Winning in this environment requires both speed and sophistication.</p>\n    <div class=\"ind-divider\"></div>\n    <div class=\"ind-section-title\">Where We Focus</div>\n    <p class=\"ind-p\"><strong>Loan Origination Systems:</strong> Modern LOS platforms that compress credit decision timelines from days to hours — with integrated bureau connectivity, document processing, and credit policy rule engines that support rapid product and segment expansion.</p>\n    <p class=\"ind-p\"><strong>Credit Scoring & Alternative Data:</strong> We build credit scoring frameworks that go beyond bureau data — integrating GST data, bank statement analysis, UPI transaction patterns, and behavioural signals to underwrite segments that conventional scoring cannot reach.</p>\n    <p class=\"ind-p\"><strong>Portfolio Monitoring & Collections:</strong> Early warning systems, dynamic behavioural scoring, and intelligent collections workflow orchestration — ensuring that credit quality is managed proactively, not reactively.</p>\n    <p class=\"ind-p\"><strong>Regulatory Compliance:</strong> RBI compliance architecture for NBFCs — Fair Practices Code, digital lending guidelines, interest rate transparency requirements, and KYC/AML obligations — designed to scale with growth rather than requiring proportionate compliance team expansion.</p>",
+   "services": [
+    "Loan Origination Systems",
+    "Credit Scoring Frameworks",
+    "Alternative Data Integration",
+    "Portfolio Risk Monitoring",
+    "Collections Automation",
+    "KYC & AML",
+    "Regulatory Compliance",
+    "Data Governance",
+    "Underwriting Automation",
+    "IFRS9 for NBFCs"
+   ],
+   "outcomes": [
+    {
+     "icon": "⚡",
+     "text": "Credit decisions in hours rather than days"
+    },
+    {
+     "icon": "🎯",
+     "text": "Expanded addressable market via alternative data scoring"
+    },
+    {
+     "icon": "📊",
+     "text": "Proactive portfolio risk monitoring with early warnings"
+    },
+    {
+     "icon": "✅",
+     "text": "RBI & digital lending guideline compliance"
+    },
+    {
+     "icon": "💰",
+     "text": "Reduced cost per loan through automation"
+    },
+    {
+     "icon": "🔄",
+     "text": "Intelligent collections reducing NPL formation"
+    }
+   ]
+  },
+  "capital": {
+   "icon": "📊",
+   "label": "Industry Focus",
+   "title": "Capital Markets",
+   "sub": "Enabling capital markets firms to build integrated, efficient, and regulation-ready front-to-back technology infrastructures for modern markets.",
+   "body": "<p class=\"ind-p\">Capital markets technology is at an inflection point. The combination of regulatory pressure — EMIR, MiFID, Basel IV, T+1 settlement — increased market volatility, and the competitive advantages available from AI and data analytics is forcing firms to fundamentally rethink technology architectures that have accumulated decades of tactical complexity. The firms investing now in clean, integrated, data-rich architectures are building a structural advantage that will compound for years.</p>\n    <div class=\"ind-divider\"></div>\n    <div class=\"ind-section-title\">Where We Focus</div>\n    <p class=\"ind-p\"><strong>Front-to-Back Integration:</strong> Eliminating the silos and reconciliation overhead that define most capital markets technology stacks — building integrated data flows from pre-trade through to settlement that provide real-time position visibility and operational efficiency.</p>\n    <p class=\"ind-p\"><strong>Market & Counterparty Risk:</strong> Risk analytics infrastructure that provides traders, risk managers, and senior leadership with the real-time risk visibility that modern markets demand — VaR, PFE, CVA, stress testing — built on clean, governed data.</p>\n    <p class=\"ind-p\"><strong>Trade Reporting & Compliance:</strong> EMIR, MiFID II, SFTR, and jurisdictional trade reporting architectures — designed for accuracy, timeliness, and operational efficiency, with reconciliation and exception management built in from the start.</p>\n    <p class=\"ind-p\"><strong>Settlement Modernisation:</strong> T+1 readiness, CSD integration, and securities processing modernisation — building the operational capability to meet both current requirements and the continued compression of settlement cycles that regulators globally are pursuing.</p>",
+   "services": [
+    "Capital Markets F2B Architecture",
+    "Market Risk Analytics",
+    "VaR & Stress Testing",
+    "Trade Lifecycle Management",
+    "Regulatory Trade Reporting",
+    "Post-Trade Automation",
+    "Settlement Modernisation",
+    "Counterparty Risk",
+    "Data Governance",
+    "Clearing & Custody"
+   ],
+   "outcomes": [
+    {
+     "icon": "🔗",
+     "text": "Integrated F2B data eliminating reconciliation overhead"
+    },
+    {
+     "icon": "⚡",
+     "text": "T+1 settlement readiness across asset classes"
+    },
+    {
+     "icon": "📊",
+     "text": "Real-time risk visibility for traders and risk managers"
+    },
+    {
+     "icon": "✅",
+     "text": "EMIR, MiFID II & SFTR compliance built in"
+    },
+    {
+     "icon": "🎯",
+     "text": "Straight-through processing for standard trades"
+    },
+    {
+     "icon": "💰",
+     "text": "Operational cost reduction across the trade lifecycle"
+    }
+   ]
+  },
+  "treasury": {
+   "icon": "🏦",
+   "label": "Industry Focus",
+   "title": "Treasury Operations",
+   "sub": "Transforming treasury functions into real-time, AI-augmented nerve centres that provide genuine financial control, liquidity visibility, and strategic value.",
+   "body": "<p class=\"ind-p\">Treasury has historically operated at the intersection of finance, risk, and technology — but the tools available to treasury teams have often lagged behind the sophistication of the challenge. Manual data aggregation, spreadsheet-based modelling, and fragmented system landscapes have left many treasury functions providing T+1 visibility in a world that demands real-time intelligence. The technology and data capabilities now exist to fix this — fundamentally.</p>\n    <div class=\"ind-divider\"></div>\n    <div class=\"ind-section-title\">Where We Focus</div>\n    <p class=\"ind-p\"><strong>Treasury Management System Modernisation:</strong> We help organisations select, implement, and integrate modern TMS platforms — or build custom treasury architectures — that provide real-time cash and liquidity visibility across entities, currencies, and accounts.</p>\n    <p class=\"ind-p\"><strong>ALM & Liquidity Risk:</strong> Asset Liability Management frameworks that connect balance sheet data, cash flow modelling, and liquidity risk management in a single, integrated view — with FTP frameworks that accurately transfer the cost and benefit of liquidity across business lines.</p>\n    <p class=\"ind-p\"><strong>Interest Rate Risk Management:</strong> IRRBB modelling, NII sensitivity analysis, and EVE measurement frameworks designed to meet regulatory requirements while providing genuine strategic value to ALCO decision-making.</p>\n    <p class=\"ind-p\"><strong>Intelligent Treasury Operations:</strong> Agentic AI applied to treasury — autonomous cash positioning, intelligent payment routing, real-time FX exposure monitoring, and AI-generated treasury reports that give CFOs and treasurers the intelligence they need at the moment they need it.</p>",
+   "services": [
+    "Treasury Transformation",
+    "ALM Platform Consulting",
+    "Liquidity Risk Management",
+    "FTP Framework",
+    "Interest Rate Risk",
+    "Cash Flow Modelling",
+    "IRRBB Compliance",
+    "Agentic AI for Treasury",
+    "Treasury Data Integration",
+    "Regulatory Liquidity Compliance"
+   ],
+   "outcomes": [
+    {
+     "icon": "⚡",
+     "text": "Real-time cash & liquidity visibility across entities"
+    },
+    {
+     "icon": "📊",
+     "text": "IRRBB & LCR compliance with governance framework"
+    },
+    {
+     "icon": "🤖",
+     "text": "AI-driven treasury operations reducing manual effort"
+    },
+    {
+     "icon": "💰",
+     "text": "Optimised funding cost through intelligent positioning"
+    },
+    {
+     "icon": "🎯",
+     "text": "FTP framework delivering accurate internal pricing"
+    },
+    {
+     "icon": "✅",
+     "text": "ALCO decision-making supported by real-time data"
+    }
+   ]
+  },
+  "wealth": {
+   "icon": "💎",
+   "label": "Industry Focus",
+   "title": "Wealth Management",
+   "sub": "Helping wealth managers build the digital, data-driven, and personalised platforms that high-net-worth and mass-affluent clients increasingly demand.",
+   "body": "<p class=\"ind-p\">Wealth management is experiencing a generational transition in both client demographics and expectations. Younger inheritors of wealth are digital-native, expect portfolio transparency on demand, and are open to robo-advisory and hybrid service models that their parents would not have considered. At the same time, ultra-high-net-worth clients expect more sophisticated, data-rich advice backed by institutional-grade analytics. Both demands are simultaneously straining wealth management platforms that were built for a different era.</p>\n    <div class=\"ind-divider\"></div>\n    <div class=\"ind-section-title\">Where We Focus</div>\n    <p class=\"ind-p\"><strong>Wealth Platform Modernisation:</strong> Portfolio management, client reporting, and relationship manager tooling modernisation — building platforms that support both the personalisation demands of UHNW clients and the scalability requirements of mass-affluent digital service models.</p>\n    <p class=\"ind-p\"><strong>Data & Analytics Infrastructure:</strong> Consolidated client data platforms, performance attribution, risk analytics, and intelligent reporting that give relationship managers genuine insight into client portfolios and surface proactive advisory opportunities.</p>\n    <p class=\"ind-p\"><strong>Digital Client Experience:</strong> Self-service portals, mobile applications, and digital communication frameworks that meet client expectations for transparency and accessibility without displacing the human relationship where it matters.</p>\n    <p class=\"ind-p\"><strong>Compliance & Regulatory Architecture:</strong> Suitability assessment frameworks, MiFID II product governance, CRS/FATCA reporting, and AML compliance designed for the complexity of cross-border wealth structures and multi-jurisdictional client relationships.</p>",
+   "services": [
+    "Wealth Platform Modernisation",
+    "Client Data Analytics",
+    "Portfolio Risk Management",
+    "Digital Client Portals",
+    "AI-Powered Advisory Tools",
+    "Suitability Frameworks",
+    "Regulatory Reporting",
+    "KYC & AML",
+    "CRS/FATCA Compliance",
+    "Data Governance"
+   ],
+   "outcomes": [
+    {
+     "icon": "💎",
+     "text": "UHNW-grade analytics for relationship managers"
+    },
+    {
+     "icon": "📱",
+     "text": "Digital client experience meeting modern expectations"
+    },
+    {
+     "icon": "📊",
+     "text": "Real-time portfolio transparency and reporting"
+    },
+    {
+     "icon": "✅",
+     "text": "MiFID II, CRS & FATCA compliance readiness"
+    },
+    {
+     "icon": "🤖",
+     "text": "AI-powered proactive advisory opportunity identification"
+    },
+    {
+     "icon": "🔗",
+     "text": "Consolidated client data across all asset classes"
+    }
+   ]
+  },
+  "shared": {
+   "icon": "🔧",
+   "label": "Industry Focus",
+   "title": "Financial Shared Services",
+   "sub": "Transforming financial shared service centres into high-efficiency, intelligent operations hubs that deliver consistent quality at lower cost across the enterprise.",
+   "body": "<p class=\"ind-p\">Financial shared service centres were established to centralise transactional finance processes and capture cost efficiencies through standardisation and scale. Most have achieved those original goals. The challenge now is the next evolution: moving from cost-centre efficiency to intelligent operations capability that leverages automation, AI, and advanced analytics to deliver materially better outcomes at lower cost, while simultaneously meeting the increasing quality and speed demands of internal customers and regulators.</p>\n    <div class=\"ind-divider\"></div>\n    <div class=\"ind-section-title\">Where We Focus</div>\n    <p class=\"ind-p\"><strong>Hyperautomation Implementation:</strong> End-to-end automation of transactional finance processes — accounts payable, accounts receivable, reconciliations, month-end close, intercompany accounting — using RPA, intelligent document processing, and process orchestration platforms.</p>\n    <p class=\"ind-p\"><strong>Intelligent Document Processing:</strong> Unstructured document ingestion — invoices, contracts, bank statements, regulatory filings — processed by AI with human-level accuracy, structured output, and full audit trail.</p>\n    <p class=\"ind-p\"><strong>Process Mining & Optimisation:</strong> Data-driven identification of process inefficiencies, bottlenecks, and automation opportunities — grounding transformation programmes in operational reality rather than assumption.</p>\n    <p class=\"ind-p\"><strong>Finance Transformation:</strong> General ledger modernisation, chart of accounts rationalisation, financial close acceleration, and management reporting redesign — building the finance operating model that delivers both efficiency and insight.</p>",
+   "services": [
+    "Hyperautomation",
+    "RPA Implementation",
+    "Intelligent Document Processing",
+    "Process Mining",
+    "Finance Transformation",
+    "GL Modernisation",
+    "Regulatory Reporting Automation",
+    "Reconciliation Automation",
+    "Operating Model Design",
+    "Agentic AI Operations"
+   ],
+   "outcomes": [
+    {
+     "icon": "💰",
+     "text": "40–70% cost reduction in targeted process areas"
+    },
+    {
+     "icon": "⚡",
+     "text": "Financial close accelerated by 30–50%"
+    },
+    {
+     "icon": "🤖",
+     "text": "High-volume document processing at human accuracy"
+    },
+    {
+     "icon": "📊",
+     "text": "Process mining revealing real automation opportunity"
+    },
+    {
+     "icon": "✅",
+     "text": "Consistent quality across all service delivery"
+    },
+    {
+     "icon": "🔄",
+     "text": "Straight-through processing for standard transactions"
+    }
+   ]
+  }
+ }
+}

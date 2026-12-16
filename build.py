@@ -75,7 +75,7 @@ def nav(active):
 
 def footer():
     return f'''<footer><div>© {datetime.now().year} RegalWeise Consulting. All rights reserved.</div>
-<div class="links"><a href="index.html">Blog</a><a href="consulting.html">Consulting</a><a href="consulting.html#contact">Contact</a><a href="feed.xml">RSS</a></div></footer>'''
+<div class="links"><a href="index.html">Blog</a><a href="consulting.html">Consulting</a><a href="consulting.html#services">Services</a><a href="consulting.html#industries">Industries</a><a href="consulting.html#contact">Contact</a><a href="feed.xml">RSS</a></div></footer>'''
 
 def band():
     return '''<div class="band"><div class="eyebrow">RegalWeise Consulting</div><h2>Need Help Putting This Into <em>Practice</em>?</h2>
@@ -147,10 +147,161 @@ for p in posts:
 {band()}{footer()}</body></html>'''
     open(f"{p['slug']}.html", "w", encoding="utf-8").write(page)
 
+# ---- service and industry landing pages (content lives in consulting.html's SERVICES / INDUSTRIES) ----
+import subprocess, shutil
+DATA = "consulting_data.json"
+if shutil.which("node"):
+    subprocess.run(["node", "extract_consulting.js", "consulting.html", DATA], check=True)
+CD = json.load(open(DATA, encoding="utf-8"))
+SVC_SLUG = {"sv_bian": "banking-architecture-bian-consulting", "sv_pay": "payments-transformation-iso-20022-consulting",
+  "sv_data": "data-governance-consulting-banks", "sv_credit": "credit-risk-consulting", "sv_market": "market-risk-treasury-consulting",
+  "sv_alm": "asset-liability-management-alm-consulting", "sv_finance": "finance-transformation-consulting-banks",
+  "sv_auto": "hyperautomation-intelligent-operations-banking", "sv_capital": "capital-markets-front-to-back-transformation",
+  "sv_kyc": "kyc-aml-onboarding-consulting", "sv_ai": "agentic-ai-banking-consulting"}
+SVC_SEO = {"sv_bian": "BIAN Consulting & Banking Architecture", "sv_pay": "Payments & ISO 20022 Consulting for Banks",
+  "sv_data": "Data Governance Consulting for Banks", "sv_credit": "Credit Risk Consulting: Basel, IFRS 9, LOS",
+  "sv_market": "Market Risk & Treasury Consulting", "sv_alm": "ALM Consulting: Liquidity, FTP & IRRBB",
+  "sv_finance": "Finance Transformation Consulting for Banks", "sv_auto": "Hyperautomation & RPA Consulting for Banks",
+  "sv_capital": "Capital Markets Front-to-Back Consulting", "sv_kyc": "KYC, Onboarding & AML Consulting",
+  "sv_ai": "Agentic AI Consulting for Banks"}
+SVC_POSTS = {"sv_bian": ["bian-first-architecture", "agentic-ai-banking-scale", "iso-20022-deadline"],
+  "sv_pay": ["iso-20022-deadline", "stablecoins-banks-position", "cbdc-india-digital-rupee"],
+  "sv_data": ["ifrs9-audit-readiness", "bian-first-architecture", "next-gen-kyc-ai-onboarding"],
+  "sv_credit": ["ifrs9-audit-readiness", "agentic-ai-banking-scale", "next-gen-kyc-ai-onboarding"],
+  "sv_market": ["dlt-capital-markets-production", "tokenized-deposits-vs-stablecoins", "stablecoins-banks-position"],
+  "sv_alm": ["tokenized-deposits-vs-stablecoins", "stablecoins-banks-position", "ifrs9-audit-readiness"],
+  "sv_finance": ["ifrs9-audit-readiness", "servicenow-agentic-ai-enterprise", "agentic-ai-banking-scale"],
+  "sv_auto": ["servicenow-ai-agents-banking-use-cases", "servicenow-agentic-ai-enterprise", "agentic-ai-banking-scale"],
+  "sv_capital": ["dlt-capital-markets-production", "tokenized-real-world-assets", "digital-asset-custody-institutions"],
+  "sv_kyc": ["next-gen-kyc-ai-onboarding", "aml-digital-assets-travel-rule", "agentic-ai-banking-scale"],
+  "sv_ai": ["agentic-ai-banking-scale", "servicenow-agentic-ai-enterprise", "servicenow-ai-agents-banking-use-cases"]}
+IND_SLUG = {k: {"payments": "payments-cards", "lending": "lending-nbfc", "shared": "financial-shared-services",
+  "treasury": "treasury-operations", "wealth": "wealth-management", "capital": "capital-markets",
+  "investment": "investment-banking", "corporate": "corporate-banking", "retail": "retail-banking",
+  "digital": "digital-banking", "fintech": "fintech", "insurance": "insurance"}[k] + "-consulting" for k in CD["industries"]}
+IND_SVC = {"retail": ["sv_bian", "sv_kyc", "sv_auto", "sv_ai"], "corporate": ["sv_pay", "sv_credit", "sv_alm", "sv_kyc"],
+  "investment": ["sv_capital", "sv_market", "sv_kyc", "sv_data"], "digital": ["sv_bian", "sv_kyc", "sv_ai", "sv_data"],
+  "fintech": ["sv_pay", "sv_kyc", "sv_bian", "sv_ai"], "payments": ["sv_pay", "sv_kyc", "sv_bian", "sv_auto"],
+  "insurance": ["sv_data", "sv_finance", "sv_auto", "sv_ai"], "lending": ["sv_credit", "sv_kyc", "sv_auto", "sv_data"],
+  "capital": ["sv_capital", "sv_market", "sv_data", "sv_auto"], "treasury": ["sv_alm", "sv_market", "sv_finance", "sv_pay"],
+  "wealth": ["sv_kyc", "sv_data", "sv_ai", "sv_capital"], "shared": ["sv_auto", "sv_finance", "sv_ai", "sv_data"]}
+IND_POSTS = {"retail": ["next-gen-kyc-ai-onboarding", "agentic-ai-banking-scale", "bian-first-architecture"],
+  "corporate": ["stablecoins-banks-position", "tokenized-deposits-vs-stablecoins", "iso-20022-deadline"],
+  "investment": ["dlt-capital-markets-production", "tokenized-real-world-assets", "digital-asset-custody-institutions"],
+  "digital": ["bian-first-architecture", "next-gen-kyc-ai-onboarding", "agentic-ai-banking-scale"],
+  "fintech": ["stablecoin-regulation-compared", "cbdc-india-digital-rupee", "aml-digital-assets-travel-rule"],
+  "payments": ["iso-20022-deadline", "cbdc-india-digital-rupee", "stablecoins-banks-position"],
+  "insurance": ["agentic-ai-banking-scale", "servicenow-agentic-ai-enterprise", "ifrs9-audit-readiness"],
+  "lending": ["ifrs9-audit-readiness", "next-gen-kyc-ai-onboarding", "agentic-ai-banking-scale"],
+  "capital": ["dlt-capital-markets-production", "tokenized-real-world-assets", "digital-asset-custody-institutions"],
+  "treasury": ["tokenized-deposits-vs-stablecoins", "stablecoins-banks-position", "dlt-capital-markets-production"],
+  "wealth": ["tokenized-real-world-assets", "digital-asset-custody-institutions", "aml-digital-assets-travel-rule"],
+  "shared": ["servicenow-ai-agents-banking-use-cases", "servicenow-agentic-ai-enterprise", "agentic-ai-banking-scale"]}
+BY_SLUG = {p["slug"]: p for p in posts}
+SVC_OF_POST = {}
+for k, sl in SVC_POSTS.items():
+    for s_ in sl: SVC_OF_POST.setdefault(s_, k)
+
+def clip(t, n=155):
+    t = re.sub(r"\s+", " ", strip(t)).strip()
+    return t if len(t) <= n else t[:n - 1].rsplit(" ", 1)[0].rstrip(",;:—-") + "…"
+
+def sub_nav(prefix):
+    return nav("").replace('href="', f'href="{prefix}').replace(f'href="{prefix}http', 'href="http').replace('src="', f'src="{prefix}')
+
+def sub_page(kind, key, d, url, seo_title, related_svc, post_slugs, faqs):
+    pre = "../"
+    img = f"{SITE}/og/{kind}-{key}.png"
+    try:
+        if not os.path.exists(f"og/{kind}-{key}.png") or os.environ.get("OG_REBUILD"):
+            draw(f"og/{kind}-{key}.png", d["title"], "Consulting services" if kind == "svc" else "Industry focus")
+    except Exception as e: print("og:", e)
+    desc = clip(d["sub"])
+    hub = ("Services", f"{SITE}/consulting.html#services") if kind == "svc" else ("Industries", f"{SITE}/consulting.html#industries")
+    graph = [{"@type": "Service", "name": d["title"], "serviceType": d["title"], "description": strip(d["sub"]).strip(),
+              "provider": {"@id": f"{SITE}/#org"}, "areaServed": ["India", "Worldwide"], "url": f"{SITE}{url}", "image": img},
+             ORG,
+             {"@type": "BreadcrumbList", "itemListElement": [
+               {"@type": "ListItem", "position": 1, "name": "Consulting", "item": f"{SITE}/consulting.html"},
+               {"@type": "ListItem", "position": 2, "name": hub[0], "item": hub[1]},
+               {"@type": "ListItem", "position": 3, "name": d["title"], "item": f"{SITE}{url}"}]},
+             {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": strip(a).strip()}} for q, a in faqs]}]
+    page = head(seo_title + " | RegalWeise", desc, url, img, extra=ld({"@context": "https://schema.org", "@graph": graph}))
+    page = page.replace('href="logo.jpg"', f'href="{pre}logo.jpg"').replace('href="site.css"', f'href="{pre}site.css"')
+    tags = "".join(f"<span>{html.escape(t)}</span>" for t in (d.get("tags") or d.get("services") or []))
+    outs = "".join(f'<div class="outcome"><b>{o["icon"]}</b>{html.escape(o["text"])}</div>' for o in d["outcomes"])
+    relhead = "Industries we serve" if kind == "svc" else "Relevant services"
+    rel = "".join(f'<a href="{pre}{a}">{html.escape(b)}</a>' for a, b in related_svc)
+    faq_html = "".join(f'<h3 class="faq-q">{html.escape(q)}</h3><p class="faq-a">{a}</p>' for q, a in faqs)
+    cards = "".join(card(BY_SLUG[s_]).replace('href="', f'href="{pre}') for s_ in post_slugs if s_ in BY_SLUG)
+    page += sub_nav(pre) + f'''<header class="art-head"><div class="crumbs"><a href="{pre}consulting.html">Consulting</a> / <a href="{pre}consulting.html#{"services" if kind == "svc" else "industries"}">{hub[0]}</a></div>
+<div class="eyebrow">{html.escape(d.get("cat") or "Industry Focus")}</div><h1>{html.escape(d["title"])}</h1><p class="art-sub" style="color:rgba(255,255,255,.7);max-width:760px;margin-top:16px;line-height:1.8">{html.escape(strip(d["sub"]).strip())}</p></header>
+<article class="art-body">{d["body"]}
+<h2 class="svc-h2">{"Capabilities" if kind == "svc" else "Services for this sector"}</h2><div class="tagrow">{tags}</div>
+<h2 class="svc-h2">Outcomes we work towards</h2><div class="outcomes">{outs}</div>
+<h2 class="svc-h2">{relhead}</h2><div class="tagrow">{rel}</div>
+<h2 class="svc-h2">Frequently asked questions</h2>{faq_html}
+<div class="cta-inline">Discuss your {html.escape(d["title"])} priorities with us: <a href="{WA}" target="_blank" rel="noopener">message on WhatsApp</a> or <a href="{pre}consulting.html#contact">send an enquiry</a>.</div></article>
+<section class="related"><h3>Related insights</h3><div class="grid">{cards}</div></section>
+{band().replace('href="', f'href="{pre}')}{footer().replace('href="', f'href="{pre}')}</body></html>'''
+    os.makedirs(os.path.dirname(url.lstrip("/")), exist_ok=True)
+    open(url.lstrip("/"), "w", encoding="utf-8").write(page)
+
+def andjoin(xs):
+    xs = list(xs); return xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + " and " + xs[-1]
+IND_SEO = {"retail": "Retail Banking Consulting", "corporate": "Corporate Banking Consulting", "investment": "Investment Banking Consulting",
+  "digital": "Digital Banking Consulting", "fintech": "Fintech Consulting: Payments, KYC, Compliance", "payments": "Payments & Cards Consulting",
+  "insurance": "Insurance Transformation Consulting", "lending": "Lending & NBFC Consulting", "capital": "Capital Markets Consulting",
+  "treasury": "Treasury Operations Consulting", "wealth": "Wealth Management Consulting", "shared": "Financial Shared Services Consulting"}
+
+def delivers(body):
+    return [strip(x).strip().rstrip(":") for x in re.findall(r"<strong>(.*?)</strong>", body)][:6]
+
+ind_of_svc = {k: [i for i, v in IND_SVC.items() if k in v] for k in SVC_SLUG}
+sub_urls = []
+for k, d in CD["services"].items():
+    url = f"/services/{SVC_SLUG[k]}.html"; sub_urls.append(url)
+    dl = delivers(d["body"])
+    faqs = [(f"What does RegalWeise's {d['title']} service include?",
+             "The engagement covers " + andjoin(dl) + ". Each piece can be taken on its own or as one programme." if dl else strip(d["sub"])),
+            (f"What outcomes can a bank expect from {d['title'].lower()}?", "; ".join(o["text"] for o in d["outcomes"]) + "."),
+            ("Which kinds of institutions do you work with on this?",
+             "We apply this service across " + andjoin(CD["industries"][i]["title"] for i in ind_of_svc[k]) + ", in India and internationally.")]
+    rel = [(f"industries/{IND_SLUG[i]}.html", CD["industries"][i]["title"]) for i in ind_of_svc[k]]
+    sub_page("svc", k, d, url, SVC_SEO[k], rel, SVC_POSTS[k], faqs)
+for k, d in CD["industries"].items():
+    url = f"/industries/{IND_SLUG[k]}.html"; sub_urls.append(url)
+    dl = delivers(d["body"])
+    faqs = [(f"How does RegalWeise support {d['title'].lower()}?",
+             "Our work in this sector focuses on " + andjoin(dl) + "." if dl else strip(d["sub"])),
+            (f"Which consulting services are most relevant for {d['title'].lower()}?",
+             "Most engagements draw on " + andjoin(CD["services"][x]["title"] for x in IND_SVC[k]) + "."),
+            ("What results do these programmes aim for?", "; ".join(o["text"] for o in d["outcomes"]) + ".")]
+    rel = [(f"services/{SVC_SLUG[x]}.html", CD["services"][x]["title"]) for x in IND_SVC[k]]
+    sub_page("ind", k, d, url, IND_SEO[k], rel, IND_POSTS[k], faqs)
+
+# link each article to its most relevant service page
+for p_ in posts:
+    k = SVC_OF_POST.get(p_["slug"])
+    if not k: continue
+    f = f"{p_['slug']}.html"; t = open(f, encoding="utf-8").read()
+    box = (f'<div class="wrap" style="max-width:760px"><div class="cta-inline">Related consulting service: '
+           f'<a href="services/{SVC_SLUG[k]}.html">{html.escape(CD["services"][k]["title"])}</a>. '
+           f'See how we help banks put this into practice.</div></div>')
+    open(f, "w", encoding="utf-8").write(t.replace('<section class="related">', box + '<section class="related">', 1))
+
+# ---- 404 page ----
+nf = head("Page not found | RegalWeise", "The page you were looking for has moved. Browse RegalWeise insights and consulting services.", "/404.html", f"{SITE}/og/default.png")
+nf = nf.replace('<meta name="robots" content="index, follow, max-image-preview:large">', '<meta name="robots" content="noindex">')
+nf = nf.replace('href="site.css"', 'href="/site.css"').replace('href="logo.jpg"', 'href="/logo.jpg"')
+nf += sub_nav("/") + '''<header class="hero"><div class="eyebrow">404</div><h1>This page has <em>moved</em></h1>
+<p>Try the latest insights or our consulting services.</p></header><main class="wrap"><div class="grid">''' + "".join(card(p_).replace('href="', 'href="/') for p_ in posts[:3]) + '''</div></main>''' + band().replace('href="', 'href="/') + footer().replace('href="', 'href="/') + "</body></html>"
+open("404.html", "w", encoding="utf-8").write(nf)
+
 # ---- sitemap, RSS, robots ----
 today = datetime.now().strftime("%Y-%m-%d")
 lm = lambda p: (p.get("updated") or p["date"]) + ("-01" if len(p.get("updated") or p["date"]) == 7 else "")
-entries = [("/", today, "1.0"), ("/consulting.html", today, "0.9")] + [(f"/{p['slug']}.html", lm(p), "0.8") for p in posts]
+entries = [("/", today, "1.0"), ("/consulting.html", today, "0.9")] + [(u, today, "0.8") for u in sub_urls] + [(f"/{p['slug']}.html", lm(p), "0.7") for p in posts]
 open("sitemap.xml", "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
   "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{d}</lastmod><priority>{pr}</priority></url>\n" for u, d, pr in entries) + "</urlset>\n")
 def rfc(d): y, m = d.split("-")[:2]; return datetime(int(y), int(m), 1).strftime("%a, %d %b %Y 00:00:00 +0530")
