@@ -1,6 +1,8 @@
 # Search-engine title tags (<= 60 chars) and meta descriptions (<= 160 chars) per post.
 # The on-page H1 keeps the full article title. Edit freely, then run `python3 build.py`.
 SEO = {
+ "bank-of-england-systemic-stablecoin-rules": ("Bank of England Stablecoin Rules: What Banks Must Know",
+  "The Bank of England's final systemic stablecoin rules drop holding limits and set a £40bn cap and 30% central bank reserves. What banks should do next."),
  "stablecoins-banks-position": ("Stablecoins for Banks: Why Every Bank Needs a Position",
   "Stablecoins are becoming payment infrastructure. The four positions a bank can take, from observe to issue, and how to choose the right one."),
  "stablecoin-regulation-compared": ("Stablecoin Regulation: GENIUS Act vs MiCA vs India",

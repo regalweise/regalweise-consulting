@@ -2,6 +2,17 @@
 # Each: slug, cat, emoji, date (YYYY-MM), title, lead, sections[(h2, para, [bullets])], end=(heading, text)
 
 NEW = [
+dict(slug="bank-of-england-systemic-stablecoin-rules", cat="Stablecoins", emoji="🇬🇧", date="2026-12",
+ title="Bank of England Finalises Its Stablecoin Rules: What Changed and What Banks Should Do",
+ lead="On 15 December 2026 the Bank of England published its final policy statement and Code of Practice for sterling-denominated systemic stablecoins. The final regime drops per-person holding limits, lowers the share of reserves that must sit at the Bank, and confirms a central bank liquidity backstop.",
+ sections=[
+ ("What the Bank Has Decided", "The Bank will supervise systemic sterling stablecoin issuers for prudential risk, with the FCA covering conduct.", [
+  "Holding limits replaced by a temporary £40 billion issuance guardrail",
+  "Up to 70% of backing assets in short-term UK government debt, at least 30% in unremunerated Bank deposits",
+  "Access to a central bank liquidity facility as a backstop",
+  "Redemption within 24 hours of a full request"])],
+ end=("The Bottom Line", "The UK now has a usable rulebook for sterling stablecoins. Banks should decide their role before the first systemic issuers arrive.")),
+
 dict(slug="stablecoins-banks-position", cat="Stablecoins", emoji="🪙", date="2026-10",
  title="Stablecoins Are Becoming Payment Infrastructure — Banks Need a Position",
  lead="Stablecoins have moved from a crypto-trading tool to a serious settlement option for cross-border payments, treasury and e-commerce. Banks do not have to issue one, but every bank needs a clear stance on how it will interact with them.",

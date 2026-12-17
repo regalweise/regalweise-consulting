@@ -359,3 +359,56 @@ LONG["servicenow-ai-agents-banking-use-cases"] = {"updated": "2026-12", "body": 
         ("How do we measure success?", "Track time to resolve, cost per case, backlog, error and rework rates, and customer satisfaction before and after deployment."))
  + end("The Bottom Line", "The best first agents in a bank sit inside processes ServiceNow already runs. Start small, keep humans on the decisions that matter, and use governance tooling to prove every action to auditors and regulators.")
  + sources(S_SNOW, S_SNOW_ALL)}
+
+S_BOE_PS = ("Bank of England: Final sterling-denominated systemic stablecoins policy statement and Code of Practice (15 December 2026)", "https://www.bankofengland.co.uk/paper/2026/ps/final-sterling-denominated-systemic-stablecoins-ps-and-code-of-practice")
+S_BOE_JOINT = ("Bank of England and FCA: Approach to joint regulation of systemic stablecoin issuers (30 June 2026)", "https://www.bankofengland.co.uk/paper/2026/boe-and-fcas-approach-to-joint-regulation-of-systemic-stablecoin-issuers")
+S_BOE_CP = ("Bank of England: Consultation on regulating systemic stablecoins (10 November 2025)", "https://www.bankofengland.co.uk/news/2025/november/boe-launches-consultation-on-regulating-systemic-stablecoins")
+S_SC_FDIC = ("Sullivan & Cromwell: FDIC clarifies treatment of tokenized deposits and stablecoin reserve assets (10 December 2026)", "https://www.sullcrom.com/insights/memo/2026/December/FDIC-Clarifies-Treatment-Tokenized-Deposits-Stablecoin-Reserve-Assets")
+
+LONG["bank-of-england-systemic-stablecoin-rules"] = {"updated": "2026-12", "body": lead(
+ "On 15 December 2026 the Bank of England published its final policy statement and Code of Practice for sterling-denominated systemic stablecoins. "
+ "The final regime is noticeably more workable than the 2025 proposals: per-person holding limits are gone, a smaller share of reserves must sit at the Bank, and eligible issuers get a central bank liquidity backstop. "
+ "For banks in the UK, and for any institution that clears or settles sterling, the question is no longer whether sterling stablecoins will be regulated but what role to play once they are.")
+ + keys("Per-holder limits proposed in 2025 have been replaced by a temporary issuance guardrail, initially set at £40 billion.",
+        "Systemic issuers may hold up to 70% of backing assets in short-term UK government debt, with at least 30% in unremunerated deposits at the Bank of England.",
+        "Eligible issuers can use a Bank of England liquidity facility as a backstop, and must process full redemption requests within 24 hours.",
+        "Banking groups that want to issue must do so through a separate, non-deposit-taking and insolvency-remote entity with distinct branding.")
+ + h2("What the Bank of England Published")
+ + p("The package completes a process that began with a consultation in November 2025 and continued with a policy statement and draft Code of Practice in June 2026. "
+     "The regime applies to sterling stablecoins that HM Treasury recognises as systemic, meaning they are used widely enough for payments that a failure could affect financial stability. "
+     "The Bank will regulate these issuers for prudential risk, while the FCA regulates them for conduct, financial crime and consumer outcomes.")
+ + p("Non-systemic issuers sit under the FCA's new cryptoasset regime. The FCA opened its authorisation window for qualifying stablecoin issuance on 30 September 2026, and the joint Bank and FCA approach paper indicates that FCA authorisation will be needed for UK stablecoin issuance from 25 October 2027. "
+     "An issuer that grows large enough to be recognised as systemic moves into joint supervision, with the Bank taking on prudential oversight.")
+ + h2("What Changed from the 2025 Proposals")
+ + p("The most-discussed change is the removal of holding limits. The November 2025 consultation had proposed temporary caps of £20,000 per coin for individuals and £10 million for businesses. "
+     "Industry argued that per-holder limits would be costly to enforce across wallets and would discourage everyday use. The Bank has instead chosen an aggregate cap on issuance, which it describes as cheaper and easier to implement.")
+ + table(["Design point", "November 2025 consultation", "Final regime (December 2026)"],
+         ["Limits on use", "Temporary holding limits: £20,000 per coin for individuals, £10 million for businesses", "No per-holder limits; temporary issuance guardrail initially £40 billion"],
+         ["Backing assets", "Up to 60% short-term UK government debt, 40% unremunerated Bank deposits", "Up to 70% short-term UK government debt, at least 30% unremunerated Bank deposits"],
+         ["Liquidity support", "Bank considering central bank liquidity arrangements", "Eligible issuers can access a Bank liquidity facility, as a backstop and subject to approval"],
+         ["Redemption", "Prompt redemption at par", "Full redemption requests processed within 24 hours"])
+ + p("The Bank has kept one point its critics wanted changed: deposits held at the Bank as backing will remain unremunerated. That still limits the income an issuer can earn on its reserves, and it will shape which business models are viable.")
+ + h2("How the UK Compares with the US")
+ + p("The timing invites comparison with Washington. On 10 December 2026 the FDIC approved its final rule implementing the GENIUS Act for the banks it supervises, which lets them issue payment stablecoins through subsidiaries. The rule takes effect on 18 January 2027. "
+     "Both regimes require full backing and redemption at par, and both push bank issuance into a separate legal entity. The main differences are in the reserve mix and the role of the central bank.")
+ + table(["Feature", "UK (Bank of England, systemic issuers)", "US (GENIUS Act, FDIC rule)"],
+         ["Who may issue", "Authorised issuers; banking groups through a separate, insolvency-remote entity", "Permitted issuers, including subsidiaries of insured banks"],
+         ["Reserves at the central bank", "At least 30%, unremunerated", "No equivalent central bank deposit requirement"],
+         ["Central bank liquidity", "Backstop facility for eligible issuers", "Not part of the FDIC rule"],
+         ["Deposit insurance", "Not applicable to stablecoin holders", "Reserves held at banks are not insured on a pass-through basis to holders"],
+         ["Tokenized deposits", "Not the focus of this regime", "FDIC says tokenized deposits that meet the legal definition of a deposit are treated as deposits"])
+ + h2("What This Means for Banks")
+ + p("The final rules make sterling stablecoins a realistic part of the UK payments landscape, but they also make clear that a stablecoin is not a bank deposit. Banks need to decide which side of that line they want to stand on, and plan for both.")
+ + ul("<strong>Decide on issuance structure early.</strong> The PRA expects a banking group's stablecoin to sit in a separate, non-deposit-taking, insolvency-remote entity with its own branding. That has capital, governance and brand implications, and it is a reason many banks will prefer tokenized deposits for their own clients.",
+      "<strong>Prepare to bank the issuers.</strong> Issuers will need operating accounts, settlement services, custody of government debt and payment-system access. This is a fee-earning opportunity for transaction banks, with enhanced due diligence attached.",
+      "<strong>Model the deposit impact.</strong> With no holding limits, retail and corporate balances could move into stablecoins over time. Treasury and ALM teams should run scenarios on funding and liquidity, even though the £40 billion guardrail caps the early market.",
+      "<strong>Align financial-crime controls.</strong> The FCA leads on anti-money-laundering supervision of issuers, and the 24-hour redemption clock only starts once a request is complete. Banks that provide on- and off-ramps need monitoring that covers on-chain flows.",
+      "<strong>Watch the open items.</strong> Statutory trust powers depend on government legislation, and the Bank and FCA plan to finalise their joint approach in 2027. Product launches should be phased around those milestones.")
+ + h2("A Note for Banks Outside the UK")
+ + p("Banks in the Gulf, Southeast Asia and the EU should not treat this as a domestic UK story. Sterling is a major trade and treasury currency, and London is a hub for correspondent banking. "
+     "A regulated sterling stablecoin with central bank backstops could become a settlement option for cross-border clients, and its design choices (a reserve share at the central bank and an aggregate issuance cap) offer a template that other central banks may study.")
+ + faqs(("Are there limits on how much sterling stablecoin a person can hold?", "Not under the final regime. The Bank of England dropped the per-holder limits it proposed in 2025 and replaced them with a temporary cap on total issuance, initially set at £40 billion."),
+        ("Can a UK bank issue its own stablecoin?", "A banking group can, but the PRA expects issuance through a separate, non-deposit-taking and insolvency-remote entity with distinct branding. A bank that wants to keep the activity on its own balance sheet would look at tokenized deposits instead."),
+        ("When do the rules apply?", "Some elements, such as statutory trust arrangements, depend on government legislation, and the Bank and FCA plan to finalise their joint approach in 2027. The FCA's authorisation regime for stablecoin issuance is already open, with authorisation required for UK issuance from 25 October 2027 according to the joint Bank and FCA approach paper."))
+ + end("The Bottom Line", "The UK now has a usable rulebook for sterling stablecoins that is more open than the 2025 proposals suggested. Banks have roughly a year before the full regime bites. Use it to choose a role (issuer, service provider to issuers, or tokenized-deposit alternative) and to test the liquidity and compliance implications of each.")
+ + sources(S_BOE_PS, S_BOE_JOINT, S_BOE_CP, S_SC_FDIC)}
