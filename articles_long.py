@@ -20,6 +20,10 @@ def stats(title, *items, cap=""):  # items: (big number, label)
     return _ig(title, '<div class="ig-stats">' + "".join(f'<div class="ig-stat"><b>{n}</b><span>{l}</span></div>' for n, l in items) + "</div>", cap)
 def timeline(title, *items, cap=""):  # items: (date, text) or (date, text, "now"|"next")
     return _ig(title, '<ol class="ig-tl">' + "".join(f'<li class="{(it[2] if len(it) > 2 else "")}"><b>{it[0]}</b><span>{it[1]}</span></li>' for it in items) + "</ol>", cap)
+def compare(title, old_head, new_head, *rows, cap=""):  # rows: (aspect, old, new). Side-by-side before/after; use instead of a 3-column table
+    inner = f'<div class="ig-cmp"><div class="h blank"></div><div class="h">{old_head}</div><div class="h new">{new_head}</div>'
+    inner += "".join(f'<div class="lbl">{a}</div><div class="old"><span class="tag">{old_head}</span>{o}</div><div class="new"><span class="tag">{new_head}</span>{n}</div>' for a, o, n in rows)
+    return _ig(title, inner + "</div>", cap)
 def flow(title, *steps, cap=""):  # steps: (heading, text) or (heading, text, "key")
     parts = [f'<div class="ig-step {(st[2] if len(st) > 2 else "")}"><i>{i}</i><b>{st[0]}</b><span>{st[1]}</span></div>' for i, st in enumerate(steps, 1)]
     return _ig(title, '<div class="ig-flow">' + '<div class="ig-arrow" aria-hidden="true">→</div>'.join(parts) + "</div>", cap)
@@ -464,12 +468,13 @@ LONG["banque-de-france-euroclear-tokenised-commercial-paper"] = {"updated": "202
          cap="Simplified view based on the ECB's Pontes description and the Banque de France and Euroclear release.")
  + p("According to the joint release, Pythagore is the first use case of the tokenisation features in Pontes. Access to Pontes at launch requires a T2 connection, which means the service is aimed at banks and market infrastructures rather than end investors. "
      "The ECB has said further features and longer operating hours will be added step by step.")
- + table(["Feature", "Conventional NEU CP", "Tokenised NEU CP under Pythagore"],
-         ["Record of ownership", "Book entries in the central securities depository", "Tokens on Euroclear's DLT platform, connected to existing infrastructure"],
-         ["Cash settlement", "Central bank money through existing settlement links", "Tokenised central bank money or T2 via Pontes, with synchronised delivery versus payment"],
-         ["Operating window", "Standard market hours", "Platform designed for longer and eventually 24/7 availability"],
-         ["Market structure", "Single NEU CP market", "Same market; tokenised issuance is an additional channel, not a separate venue"],
-         ["Timeline", "In place today", "Live from December 2026, ramp-up in 2027, full migration targeted by 2028"])
+ + compare("Conventional vs tokenised NEU CP", "Conventional", "Tokenised (Pythagore)",
+         ("Ownership record", "Book entries at the central securities depository", "Tokens on Euroclear's DLT platform, linked to existing infrastructure"),
+         ("Cash settlement", "Central bank money through existing settlement links", "Central bank money via Pontes (cash tokens or T2), with synchronised DvP"),
+         ("Operating hours", "Standard market hours", "Designed for longer hours and, in time, 24/7"),
+         ("Market structure", "One NEU CP market", "Same market: an extra issuance channel, not a separate venue"),
+         ("Timeline", "In place today", "Live December 2026, ramp-up 2027, full migration targeted by 2028"),
+         cap="Sources: Banque de France, Euroclear and ECB.")
  + timeline("From project to market",
          ("Oct 2025", "Banque de France and Euroclear announce Project Pythagore"),
          ("Sep 2026", "Eurosystem's Pontes goes live on 21 September"),

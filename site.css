@@ -114,3 +114,19 @@ footer a:hover{color:var(--gold-light)}footer .links{display:flex;gap:24px}
  .ig-tl li{padding:0 0 18px 32px}.ig-tl li::before{top:2px}
  .ig-flow{flex-direction:column}.ig-arrow{flex:0 0 26px;transform:rotate(90deg)}
 }
+.ig-cmp{display:grid;grid-template-columns:minmax(120px,.8fr) 1fr 1fr;gap:8px}
+.ig-cmp .h{font-size:.74rem;letter-spacing:1.5px;text-transform:uppercase;font-weight:700;padding:8px 12px;color:#fff;background:var(--text-mid)}
+.ig-cmp .h.new{background:var(--gold)}.ig-cmp .h.blank{background:none}
+.ig-cmp .lbl{font-size:.86rem;font-weight:700;color:var(--navy);padding:12px 4px 12px 0;border-top:1px solid rgba(12,26,58,.12)}
+.ig-cmp .old,.ig-cmp .new{font-size:.86rem;line-height:1.5;padding:12px;background:var(--white)}
+.ig-cmp .old{color:var(--text-mid);border-left:3px solid rgba(74,85,104,.35)}
+.ig-cmp .new:not(.h){color:var(--navy);border-left:3px solid var(--gold);background:#FFFCF5}
+.ig-cmp .tag{display:none}
+@media(max-width:700px){
+ .ig-cmp{grid-template-columns:1fr 1fr;gap:6px}
+ .ig-cmp .h{display:none}
+ .ig-cmp .lbl{grid-column:1/-1;padding:14px 0 2px}
+ .ig-cmp .old,.ig-cmp .new{font-size:.82rem;padding:10px}
+ .ig-cmp .tag{display:block;font-size:.66rem;letter-spacing:1.2px;text-transform:uppercase;font-weight:700;margin-bottom:4px}
+ .ig-cmp .old .tag{color:var(--text-light)}.ig-cmp .new .tag{color:var(--gold)}
+}
