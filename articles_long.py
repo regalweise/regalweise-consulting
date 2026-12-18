@@ -14,6 +14,16 @@ def faqs(*qa): return h2("Frequently Asked Questions") + "".join(f'<h3 class="fa
 def end(h, t): return f'<div class="art-conclusion"><h4>{h}</h4><p>{t}</p></div>'
 def sources(*links): return h2("Sources") + '<ul class="art-sources">' + "".join(f'<li><a href="{u}" target="_blank" rel="noopener">{n}</a></li>' for n, u in links) + "</ul>"
 
+# Infographics: responsive HTML/CSS blocks styled in site.css (.ig-*). Use at least one per post.
+def _ig(title, inner, cap=""): return f'<figure class="ig" role="group" aria-label="{title}"><p class="ig-title">{title}</p>{inner}' + (f'<figcaption class="ig-cap">{cap}</figcaption>' if cap else "") + "</figure>"
+def stats(title, *items, cap=""):  # items: (big number, label)
+    return _ig(title, '<div class="ig-stats">' + "".join(f'<div class="ig-stat"><b>{n}</b><span>{l}</span></div>' for n, l in items) + "</div>", cap)
+def timeline(title, *items, cap=""):  # items: (date, text) or (date, text, "now"|"next")
+    return _ig(title, '<ol class="ig-tl">' + "".join(f'<li class="{(it[2] if len(it) > 2 else "")}"><b>{it[0]}</b><span>{it[1]}</span></li>' for it in items) + "</ol>", cap)
+def flow(title, *steps, cap=""):  # steps: (heading, text) or (heading, text, "key")
+    parts = [f'<div class="ig-step {(st[2] if len(st) > 2 else "")}"><i>{i}</i><b>{st[0]}</b><span>{st[1]}</span></div>' for i, st in enumerate(steps, 1)]
+    return _ig(title, '<div class="ig-flow">' + '<div class="ig-arrow" aria-hidden="true">→</div>'.join(parts) + "</div>", cap)
+
 S_OCC = ("OCC Bulletin 2026-3: GENIUS Act regulations", "https://occ.gov/news-issuances/bulletins/2026/bulletin-2026-3.html")
 S_HKMA = ("HKMA: Granting of stablecoin issuer licences (10 April 2026)", "https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/04/20260410-4/")
 S_MICA = ("EUR-Lex: Regulation (EU) 2023/1114 on markets in crypto-assets (MiCA)", "https://eur-lex.europa.eu/eli/reg/2023/1114/oj")
@@ -428,6 +438,12 @@ LONG["banque-de-france-euroclear-tokenised-commercial-paper"] = {"updated": "202
         "Securities and cash settle together on a delivery-versus-payment basis in central bank money, using the Eurosystem's Pontes service, which went live on 21 September 2026.",
         "Tokenised issuance is designed to sit inside the existing NEU CP market rather than create a separate digital market.",
         "The Banque de France treats 2027 as a ramp-up year, with migration of the market to Euroclear's new infrastructure planned by 2028.")
+ + stats("Pythagore at a glance",
+         ("€300bn", "NEU CP outstanding, the largest euro short-term debt market in the EU"),
+         ("8", "first-wave issuers of tokenised paper"),
+         ("~50", "market firms involved in preparing the launch"),
+         ("14 months", "of joint work before the infrastructure went live"),
+         cap="Source: Banque de France and Euroclear joint release, 15 December 2026.")
  + h2("What Was Launched")
  + p("Pythagore was announced in October 2025 as a joint project to modernise the NEU CP market using distributed ledger technology. "
      "Fourteen months later, and after work with around fifty market firms, the infrastructure is operational. Euroclear runs the DLT platform, which covers the life of a tokenised security from issuance to redemption and connects to existing market infrastructure. "
@@ -439,6 +455,13 @@ LONG["banque-de-france-euroclear-tokenised-commercial-paper"] = {"updated": "202
  + p("Most tokenisation pilots of the last few years settled the cash leg in commercial bank money, in a stablecoin, or in a one-off central bank experiment. That limited how far large institutions were willing to scale. "
      "Pontes changes the picture for the euro area. It connects authorised market DLT platforms to TARGET services, so that the cash side of a tokenised trade can settle in central bank money, either with cash tokens on the Eurosystem's platform or in T2, the Eurosystem's real-time gross settlement system. "
      "A hash-link protocol ties the two legs together, so that a delivery-versus-payment trade either completes on both sides or not at all.")
+ + flow("How a tokenised NEU CP trade settles",
+         ("Trade agreed", "Issuer, dealer and investor agree the terms of a tokenised NEU CP deal."),
+         ("Securities leg", "The tokenised paper is recorded and moved on Euroclear's DLT platform."),
+         ("Cash leg", "Payment is made in central bank money through Pontes, as cash tokens or in T2."),
+         ("Hash-link", "The two legs are locked together: both settle, or neither does.", "key"),
+         ("Settled", "The buyer holds the tokens and the seller holds central bank money."),
+         cap="Simplified view based on the ECB's Pontes description and the Banque de France and Euroclear release.")
  + p("According to the joint release, Pythagore is the first use case of the tokenisation features in Pontes. Access to Pontes at launch requires a T2 connection, which means the service is aimed at banks and market infrastructures rather than end investors. "
      "The ECB has said further features and longer operating hours will be added step by step.")
  + table(["Feature", "Conventional NEU CP", "Tokenised NEU CP under Pythagore"],
@@ -447,6 +470,13 @@ LONG["banque-de-france-euroclear-tokenised-commercial-paper"] = {"updated": "202
          ["Operating window", "Standard market hours", "Platform designed for longer and eventually 24/7 availability"],
          ["Market structure", "Single NEU CP market", "Same market; tokenised issuance is an additional channel, not a separate venue"],
          ["Timeline", "In place today", "Live from December 2026, ramp-up in 2027, full migration targeted by 2028"])
+ + timeline("From project to market",
+         ("Oct 2025", "Banque de France and Euroclear announce Project Pythagore"),
+         ("Sep 2026", "Eurosystem's Pontes goes live on 21 September"),
+         ("Dec 2026", "Tokenised NEU CP infrastructure launched on 15 December", "now"),
+         ("2027", "Ramp-up and automation year", "next"),
+         ("By 2028", "NEU CP market migrates to Euroclear's new infrastructure", "next"),
+         cap="Sources: Banque de France, Euroclear and ECB. Dates after December 2026 are plans, not commitments.")
  + h2("What This Means for Banks")
  + p("Commercial paper is a core funding and liquidity tool. Once a market of this size starts to move on-chain, the change reaches treasury, custody, operations and risk teams, not only innovation labs.")
  + ul("<strong>Treasury and ALM.</strong> Banks that issue or invest in short-term paper should test how faster, potentially extended-hours settlement changes intraday liquidity needs, collateral timing and cash forecasting. Atomic settlement removes some principal risk but leaves less room to fund positions late in the day.",
