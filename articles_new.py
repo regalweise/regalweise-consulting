@@ -2,7 +2,7 @@
 # Each: slug, cat, emoji, date (YYYY-MM), title, lead, sections[(h2, para, [bullets])], end=(heading, text)
 
 NEW = [
-dict(slug="banque-de-france-euroclear-tokenised-commercial-paper", cat="DLT", emoji="🇪🇺", date="2026-12",
+dict(slug="banque-de-france-euroclear-tokenised-commercial-paper", cat="DLT", emoji="💶", date="2026-12",
  title="Tokenised Commercial Paper Goes Live in Paris: What Pythagore and Pontes Mean for Banks",
  lead="On 15 December 2026 the Banque de France and Euroclear launched the operational infrastructure for tokenised Negotiable European Commercial Paper (NEU CP), with the first issuances scheduled for the same week. Settlement runs through Pontes, the Eurosystem's link between DLT platforms and central bank money.",
  sections=[
