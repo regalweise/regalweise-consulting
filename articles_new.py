@@ -2,6 +2,17 @@
 # Each: slug, cat, emoji, date (YYYY-MM), title, lead, sections[(h2, para, [bullets])], end=(heading, text)
 
 NEW = [
+dict(slug="banque-de-france-euroclear-tokenised-commercial-paper", cat="DLT", emoji="🇪🇺", date="2026-12",
+ title="Tokenised Commercial Paper Goes Live in Paris: What Pythagore and Pontes Mean for Banks",
+ lead="On 15 December 2026 the Banque de France and Euroclear launched the operational infrastructure for tokenised Negotiable European Commercial Paper (NEU CP), with the first issuances scheduled for the same week. Settlement runs through Pontes, the Eurosystem's link between DLT platforms and central bank money.",
+ sections=[
+ ("What Was Launched", "Project Pythagore moves from design into production for a market of about €300 billion outstanding.", [
+  "Eight first-wave issuers, including Crédit Agricole, BPI France and Caisse des Dépôts",
+  "Delivery-versus-payment settlement in tokenised central bank money through Pontes",
+  "Tokenised paper sits inside the existing NEU CP market, not a separate one",
+  "2027 set as a ramp-up year, with market migration to Euroclear's new infrastructure by 2028"])],
+ end=("The Bottom Line", "Tokenisation in Europe is moving into a core funding market. Banks should plan their connection to Pontes and their role in tokenised money markets now.")),
+
 dict(slug="bank-of-england-systemic-stablecoin-rules", cat="Stablecoins", emoji="🇬🇧", date="2026-12",
  title="Bank of England Finalises Its Stablecoin Rules: What Changed and What Banks Should Do",
  lead="On 15 December 2026 the Bank of England published its final policy statement and Code of Practice for sterling-denominated systemic stablecoins. The final regime drops per-person holding limits, lowers the share of reserves that must sit at the Bank, and confirms a central bank liquidity backstop.",

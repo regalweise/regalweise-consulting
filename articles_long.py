@@ -412,3 +412,54 @@ LONG["bank-of-england-systemic-stablecoin-rules"] = {"updated": "2026-12", "body
         ("When do the rules apply?", "Some elements, such as statutory trust arrangements, depend on government legislation, and the Bank and FCA plan to finalise their joint approach in 2027. The FCA's authorisation regime for stablecoin issuance is already open, with authorisation required for UK issuance from 25 October 2027 according to the joint Bank and FCA approach paper."))
  + end("The Bottom Line", "The UK now has a usable rulebook for sterling stablecoins that is more open than the 2025 proposals suggested. Banks have roughly a year before the full regime bites. Use it to choose a role (issuer, service provider to issuers, or tokenized-deposit alternative) and to test the liquidity and compliance implications of each.")
  + sources(S_BOE_PS, S_BOE_JOINT, S_BOE_CP, S_SC_FDIC)}
+
+S_BDF_PR = ("Banque de France and Euroclear: Tokenised commercial paper brought to the market (15 December 2026)", "https://www.banque-france.fr/en/press-release/banque-de-france-and-euroclear-bring-tokenised-commercial-paper-market")
+S_BDF_PYTH = ("Banque de France: Pythagore project, NEU CP and NEU MTN market modernisation", "https://www.banque-france.fr/en/pythagore-project-neu-cp-neu-mtn-market-modernization")
+S_BDF_2025 = ("Banque de France and Euroclear: Project launch announcement (10 October 2025)", "https://www.banque-france.fr/en/press-release/banque-de-france-and-euroclear-tokenize-short-term-debt-paris")
+S_EC_PYTH = ("Euroclear: Pythagore, digitalising the NEU CP market through DLT", "https://www.euroclear.com/innovation/en/digital-assets/pythagore.html")
+S_ECB_PONTES = ("European Central Bank: Pontes", "https://www.ecb.europa.eu/paym/target/pontes/html/index.en.html")
+S_ECB_PR = ("European Central Bank: Eurosystem brings central bank money to tokenised finance (21 September 2026)", "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.pr260921~e754847a7b.en.html")
+
+LONG["banque-de-france-euroclear-tokenised-commercial-paper"] = {"updated": "2026-12", "body": lead(
+ "On 15 December 2026 the Banque de France and Euroclear launched the operational infrastructure for tokenised Negotiable European Commercial Paper (NEU CP), with the first issuances scheduled for the same week. "
+ "The French short-term debt market has about €300 billion outstanding, and the two institutions describe it as the largest euro-denominated short-term debt market in the EU. "
+ "What makes this launch matter beyond France is how it settles: tokenised paper is exchanged against tokenised central bank money through Pontes, the Eurosystem's bridge between DLT platforms and TARGET services.")
+ + keys("Project Pythagore has moved from design into production, with eight first-wave issuers including Crédit Agricole, BPI France, Caisse des Dépôts and SFIL.",
+        "Securities and cash settle together on a delivery-versus-payment basis in central bank money, using the Eurosystem's Pontes service, which went live on 21 September 2026.",
+        "Tokenised issuance is designed to sit inside the existing NEU CP market rather than create a separate digital market.",
+        "The Banque de France treats 2027 as a ramp-up year, with migration of the market to Euroclear's new infrastructure planned by 2028.")
+ + h2("What Was Launched")
+ + p("Pythagore was announced in October 2025 as a joint project to modernise the NEU CP market using distributed ledger technology. "
+     "Fourteen months later, and after work with around fifty market firms, the infrastructure is operational. Euroclear runs the DLT platform, which covers the life of a tokenised security from issuance to redemption and connects to existing market infrastructure. "
+     "The Banque de France, which oversees the NEU CP market, co-leads the project.")
+ + p("The first wave brings in eight issuers: Crédit Agricole S.A., BRED Banque Populaire, BPI France, Caisse des Dépôts et Consignations, Crédit Mutuel Arkéa, SFIL, Crédit Agricole CIB and LMA SA. "
+     "On the buy side and in the intermediary chain, the launch names Amundi, Arkéa Asset Management, the European Investment Bank, CACEIS, BNP Paribas Securities Services, Ostrum and Uptevia, alongside several of the issuing banks and the Banque de France itself.")
+ + p("Euroclear describes the platform as multi-asset and multi-CSD, and built so that it can later support NEU MTN, the medium-term note segment. Its project page also says the platform is designed to be ready for round-the-clock operation.")
+ + h2("Why the Pontes Link Matters")
+ + p("Most tokenisation pilots of the last few years settled the cash leg in commercial bank money, in a stablecoin, or in a one-off central bank experiment. That limited how far large institutions were willing to scale. "
+     "Pontes changes the picture for the euro area. It connects authorised market DLT platforms to TARGET services, so that the cash side of a tokenised trade can settle in central bank money, either with cash tokens on the Eurosystem's platform or in T2, the Eurosystem's real-time gross settlement system. "
+     "A hash-link protocol ties the two legs together, so that a delivery-versus-payment trade either completes on both sides or not at all.")
+ + p("According to the joint release, Pythagore is the first use case of the tokenisation features in Pontes. Access to Pontes at launch requires a T2 connection, which means the service is aimed at banks and market infrastructures rather than end investors. "
+     "The ECB has said further features and longer operating hours will be added step by step.")
+ + table(["Feature", "Conventional NEU CP", "Tokenised NEU CP under Pythagore"],
+         ["Record of ownership", "Book entries in the central securities depository", "Tokens on Euroclear's DLT platform, connected to existing infrastructure"],
+         ["Cash settlement", "Central bank money through existing settlement links", "Tokenised central bank money or T2 via Pontes, with synchronised delivery versus payment"],
+         ["Operating window", "Standard market hours", "Platform designed for longer and eventually 24/7 availability"],
+         ["Market structure", "Single NEU CP market", "Same market; tokenised issuance is an additional channel, not a separate venue"],
+         ["Timeline", "In place today", "Live from December 2026, ramp-up in 2027, full migration targeted by 2028"])
+ + h2("What This Means for Banks")
+ + p("Commercial paper is a core funding and liquidity tool. Once a market of this size starts to move on-chain, the change reaches treasury, custody, operations and risk teams, not only innovation labs.")
+ + ul("<strong>Treasury and ALM.</strong> Banks that issue or invest in short-term paper should test how faster, potentially extended-hours settlement changes intraday liquidity needs, collateral timing and cash forecasting. Atomic settlement removes some principal risk but leaves less room to fund positions late in the day.",
+      "<strong>Connectivity to Pontes.</strong> Euro-area banks with T2 access should decide whether to connect directly, through a market DLT operator, or through an agent bank. Banks outside the euro area will usually reach it through a correspondent or custodian, and should ask those providers about their plans.",
+      "<strong>Custody and asset servicing.</strong> Custodians will need to hold, report and service tokenised instruments alongside conventional ones, with one set of client statements and reconciliations. Mismatched records between ledgers are the main operational risk to manage.",
+      "<strong>Issuer readiness.</strong> Issuing banks need documentation, issuing-and-paying-agent processes and accounting that work for both channels during a long transition period.",
+      "<strong>Risk and regulatory reporting.</strong> Market, liquidity and operational risk frameworks should recognise tokenised securities and smart-contract processes explicitly, rather than treating them as exceptions.")
+ + h2("A Note for Banks Outside Europe")
+ + p("For banks in the Gulf, Southeast Asia, the UK and the US, the lesson is about design rather than geography. Central banks in Singapore, Hong Kong and the UAE are also testing tokenised money and securities, and the debate everywhere is whether tokenised assets should settle in central bank money or in private tokens. "
+     "Pythagore shows a central bank choosing to bring tokenised instruments into an existing, regulated market and to settle them in its own money. "
+     "International banks that issue or invest in euro paper will meet this infrastructure directly; others can use it as a reference model when local regulators consult on their own approach.")
+ + faqs(("What is NEU CP?", "NEU CP, or Negotiable European Commercial Paper, is the French market for short-term debt securities issued by banks, companies and public bodies, supervised by the Banque de France. It is used mainly for short-term funding and cash management."),
+        ("Is the tokenised paper settled in a stablecoin or a CBDC?", "Neither in the retail sense. The cash leg settles in central bank money through the Eurosystem's Pontes service, which links DLT platforms to TARGET services. This is wholesale central bank money available to banks and market infrastructures with T2 access."),
+        ("Will the conventional NEU CP market be replaced?", "Not immediately. Tokenised issuance is designed to become part of the existing market. The Banque de France describes 2027 as a ramp-up year and plans for the market to migrate to Euroclear's new infrastructure by 2028."))
+ + end("The Bottom Line", "Europe has moved tokenisation into a core funding market and settled it in central bank money. That is a stronger signal than any pilot. Banks that issue, invest in or service euro short-term paper should start planning their Pontes connectivity, their liquidity processes for faster settlement and their custody model now, while the market is still ramping up.")
+ + sources(S_BDF_PR, S_BDF_PYTH, S_BDF_2025, S_EC_PYTH, S_ECB_PONTES, S_ECB_PR)}

@@ -1,6 +1,8 @@
 # Search-engine title tags (<= 60 chars) and meta descriptions (<= 160 chars) per post.
 # The on-page H1 keeps the full article title. Edit freely, then run `python3 build.py`.
 SEO = {
+ "banque-de-france-euroclear-tokenised-commercial-paper": ("Tokenised Commercial Paper: Pythagore and Pontes Explained",
+  "Banque de France and Euroclear have launched tokenised NEU CP settled in central bank money via Pontes. What it means for bank treasury, custody and ops."),
  "bank-of-england-systemic-stablecoin-rules": ("Bank of England Stablecoin Rules: What Banks Must Know",
   "The Bank of England's final systemic stablecoin rules drop holding limits and set a £40bn cap and 30% central bank reserves. What banks should do next."),
  "stablecoins-banks-position": ("Stablecoins for Banks: Why Every Bank Needs a Position",
