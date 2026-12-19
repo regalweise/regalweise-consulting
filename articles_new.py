@@ -2,6 +2,17 @@
 # Each: slug, cat, emoji, date (YYYY-MM), title, lead, sections[(h2, para, [bullets])], end=(heading, text)
 
 NEW = [
+dict(slug="irrbb-explained-eve-nii-outlier-tests", cat="Risk Management", emoji="📉", date="2026-12",
+ title="IRRBB Explained: How Banks Measure Interest Rate Risk With EVE and NII",
+ lead="Interest rate risk in the banking book (IRRBB) is the risk that rate changes hurt a bank's earnings or the value of its balance sheet. This guide explains EVE and NII, the six Basel shock scenarios, the supervisory outlier tests and how rules differ across the EU, the US, Saudi Arabia and the UAE.",
+ sections=[
+ ("How IRRBB Is Measured", "Banks look at the same risk through two lenses and test it against prescribed shocks.", [
+  "Change in economic value of equity (EVE) across six prescribed rate shocks",
+  "Change in one-year net interest income (NII)",
+  "Basel outlier test: a fall in EVE of more than 15% of Tier 1 capital",
+  "EU earnings test: a fall in NII of more than 5% of Tier 1 capital"])],
+ end=("The Bottom Line", "Measure both value and earnings, test deposit assumptions hard, and prepare for closer supervision as the Basel Committee consults on new guidance until 9 February 2027.")),
+
 dict(slug="banque-de-france-euroclear-tokenised-commercial-paper", cat="DLT", emoji="💶", date="2026-12",
  title="Tokenised Commercial Paper Goes Live in Paris: What Pythagore and Pontes Mean for Banks",
  lead="On 15 December 2026 the Banque de France and Euroclear launched the operational infrastructure for tokenised Negotiable European Commercial Paper (NEU CP), with the first issuances scheduled for the same week. Settlement runs through Pontes, the Eurosystem's link between DLT platforms and central bank money.",

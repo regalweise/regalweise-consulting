@@ -498,3 +498,104 @@ LONG["banque-de-france-euroclear-tokenised-commercial-paper"] = {"updated": "202
         ("Will the conventional NEU CP market be replaced?", "Not immediately. Tokenised issuance is designed to become part of the existing market. The Banque de France describes 2027 as a ramp-up year and plans for the market to migrate to Euroclear's new infrastructure by 2028."))
  + end("The Bottom Line", "Europe has moved tokenisation into a core funding market and settled it in central bank money. That is a stronger signal than any pilot. Banks that issue, invest in or service euro short-term paper should start planning their Pontes connectivity, their liquidity processes for faster settlement and their custody model now, while the market is still ramping up.")
  + sources(S_BDF_PR, S_BDF_PYTH, S_BDF_2025, S_EC_PYTH, S_ECB_PONTES, S_ECB_PR)}
+
+S_BIS_SRP31 = ("Basel Framework SRP31: Interest rate risk in the banking book (version effective 1 January 2026)", "https://www.bis.org/committees/bcbs/basel-framework/81550/chapter.pdf")
+S_BIS_FSI = ("BIS FSI summary: IRRBB, Pillar 2 standardised framework", "https://www.bis.org/fsi/fsisummaries/irrbb.htm")
+S_BIS_RECAL = ("Basel Committee: Recalibration of shocks for interest rate risk in the banking book (16 July 2024)", "https://www.bis.org/bcbs/publ/d578.pdf")
+S_BIS_P2 = ("Basel Committee: IRRBB, additional Pillar 2 guidance, consultative document (9 November 2026)", "https://www.bis.org/publications/interest-rate-risk-banking-book---additional-pillar-2-guidance")
+S_EU_SOT = ("Commission Delegated Regulation (EU) 2024/856 on IRRBB supervisory outlier tests", "https://boe.es/doue/2024/856/L00001-00007.pdf")
+S_EBA_SOT = ("EBA: Opinion updating the definition of a large decline in net interest income (27 April 2023)", "https://eba.europa.eu/publications-and-media/press-releases/eba-updates-definition-large-decline-net-interest-income")
+S_EBA_HEAT = ("EBA: IRRBB Heatmap, medium to long term objectives (26 January 2026)", "https://www.eba.europa.eu/publications-and-media/press-releases/eba-outlines-medium-long-term-objectives-its-interest-rate-risk-banking-book-heatmap")
+S_OCC_IRR = ("OCC: Interest Rate Risk Statistics Report, Fall 2026", "https://www.occ.gov/publications-and-resources/publications/interest-rate-risk-statistics-reports/files/pub-interest-rate-risk-statistics-fall-2026.pdf")
+S_FED_SVB = ("Federal Reserve: Review of the supervision and regulation of Silicon Valley Bank, executive summary (April 2023)", "https://www.federalreserve.gov/publications/2023-april-svb-executive-summary.htm")
+S_SAMA_IRRBB = ("SAMA Rulebook: Interest Rate Risk in the Banking Book", "https://rulebook.sama.gov.sa/en/node/8984")
+S_CBUAE_IRRBB = ("CBUAE Rulebook: Interest Rate and Rate of Return Risk in the Banking Book Standards", "https://rulebook.centralbank.ae/node/2343")
+
+LONG["irrbb-explained-eve-nii-outlier-tests"] = {"updated": "2026-12", "body": lead(
+ "Interest rate risk in the banking book, usually shortened to IRRBB, is the risk that changes in interest rates hurt a bank's earnings or the value of its balance sheet. "
+ "It sits outside the trading book, so it does not show up in daily market risk numbers, yet it was at the centre of the bank failures of March 2023. "
+ "This guide explains how banks measure it, what supervisors test, how the rules differ across the EU, the US, Saudi Arabia and the UAE, and what is changing in 2027.")
+ + keys("Banks measure IRRBB in two ways: the change in economic value of equity (ΔEVE) and the change in net interest income (ΔNII).",
+        "The Basel standard sets six prescribed rate shocks and an outlier test: a fall in EVE of more than 15% of Tier 1 capital draws supervisory attention.",
+        "The EU adds a second test on earnings: a fall in one-year NII of more than 5% of Tier 1 capital.",
+        "Deposit behaviour is the assumption that matters most, and the one supervisors now challenge hardest.",
+        "The Basel Committee is consulting on new Pillar 2 guidance until 9 February 2027.")
+ + stats("IRRBB in four numbers",
+         ("15%", "of Tier 1 capital: the Basel outlier threshold for a fall in EVE"),
+         ("5%", "of Tier 1 capital: the EU threshold for a large fall in one-year NII"),
+         ("6", "prescribed interest rate shock scenarios"),
+         ("9 Feb 2027", "comment deadline for new Basel IRRBB guidance"),
+         cap="Sources: Basel Framework SRP31; Commission Delegated Regulation (EU) 2024/856; Basel Committee consultative document, 9 November 2026.")
+ + h2("What IRRBB Is")
+ + p("A bank's banking book holds the loans, deposits, bonds and hedges it keeps to maturity or for the long term. When rates move, the income from those positions and their present value both change. "
+     "The Basel Framework splits the risk into three types:")
+ + ul("<strong>Gap risk:</strong> assets and liabilities reprice at different times, so a parallel or twisting yield curve changes the margin between them.",
+      "<strong>Basis risk:</strong> two positions with similar tenors are priced off different reference rates, and those rates move apart.",
+      "<strong>Option risk:</strong> customers or the bank can change the timing of cash flows, for example by prepaying a mortgage or withdrawing a deposit early.")
+ + p("IRRBB is a Pillar 2 risk. There is no fixed capital charge in Pillar 1. Instead, banks measure it, set limits, hold capital through their internal capital assessment where needed, and disclose it. Supervisors review it and can require more capital or less risk.")
+ + h2("EVE and NII: Two Lenses on the Same Risk")
+ + p("Economic value of equity measures how the net present value of all banking book cash flows changes when rates move. It looks at the whole life of the balance sheet. "
+     "Net interest income measures how interest earned minus interest paid changes over a fixed horizon, usually 12 months. It looks at near-term earnings. "
+     "The two can point in opposite directions, which is why supervisors want both.")
+ + compare("EVE vs NII", "Economic value (ΔEVE)", "Earnings (ΔNII)",
+         ("Question answered", "How much is the balance sheet worth after a rate shock?", "How much will interest income change over the next year?"),
+         ("Time horizon", "Full run-off of all positions", "Usually 12 months, on a run-off or constant balance sheet"),
+         ("Typical weakness exposed", "Long fixed-rate assets funded by short or behavioural deposits", "Margins squeezed when deposit costs rise faster than asset yields"),
+         ("Basel outlier test", "Yes: fall of more than 15% of Tier 1 capital", "No threshold in the standard; supervisors may add tests"),
+         ("EU outlier test", "Yes: 15% of Tier 1 capital", "Yes: fall of more than 5% of Tier 1 capital"),
+         cap="Sources: Basel Framework SRP31 and BIS FSI summary; Commission Delegated Regulation (EU) 2024/856.")
+ + h2("The Six Shock Scenarios")
+ + p("The Basel standard prescribes six interest rate shocks for measuring and disclosing ΔEVE: parallel up, parallel down, steepener (short rates down, long rates up), flattener (short rates up, long rates down), short rates up and short rates down. "
+     "A bank's IRRBB exposure under the standard is the largest fall in EVE across the six.")
+ + p("The size of each shock depends on the currency. In July 2024 the Basel Committee recalibrated the shocks, as the standard requires it to do from time to time. It extended the data to December 2023, switched to local, currency-specific factors, raised the calibration from the 99th to the 99.9th percentile and moved rounding from 50 to 25 basis points. "
+     "The recalibrated shocks apply from 1 January 2026. The EU sets its own post-shock floor, starting at minus 150 basis points for immediate maturities and rising by 3 basis points a year until it reaches zero.")
+ + flow("How a bank measures IRRBB",
+         ("Map cash flows", "Slot every banking book position into repricing time buckets, by currency."),
+         ("Set behaviour", "Model deposit run-off, prepayments and early withdrawals."),
+         ("Apply shocks", "Run the six prescribed scenarios plus the bank's own stress scenarios."),
+         ("Measure", "Calculate ΔEVE and ΔNII for each scenario.", "key"),
+         ("Act", "Compare with limits and outlier tests, hedge, hold capital and disclose."),
+         cap="Simplified view based on Basel Framework SRP31 and the EU outlier-test regulation.")
+ + h2("Why Deposit Assumptions Decide the Answer")
+ + p("Current and savings accounts have no contractual maturity, but many stay with a bank for years. How long a bank assumes they stay, and how fast their rates follow the market, often matters more than any other input. "
+     "An optimistic assumption makes long fixed-rate assets look well hedged; a cautious one shows a large mismatch.")
+ + p("The Basel standardised framework caps what banks may assume. For retail transactional deposits, at most 90% can be treated as stable core balances, with an average maturity of no more than five years. "
+     "The caps are 70% and 4.5 years for retail non-transactional deposits, and 50% and four years for wholesale deposits.")
+ + stats("Basel caps on non-maturity deposits",
+         ("90%", "retail transactional: maximum core share, average maturity up to 5 years"),
+         ("70%", "retail non-transactional: up to 4.5 years"),
+         ("50%", "wholesale: up to 4 years"),
+         cap="Source: Basel Framework SRP31.112, Table 4.")
+ + p("The cost of getting this wrong is well documented. The Federal Reserve's review of Silicon Valley Bank found that the bank had breached its long-term interest rate risk limits on and off since 2017, and that in April 2022 it changed its deposit duration assumptions to address a limit breach rather than reduce the risk. "
+     "It also removed interest rate hedges in the same period.")
+ + h2("How the Rules Differ by Region")
+ + p("The Basel standard is the common base, but each supervisor applies it in its own way.")
+ + ul("<strong>European Union.</strong> A delegated regulation in force since May 2024 sets the six EVE scenarios, a 15% of Tier 1 EVE test, and an NII test on the parallel up and down shocks with a 5% of Tier 1 threshold. The 5% figure was set in 2023, up from the 2.5% the EBA first proposed, because of rate conditions at the time. Its January 2026 heatmap report found outlier numbers had improved but noted that ΔEVE and ΔNII results remain asymmetric.",
+      "<strong>United States.</strong> The OCC publishes statistics from its examinations of 791 midsize and community banks. In its Fall 2026 report, the median bank showed an 8% fall in 12-month NII and a 7% fall in EVE under a 400 basis point drop in rates.",
+      "<strong>Saudi Arabia.</strong> SAMA's IRRBB rules applied from 1 January 2018. They moved the outlier threshold from 20% of total capital to 15% of Tier 1, require Pillar 3 disclosure of ΔEVE and ΔNII under the six scenarios, and set a zero floor on shocked rates.",
+      "<strong>United Arab Emirates.</strong> The Central Bank of the UAE's standards require monthly repricing schedules on contractual and behavioural bases, at least a 200 basis point parallel shock up and down, and quarterly reporting. Banks offering Islamic financial services must apply the same principles to rate of return risk.")
+ + timeline("How IRRBB rules have developed",
+         ("2004", "Basel Committee publishes its interest rate risk principles"),
+         ("Apr 2016", "Revised IRRBB standard with six shocks and a 15% of Tier 1 outlier test"),
+         ("2018", "Implementation of the 2016 standard begins, including in Saudi Arabia"),
+         ("May 2024", "EU outlier-test regulation enters into force"),
+         ("Jan 2026", "Recalibrated Basel shocks take effect"),
+         ("Nov 2026", "Basel consults on additional Pillar 2 guidance", "now"),
+         ("Feb 2027", "Consultation closes on 9 February", "next"),
+         cap="Sources: BIS FSI summary; SAMA Rulebook; Delegated Regulation (EU) 2024/856; Basel Committee publications of July 2024 and November 2026.")
+ + h2("What Is Changing in 2027")
+ + p("On 9 November 2026 the Basel Committee published a consultation on additional Pillar 2 guidance for IRRBB, with comments due by 9 February 2027. "
+     "It responds to weaknesses seen during a period of high inflation, sharp rate rises and market volatility. The proposals cover model risk management and validation, stress testing, IRRBB controls, the treatment of embedded gains and losses in securities portfolios, short- and medium-term earnings indicators, and a new set of supervisory information to help supervisors compare banks and spot outliers earlier.")
+ + h2("What This Means for Banks")
+ + p("IRRBB is moving from a technical calculation owned by treasury to a board-level risk with closer supervisory scrutiny. Banks in every region should check five things now:")
+ + ul("<strong>Deposit models.</strong> Test core-deposit and pass-through assumptions against recent behaviour, and document why they hold under stress, not only in calm markets.",
+      "<strong>Both lenses.</strong> Report ΔEVE and ΔNII side by side to the asset and liability committee, with limits for each, so a hedge that helps one does not quietly hurt the other.",
+      "<strong>Securities portfolios.</strong> Track unrealised gains and losses on held-to-maturity and available-for-sale books, since the Basel consultation brings them into scope.",
+      "<strong>Data and models.</strong> Make cash-flow data, behavioural models and shock engines traceable and independently validated, ready for the proposed supervisory information.",
+      "<strong>Islamic banking.</strong> Banks in the Gulf and Southeast Asia with Islamic windows should apply the same rigour to rate of return risk and displaced commercial risk.")
+ + p('For banks reviewing their framework, our <a href="services/asset-liability-management-alm-consulting.html">asset and liability management services</a> cover IRRBB measurement, behavioural modelling and ALCO reporting.')
+ + faqs(("What is the difference between IRRBB and market risk?", "Market risk covers positions in the trading book, which are valued daily and carry a Pillar 1 capital charge. IRRBB covers interest rate risk in the banking book, such as loans, deposits and investment securities held for the long term, and is handled under Pillar 2."),
+        ("What is the IRRBB supervisory outlier test?", "It compares the largest fall in a bank's economic value of equity under the prescribed rate shocks with its Tier 1 capital. Under the Basel standard, a fall of more than 15% of Tier 1 capital marks the bank as an outlier. The EU also tests whether one-year net interest income falls by more than 5% of Tier 1 capital."),
+        ("Do banks hold Pillar 1 capital for IRRBB?", "No. IRRBB is a Pillar 2 risk. Banks assess the capital they need for it in their internal capital assessment, and supervisors can require more capital or a lower risk position if they find the exposure excessive."))
+ + end("The Bottom Line", "IRRBB rewards banks that understand their deposits and penalises those that rely on convenient assumptions. Measure both value and earnings, test the behavioural models hard, and use the Basel consultation window to prepare for closer supervision in 2027.")
+ + sources(S_BIS_SRP31, S_BIS_FSI, S_BIS_RECAL, S_BIS_P2, S_EU_SOT, S_EBA_SOT, S_EBA_HEAT, S_OCC_IRR, S_FED_SVB, S_SAMA_IRRBB, S_CBUAE_IRRBB)}
