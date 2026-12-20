@@ -2,6 +2,17 @@
 # Each: slug, cat, emoji, date (YYYY-MM), title, lead, sections[(h2, para, [bullets])], end=(heading, text)
 
 NEW = [
+dict(slug="fatf-us-mutual-evaluation-2026-what-banks-should-do", cat="Compliance", emoji="🔎", date="2026-12",
+ title="FATF's Verdict on US Anti-Money Laundering: What the 2026 Evaluation Means for Banks",
+ lead="On 1 December 2026 the FATF published its assessment of the United States' anti-money-laundering system. It rates US financial intelligence and asset recovery highly but finds gaps in company ownership transparency and in rules for lawyers, accountants and real estate agents, and places the US in enhanced follow-up.",
+ sections=[
+ ("What the FATF Found", "Strong results on enforcement, weak spots in transparency and gatekeepers.", [
+  "Four effectiveness outcomes rated high, five substantial and two low",
+  "Low ratings on preventive measures and on transparency of companies and trusts",
+  "Three Recommendations on non-financial professions rated non-compliant",
+  "Enhanced follow-up, with key actions due within three years"])],
+ end=("The Bottom Line", "US banks remain the main line of defence while gaps close. Build a documented, risk-based programme now, ready for FinCEN's proposed rules.")),
+
 dict(slug="emirates-nbd-agentic-commerce-ai-shopping-agents", cat="Agentic AI", emoji="🛒", date="2026-12",
  title="Emirates NBD Lets AI Agents Shop With Your Card: What It Means for Card Issuers",
  lead="On 14 December 2026 Emirates NBD became the first bank in the Gulf to let cardholders connect AI shopping agents to their cards and control them from its app, with monthly and per-transaction limits and payment passkeys for Visa and Mastercard credit cards.",

@@ -666,3 +666,61 @@ LONG["emirates-nbd-agentic-commerce-ai-shopping-agents"] = {"updated": "2026-12"
         ("Who is liable if an AI agent makes the wrong purchase?", "There is no single answer yet. Card scheme rules and payment laws were written for purchases made by people, and regulators such as the UK FCA have said firms must set out liability, redress and dispute arrangements clearly rather than assume an agent shifts responsibility away from them."))
  + end("The Bottom Line", "Emirates NBD has shown what an issuer-led model for AI shopping looks like: the agent pays with a token, the customer sets the limits and the bank keeps the record. Card issuers elsewhere should decide now whether they want to own those controls, before AI platforms set the terms for them.")
  + sources(S_ENBD, S_ENBD_LEAP, S_FCA_AGENTS, S_MC_AGENTPAY, S_VISA_ICC, S_GN_OTP)}
+
+S_FATF_USMER = ("FATF: Mutual Evaluation Report of the United States 2026 (1 December 2026)", "https://www.fatf-gafi.org/en/publications/Mutualevaluations/united-states-mer-2026.html")
+S_FATF_RBA26 = ("FATF: Policy statement, Strategic Dialogue on an effective risk-based approach (7 December 2026)", "https://www.fatf-gafi.org/en/publications/risk-based-approach/strategic-dialogue-2026.html")
+S_UST_FATF = ("US Treasury: FATF report recognizes US leadership in combating illicit finance (9 December 2026)", "https://home.treasury.gov/news/press-releases/sb0709")
+S_FINCEN_NPRM = ("Federal Register: FinCEN proposed rule on AML/CFT programs (April 2026)", "https://www.federalregister.gov/documents/2026/04/10/2026-07033/anti-money-laundering-and-countering-the-financing-of-terrorism-programs")
+S_FED_NPRM = ("Federal Register: Federal Reserve proposed rule on AML/CFT programs (9 July 2026)", "https://www.federalregister.gov/documents/2026/07/09/2026-13919/anti-money-laundering-and-countering-the-financing-of-terrorism-programs")
+
+LONG["fatf-us-mutual-evaluation-2026-what-banks-should-do"] = {"updated": "2026-12", "body": lead(
+ "On 1 December 2026 the Financial Action Task Force (FATF) published its first full assessment of the United States' anti-money-laundering system in ten years. "
+ "The verdict is mixed. The FATF calls the US regime mature and highly capable, and rates its use of financial intelligence, asset recovery and terrorist-financing work highly. "
+ "But it finds long-standing gaps in company ownership transparency and in the coverage of lawyers, accountants and real estate agents, and it has placed the US in enhanced follow-up. "
+ "A week later the FATF launched new principles calling on countries to move away from defensive, box-ticking compliance. Together the two documents point to where bank AML programmes are heading in 2027.")
+ + keys("The US was rated high on four of eleven effectiveness outcomes, substantial on five and low on two: preventive measures and the transparency of companies and trusts.",
+        "Three FATF Recommendations, all about non-financial businesses and professions such as lawyers and real estate agents, were rated non-compliant.",
+        "The US is in enhanced follow-up, not on any FATF list, and has three years to act on its key recommended actions.",
+        "With gatekeepers largely outside the rules and a narrow beneficial ownership register, US banks remain the main line of defence, while proposed rules would let them focus resources on higher risks.")
+ + stats("The US evaluation at a glance",
+         ("4 / 5 / 2", "effectiveness outcomes rated high, substantial and low"),
+         ("3", "Recommendations rated non-compliant, all on non-financial professions"),
+         ("3 years", "to complete the key recommended actions"),
+         ("250m+", "Bank Secrecy Act reports that more than 460 agencies can query"),
+         cap="Source: FATF, APG and CFATF, Mutual Evaluation Report of the United States, 1 December 2026.")
+ + h2("What the FATF Found")
+ + p("The evaluation was carried out jointly by the FATF and two regional bodies, the Asia/Pacific Group on Money Laundering and the Caribbean Financial Action Task Force, with an on-site visit in March 2026. "
+     "On effectiveness, the US scored high on international cooperation, confiscation, money laundering investigations and the targeting of proliferation financing. The report credits US authorities with USD 18.1 billion paid into federal forfeiture funds between fiscal years 2021 and 2025, and notes that more than 460 agencies can directly search over 250 million Bank Secrecy Act reports.")
+ + p("The two low ratings tell the more important story for banks. The first is on preventive measures. Banks and other financial institutions are well covered, but lawyers, accountants, trust and company service providers and real estate agents largely sit outside comprehensive anti-money-laundering obligations. "
+     "The second is on companies and trusts. The FATF notes that the rules implementing the Corporate Transparency Act exclude domestic companies and US persons from beneficial ownership reporting, so the federal register covers only part of the highest-risk legal entities, and state registries generally do not collect this information.")
+ + timeline("From assessment to new principles",
+            ("Mar 2026", "FATF assessors visit the United States"),
+            ("Apr 2026", "FinCEN proposes reformed AML/CFT programme rules"),
+            ("Oct 2026", "FATF plenary adopts the US report"),
+            ("1 Dec 2026", "Report published; US placed in enhanced follow-up", "now"),
+            ("7 Dec 2026", "FATF launches principles for a risk-based approach"),
+            ("Next 3 years", "US to complete its key recommended actions", "next"),
+            cap="Sources: FATF report and policy statement; US Treasury release, 9 December 2026; Federal Register.")
+ + h2("What Enhanced Follow-Up Means")
+ + p("Enhanced follow-up is not the FATF grey list. It means the US will report back to the FATF more often on how it is fixing the weaknesses. The priority actions are to improve transparency of beneficial ownership and to bring the gatekeeper professions inside the anti-money-laundering rules. "
+     "The US Treasury welcomed the report on 9 December, pointing to the strengths it records and saying the recommendations support its work to modernise the Bank Secrecy Act rules.")
+ + h2("The Reform Already Under Way")
+ + p("That modernisation is already in motion. In April 2026 FinCEN proposed new rules for bank AML/CFT programmes, and the Federal Reserve published a matching proposal in July. The comment periods have closed, and as far as published records show, the rules have not yet been finalised.")
+ + compare("Bank AML programmes: current rule and 2026 proposals", "Current rule", "2026 proposals",
+           ("Risk assessment", "Expected in practice, not explicit", "An explicit, documented process, updated after big changes"),
+           ("National priorities", "Not built into the rule", "Reviewed and reflected in the risk assessment"),
+           ("Resources", "Not addressed", "More attention to higher risks, less to lower"),
+           ("Enforcement trigger", "Not defined", "Significant or systemic failure of a sound programme"),
+           cap="Sources: FinCEN proposed rule, April 2026; Federal Reserve proposed rule, July 2026.")
+ + p("The proposals and the FATF's new principles point the same way. The FATF policy statement, agreed in early December, asks countries to judge anti-money-laundering systems by outcomes, to reward proportionate measures, to discourage overly defensive behaviour and to allow simplified measures where risk is lower.")
+ + h2("What This Means for Banks")
+ + ul("<strong>Do not rely on the register alone.</strong> With domestic companies outside federal beneficial ownership reporting, banks still need to collect and verify ownership information themselves, especially for shell companies and complex structures.",
+      "<strong>Watch gatekeeper risk.</strong> Accounts used by law firms, company formation agents and property intermediaries carry the risks the FATF found unregulated. Review how your monitoring treats client money accounts and pooled funds.",
+      "<strong>Build the risk assessment now.</strong> The proposed rules make a documented risk assessment, linked to national priorities, the centre of the programme. Banks that build one now will be ready whatever the final text says.",
+      "<strong>Use the room to re-allocate.</strong> The proposals and FATF principles support spending less on low-risk alerts and more on serious threats. Keep evidence that shows why each shift is justified.",
+      "<strong>For banks outside the US:</strong> correspondent banks in the Gulf, Europe and Southeast Asia should note the findings in their country risk assessments of the US, especially on corporate transparency, without treating enhanced follow-up as a listing.")
+ + faqs(("Is the United States on the FATF grey list?", "No. The US has been placed in enhanced follow-up, which means more frequent reporting to the FATF on its progress. It is not on the list of jurisdictions under increased monitoring."),
+        ("Why does the FATF focus on lawyers and real estate agents?", "These professions help create companies, move client money and buy property, which criminals use to hide the source of funds. The FATF found that in the US they largely sit outside comprehensive anti-money-laundering obligations, so three of its Recommendations on them were rated non-compliant."),
+        ("Has FinCEN finalised its new AML programme rule?", "Not as far as published records show. FinCEN proposed the rule in April 2026 and the Federal Reserve published a matching proposal in July 2026. The comment periods have closed, and banks are waiting for the final rules."))
+ + end("The Bottom Line", "The FATF has told the US that its banks are well covered but its company register and gatekeeper professions are not. Until those gaps close, US banks will carry more of the burden. The good news is that rule-makers now want programmes built on real risk, not volume. Banks that use this period to build a sharp risk assessment will be ready for both.")
+ + sources(S_FATF_USMER, S_UST_FATF, S_FATF_RBA26, S_FINCEN_NPRM, S_FED_NPRM)}
