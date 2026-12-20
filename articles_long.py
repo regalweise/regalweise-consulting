@@ -599,3 +599,70 @@ LONG["irrbb-explained-eve-nii-outlier-tests"] = {"updated": "2026-12", "body": l
         ("Do banks hold Pillar 1 capital for IRRBB?", "No. IRRBB is a Pillar 2 risk. Banks assess the capital they need for it in their internal capital assessment, and supervisors can require more capital or a lower risk position if they find the exposure excessive."))
  + end("The Bottom Line", "IRRBB rewards banks that understand their deposits and penalises those that rely on convenient assumptions. Measure both value and earnings, test the behavioural models hard, and use the Basel consultation window to prepare for closer supervision in 2027.")
  + sources(S_BIS_SRP31, S_BIS_FSI, S_BIS_RECAL, S_BIS_P2, S_EU_SOT, S_EBA_SOT, S_EBA_HEAT, S_OCC_IRR, S_FED_SVB, S_SAMA_IRRBB, S_CBUAE_IRRBB)}
+
+S_ENBD = ("Emirates NBD: First bank in the region to launch agentic commerce capabilities and payment passkeys (14 December 2026)", "https://www.emiratesnbd.com/en/media-center/emirates-nbd-becomes-first-bank-in-the-region-to-launch-agentic-commerce-capabilities")
+S_ENBD_LEAP = ("Emirates NBD: Why banks should build their own agentic AI framework", "https://www.emiratesnbd.com/en/innovation/insights/why-banks-should-build-their-own-agentic-ai-framework")
+S_FCA_AGENTS = ("FCA: Personal AI agents, good practice and areas for improvement (November 2026)", "https://www.fca.org.uk/publications/good-and-poor-practice/personal-ai-agents")
+S_MC_AGENTPAY = ("Mastercard: Mastercard unveils Agent Pay (29 April 2025)", "https://www.mastercard.com/mea/en/news-and-trends/press/2025/april/mastercard-unveils-agent-pay-pioneering-agentic-payments-technology-to-power-commerce-in-the-age-of-ai.html")
+S_VISA_ICC = ("Visa: Visa opens the door to AI-driven shopping for businesses worldwide (8 April 2026)", "https://investor.visa.com/news/news-details/2026/Visa-Opens-the-Door-to-AI-Driven-Shopping-for-Businesses-Worldwide/default.aspx")
+S_GN_OTP = ("Gulf News: UAE banks ordered to tighten anti-fraud security beyond OTPs (May 2026)", "https://gulfnews.com/amp/story/business/banking/uae-banks-ordered-to-tighten-anti-fraud-security-beyond-otps-1.500548327")
+
+LONG["emirates-nbd-agentic-commerce-ai-shopping-agents"] = {"updated": "2026-12", "body": lead(
+ "On 14 December 2026 Emirates NBD became the first bank in the Gulf to let its cardholders connect AI shopping agents to their cards and control them from the bank's own app. "
+ "Through a new Agentic Control Centre in the ENBD X app, customers can see which agents are linked to their cards, set monthly and per-transaction spending limits, and follow every purchase an agent makes for them. "
+ "The launch is small in scope, but it answers a question every card issuer now faces: when software starts paying on a customer's behalf, who sets the rules, and where do they live?")
+ + keys("Emirates NBD cardholders can now manage AI agents linked to their cards, with monthly and per-transaction limits and a view of each purchase.",
+        "The bank also launched payment passkeys for Visa and Mastercard credit cards, replacing passwords and SMS passcodes with tokenised payments and device biometrics.",
+        "Card networks have built the rails (Mastercard Agent Pay and Visa Intelligent Commerce), but issuers decide how much control customers get and how disputes are handled.",
+        "The UK FCA's November 2026 good-practice review gives banks a usable checklist: identify the agent, check its mandate, record what it does and keep strong authentication.")
+ + stats("The launch at a glance",
+         ("14 Dec 2026", "Emirates NBD launches agentic commerce in the ENBD X app"),
+         ("2", "limits customers can set for each agent: monthly and per transaction"),
+         ("2", "card networks for payment passkeys on credit cards: Visa and Mastercard"),
+         ("4", "agent protocols Visa's Intelligent Commerce Connect supports"),
+         cap="Sources: Emirates NBD release, 14 December 2026; Visa release, 8 April 2026.")
+ + h2("What Emirates NBD Launched")
+ + p("The announcement has two parts. The first is agentic commerce. AI agents connected to a customer's card can complete purchases within controls that the customer sets, and the Agentic Control Centre gives one place to review those agents, set limits and monitor what they buy. "
+     "The second is payment passkeys. These combine payment tokenisation with fingerprint or face recognition on the customer's device, so online card payments no longer depend on passwords or one-time passcodes. Emirates NBD says it is the first bank in the region to let customers create both Visa and Mastercard passkeys for their credit cards.")
+ + p("The two features belong together: an agent needs a credential it can use safely, and the bank needs proof that the customer agreed. The release does not name the AI platforms that can connect or give rollout figures.")
+ + p("Passkeys also fit the UAE central bank's push for licensed institutions to move beyond single-factor checks such as SMS passcodes.")
+ + h2("How an Agentic Card Payment Works")
+ + p("Card networks have spent the last two years building the rails for this. Mastercard launched Agent Pay in April 2025, built on agentic tokens that extend the tokenisation already used for mobile wallets and card-on-file payments. Under Agent Pay, AI agents must be registered and verified before they can pay, and consumers decide what an agent may buy. "
+     "Visa's Intelligent Commerce portfolio offers tokenisation, spend controls and authentication for agents, and in April 2026 it added Intelligent Commerce Connect, a single integration that supports four agent protocols, including the Trusted Agent Protocol and the Agentic Commerce Protocol.")
+ + flow("A card purchase made by an AI agent",
+         ("Customer sets the mandate", "The customer links an agent to a card and sets what it may spend."),
+         ("Agent gets a token", "The agent pays with a tokenised credential, not the card number."),
+         ("Limits are checked", "The issuer checks the purchase against the customer's limits.", "key"),
+         ("Consent confirmed", "Strong authentication, such as a passkey, confirms the payment."),
+         ("Activity is recorded", "The bank logs the agent, its permissions and the purchase."),
+         cap="Simplified view based on the Emirates NBD release, Mastercard's Agent Pay release and the FCA's November 2026 review.")
+ + p("The third step matters most for an issuer. Networks can verify an agent and protect the credential, but only the issuer holds the customer relationship, the limits and the fraud models. That is why Emirates NBD keeps the controls in its own app.")
+ + h2("What Changes for Issuers")
+ + p("Agentic checkout changes who presses the pay button, and that affects authentication, limits and disputes.")
+ + compare("Online card checkout: today and with AI agents", "Customer checkout", "Agent checkout",
+           ("Who pays", "The customer completes checkout", "An agent completes checkout within set limits"),
+           ("Credential", "Card details or a stored card", "A tokenised credential issued for the agent"),
+           ("Authentication", "Password or one-time passcode", "Passkey with device biometrics"),
+           ("Controls", "The card's overall credit limit", "Monthly and per-purchase limits per agent"),
+           ("Dispute evidence", "The customer's own session", "The agent's identity, mandate and action log"),
+           cap="Sources: Emirates NBD release, 14 December 2026; Mastercard Agent Pay release; FCA review of personal AI agents.")
+ + p("Disputes are the hardest part. A purchase can sit within the customer's limits and still not be what the customer wanted, because the agent misread an instruction. Issuers will need evidence of what the agent was told and what it did, logged at the time of purchase.")
+ + h2("What Regulators Expect")
+ + p("No Gulf regulator has yet issued rules specific to AI shopping agents. The most detailed guide so far comes from the UK. In late November 2026 the FCA published a review of good practice and areas for improvement for firms that deal with personal AI agents. It creates no new rules, but it shows how existing payment, conduct and financial-crime rules apply.")
+ + ul("<strong>Identify the agent.</strong> Firms should know whether a customer or an agent is acting, decide which agents to accept, and confirm their authority.",
+      "<strong>Check the mandate.</strong> Firms should confirm what the customer has allowed, including time limits, transaction limits and actions that need active approval.",
+      "<strong>Keep strong authentication.</strong> Allowing agents to pay without considering consent, or skipping strong customer authentication, is listed as poor practice.",
+      "<strong>Record and monitor.</strong> Firms should record the agent's identity, authority and actions, and watch for unusual patterns such as many rapid transactions.",
+      "<strong>Keep responsibility.</strong> Bringing in an agent does not move the firm's obligations to the agent provider.")
+ + p("Emirates NBD's design lines up with much of this checklist: customer-set limits, monitoring in the bank's app and passkey authentication. Banks elsewhere can use the FCA list as a starting point while local rules develop.")
+ + h2("What This Means for Banks")
+ + ul("<strong>Own the controls.</strong> Put agent limits, revocation and purchase history in your own app. If the controls live only on the AI platform, the bank loses sight of its customer.",
+      "<strong>Move authentication to passkeys first.</strong> Agentic payments rest on tokenised credentials and device-based authentication. Banks still relying on SMS passcodes should fix that before adding agents.",
+      "<strong>Update dispute handling.</strong> Define what evidence you need when a customer says an agent got it wrong, and agree with schemes and merchants how agent logs will be shared.",
+      "<strong>Extend fraud and AML monitoring.</strong> Agents can be hijacked or used to test stolen credentials at speed. Treat agent identity as a new signal in fraud models and set thresholds for unusual volumes.",
+      "<strong>Govern the agents you build.</strong> Emirates NBD describes an in-house agent platform with audit logging and human oversight built in. Agent features need the same model-risk discipline as any AI system.")
+ + faqs(("What is agentic commerce?", "Agentic commerce is shopping in which an AI agent searches, chooses and pays for goods or services on a customer's behalf, within limits the customer has set. Card networks support it with tokenised credentials issued for the agent, and banks control it through spending limits and authentication."),
+        ("Is it safe to let an AI agent use my card?", "It depends on the controls. The safer designs give the agent a tokenised credential instead of the card number, let the customer set spending limits, require strong authentication and let the customer see and stop the agent's activity from the bank's app."),
+        ("Who is liable if an AI agent makes the wrong purchase?", "There is no single answer yet. Card scheme rules and payment laws were written for purchases made by people, and regulators such as the UK FCA have said firms must set out liability, redress and dispute arrangements clearly rather than assume an agent shifts responsibility away from them."))
+ + end("The Bottom Line", "Emirates NBD has shown what an issuer-led model for AI shopping looks like: the agent pays with a token, the customer sets the limits and the bank keeps the record. Card issuers elsewhere should decide now whether they want to own those controls, before AI platforms set the terms for them.")
+ + sources(S_ENBD, S_ENBD_LEAP, S_FCA_AGENTS, S_MC_AGENTPAY, S_VISA_ICC, S_GN_OTP)}

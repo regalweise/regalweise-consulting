@@ -2,6 +2,17 @@
 # Each: slug, cat, emoji, date (YYYY-MM), title, lead, sections[(h2, para, [bullets])], end=(heading, text)
 
 NEW = [
+dict(slug="emirates-nbd-agentic-commerce-ai-shopping-agents", cat="Agentic AI", emoji="🛒", date="2026-12",
+ title="Emirates NBD Lets AI Agents Shop With Your Card: What It Means for Card Issuers",
+ lead="On 14 December 2026 Emirates NBD became the first bank in the Gulf to let cardholders connect AI shopping agents to their cards and control them from its app, with monthly and per-transaction limits and payment passkeys for Visa and Mastercard credit cards.",
+ sections=[
+ ("What Was Launched", "Customers can link AI agents to their cards and keep control of them in the ENBD X app.", [
+  "An Agentic Control Centre to review linked agents and monitor their purchases",
+  "Monthly and per-transaction spending limits for each agent",
+  "Payment passkeys that replace passwords and SMS passcodes with device biometrics",
+  "Tokenised card credentials, in line with Mastercard Agent Pay and Visa Intelligent Commerce"])],
+ end=("The Bottom Line", "Card issuers should own the controls for AI shopping agents: tokenised credentials, customer-set limits, strong authentication and a clear record for disputes.")),
+
 dict(slug="irrbb-explained-eve-nii-outlier-tests", cat="Risk Management", emoji="📉", date="2026-12",
  title="IRRBB Explained: How Banks Measure Interest Rate Risk With EVE and NII",
  lead="Interest rate risk in the banking book (IRRBB) is the risk that rate changes hurt a bank's earnings or the value of its balance sheet. This guide explains EVE and NII, the six Basel shock scenarios, the supervisory outlier tests and how rules differ across the EU, the US, Saudi Arabia and the UAE.",

@@ -176,7 +176,7 @@ SVC_POSTS = {"sv_bian": ["bian-first-architecture", "agentic-ai-banking-scale", 
   "sv_auto": ["servicenow-ai-agents-banking-use-cases", "servicenow-agentic-ai-enterprise", "agentic-ai-banking-scale"],
   "sv_capital": ["banque-de-france-euroclear-tokenised-commercial-paper", "dlt-capital-markets-production", "tokenized-real-world-assets", "digital-asset-custody-institutions"],
   "sv_kyc": ["next-gen-kyc-ai-onboarding", "aml-digital-assets-travel-rule", "agentic-ai-banking-scale"],
-  "sv_ai": ["agentic-ai-banking-scale", "servicenow-agentic-ai-enterprise", "servicenow-ai-agents-banking-use-cases"]}
+  "sv_ai": ["emirates-nbd-agentic-commerce-ai-shopping-agents", "agentic-ai-banking-scale", "servicenow-agentic-ai-enterprise", "servicenow-ai-agents-banking-use-cases"]}
 IND_SLUG = {k: {"payments": "payments-cards", "lending": "lending-nbfc", "shared": "financial-shared-services",
   "treasury": "treasury-operations", "wealth": "wealth-management", "capital": "capital-markets",
   "investment": "investment-banking", "corporate": "corporate-banking", "retail": "retail-banking",

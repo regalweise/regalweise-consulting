@@ -1,6 +1,8 @@
 # Search-engine title tags (<= 60 chars) and meta descriptions (<= 160 chars) per post.
 # The on-page H1 keeps the full article title. Edit freely, then run `python3 build.py`.
 SEO = {
+ "emirates-nbd-agentic-commerce-ai-shopping-agents": ("AI Shopping Agents: Emirates NBD and Agentic Card Payments",
+  "Emirates NBD now lets AI agents shop with customers' cards under set limits. How agentic card payments work and what issuers must change."),
  "irrbb-explained-eve-nii-outlier-tests": ("IRRBB Explained: EVE, NII and Supervisory Outlier Tests",
   "What IRRBB is, how banks measure it with EVE and NII, the six Basel rate shocks, the 15% and 5% outlier tests, and how EU, US, Saudi and UAE rules differ."),
  "banque-de-france-euroclear-tokenised-commercial-paper": ("Tokenised Commercial Paper: Pythagore and Pontes Explained",
