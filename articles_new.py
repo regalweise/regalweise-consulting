@@ -2,6 +2,17 @@
 # Each: slug, cat, emoji, date (YYYY-MM), title, lead, sections[(h2, para, [bullets])], end=(heading, text)
 
 NEW = [
+dict(slug="project-nexus-explained-instant-cross-border-payments", cat="Payments Transformation", emoji="🌏", date="2026-12",
+ title="Project Nexus Explained: How Instant Cross-Border Payments Will Work in Asia",
+ lead="Nexus links national instant payment systems through one shared hub, so money can move between countries in seconds. Six Asian central banks now own it, a technical operator is building it, and go-live is targeted for 2027. This guide explains how it works and what banks need to prepare.",
+ sections=[
+ ("What Nexus Is", "A multilateral hub for domestic instant payment systems, designed by the BIS and now run by Nexus Global Payments.", [
+  "Members: India, Indonesia, Malaysia, the Philippines, Singapore and Thailand",
+  "Each payment system connects once and reaches every other member",
+  "Account-to-account payments by mobile number or account details",
+  "Go-live targeted for 2027"])],
+ end=("The Bottom Line", "Nexus will make cross-border account-to-account payments as quick as domestic ones. Banks in member markets should plan their role, FX pricing and compliance checks now.")),
+
 dict(slug="fatf-us-mutual-evaluation-2026-what-banks-should-do", cat="Compliance", emoji="🔎", date="2026-12",
  title="FATF's Verdict on US Anti-Money Laundering: What the 2026 Evaluation Means for Banks",
  lead="On 1 December 2026 the FATF published its assessment of the United States' anti-money-laundering system. It rates US financial intelligence and asset recovery highly but finds gaps in company ownership transparency and in rules for lawyers, accountants and real estate agents, and places the US in enhanced follow-up.",

@@ -724,3 +724,87 @@ LONG["fatf-us-mutual-evaluation-2026-what-banks-should-do"] = {"updated": "2026-
         ("Has FinCEN finalised its new AML programme rule?", "Not as far as published records show. FinCEN proposed the rule in April 2026 and the Federal Reserve published a matching proposal in July 2026. The comment periods have closed, and banks are waiting for the final rules."))
  + end("The Bottom Line", "The FATF has told the US that its banks are well covered but its company register and gatekeeper professions are not. Until those gaps close, US banks will carry more of the burden. The good news is that rule-makers now want programmes built on real risk, not volume. Banks that use this period to build a sharp risk assessment will be ready for both.")
  + sources(S_FATF_USMER, S_UST_FATF, S_FATF_RBA26, S_FINCEN_NPRM, S_FED_NPRM)}
+
+S_NGP_ABOUT = ("Nexus Global Payments: About Nexus", "https://nexusglobalpayments.org/about-nexus/")
+S_NGP_SCOPE = ("Nexus Global Payments documentation: Scope of Nexus payments", "https://docs.nexusglobalpayments.org/payment-setup/scope-of-nexus-payments")
+S_NGP_NTO = ("Nexus Global Payments: Appointment of the Nexus Technical Operator (February 2026)", "https://www.businesswire.com/news/home/20260209818123/en/Nexus-Global-Payments-Appoints-Technical-Operator")
+S_NGP_CHAIR = ("Nexus Global Payments: First Board Chair and addition of Indonesia (1 February 2026)", "https://www.prnewswire.com/news-releases/nexus-global-payments-appoints-first-board-chair-and-expands-network-with-the-addition-of-indonesia-302675229.html")
+S_BI_NEXUS = ("Bank Indonesia: BI joins Project Nexus (2 February 2026)", "https://www.bi.go.id/en/publikasi/ruang-media/news-release/Pages/sp_282426.aspx")
+S_BIS_NEXUS = ("BIS Innovation Hub: Project Nexus", "https://www.bis.org/project/nexus")
+S_BIS_NEXUS24 = ("BIS: Project Nexus completes blueprint for connecting instant payment systems (1 July 2024)", "https://www.bis.org/media-releases/20240701-project-nexus-completes-comprehensive-blueprint-connecting-domestic-instant-payment-systems")
+S_MAS_NEXUS24 = ("MAS: Project Nexus completes comprehensive blueprint (1 July 2024)", "https://www.mas.gov.sg/news/media-releases/2024/project-nexus-completes-comprehensive-blueprint-for-connecting-domestic-ipses-globally")
+S_BIS_NEXUS21 = ("BIS: Nexus, a blueprint for instant cross-border payments (28 July 2021)", "https://www.bis.org/publications/nexus-blueprint-instant-cross-border-payments")
+
+LONG["project-nexus-explained-instant-cross-border-payments"] = {"updated": "2026-12", "body": lead(
+ "Paying someone in your own country now takes seconds in most major economies. Paying someone in the next country can still take days, pass through several banks and cost a noticeable share of the amount sent. "
+ "Project Nexus is the most advanced attempt to close that gap. It connects national instant payment systems through one shared hub, so a payment from Singapore to India or from Malaysia to the Philippines can arrive almost as quickly as a domestic transfer. "
+ "Designed by the Bank for International Settlements (BIS), Nexus is now owned by six Asian central banks, a technical operator is building it, and go-live is targeted for 2027. This guide explains what Nexus is, how a payment works, and what banks should prepare.")
+ + keys("Nexus is a hub that links domestic instant payment systems. Each system connects once and can then reach every other member.",
+        "Nexus Global Payments, a not-for-profit company in Singapore, runs the scheme. Its members are the central banks of India, Indonesia, Malaysia, the Philippines, Singapore and Thailand.",
+        "A joint venture of Malaysia's PayNet and Singapore's NETS is building the platform, with go-live targeted for 2027.",
+        "The first version covers single account-to-account payments that need a currency conversion. QR-code and merchant payments are planned for later.")
+ + stats("Nexus at a glance",
+         ("6", "member countries"),
+         ("1", "connection per payment system to reach all members"),
+         ("60 sec", "target, sender to recipient, in most cases"),
+         ("2027", "targeted go-live"),
+         cap="Sources: Nexus Global Payments; BIS Innovation Hub project page; NTO appointment release, February 2026.")
+ + h2("The Problem Nexus Solves")
+ + p("Most cross-border payments still travel through correspondent banking: a chain of banks, each holding accounts with the next, each adding time, fees and compliance checks. "
+     "Commenting on the 2024 blueprint, the Reserve Bank of India pointed to World Bank figures putting the average cost of sending USD 200 abroad at about 6.2%. "
+     "Meanwhile, domestic instant payment systems have spread fast. Nexus Global Payments says payments now complete within seconds inside more than 100 countries.")
+ + p("Central banks first tried to join these domestic systems one pair at a time. Bilateral links work, but they do not scale. Each new link needs its own legal agreement, technical build, FX arrangement and compliance set-up. "
+     "With six countries, linking every pair directly would take 15 separate links. Through a hub, each country builds one connection, six in total, and a seventh member adds one more connection rather than six.")
+ + compare("Bilateral links versus the Nexus hub", "Bilateral links", "Nexus hub",
+           ("Connections for 6 countries", "15 separate links", "6, one per system"),
+           ("Adding a new country", "A new link to every member", "One new connection"),
+           ("Rules and standards", "Agreed pair by pair", "One scheme rulebook"),
+           ("Message format", "Varies by link", "Common ISO 20022 specifications"),
+           cap="Link counts are simple arithmetic for six members. Sources: BIS, 1 July 2024; MAS, 1 July 2024.")
+ + h2("Who Runs Nexus")
+ + p("The BIS published a first Nexus blueprint in July 2021, and its Innovation Hub ran the project from 2022. A prototype later connected test versions of the euro area's TARGET Instant Payment Settlement (TIPS), Malaysia's Real-time Retail Payments Platform and Singapore's FAST. "
+     "In July 2024 the BIS and five Asian central banks completed a full blueprint covering the scheme rules, governance, commercial model and technology. The Reserve Bank of India joined the next phase, bringing India's Unified Payments Interface (UPI) into scope.")
+ + p("In March 2025 the central banks of India, Malaysia, the Philippines, Singapore and Thailand founded Nexus Global Payments (NGP), a not-for-profit organisation incorporated in Singapore, and the BIS handed the project over to it. "
+     "In February 2026 NGP appointed its first independent board chair, and Bank Indonesia moved from special observer to full member, committing to connect its BI-FAST system. "
+     "In the same month NGP appointed a joint venture of PayNet and NETS, the payment system operators of Malaysia and Singapore, as the Nexus Technical Operator, supported by Amazon Web Services and Endava.")
+ + timeline("From BIS idea to live network",
+            ("Jul 2021", "BIS publishes the first Nexus blueprint"),
+            ("Jul 2024", "Full blueprint completed; India joins the next phase"),
+            ("Mar 2025", "Nexus Global Payments founded in Singapore"),
+            ("Feb 2026", "Indonesia joins as sixth member; first board chair named"),
+            ("Feb 2026", "PayNet–NETS joint venture appointed technical operator", "now"),
+            ("2027", "Targeted go-live", "next"),
+            cap="Sources: BIS; MAS; Bank Indonesia; Nexus Global Payments releases, February 2026.")
+ + h2("How a Nexus Payment Works")
+ + p("A Nexus payment is two domestic instant payments joined together. The sender's bank pays in the sender's currency on the home system, and the recipient's bank is paid in the recipient's currency on the destination system. "
+     "In between, an FX provider converts the currency. Nexus itself carries the messages and applies the common rules.")
+ + flow("A Nexus payment, step by step",
+        ("Sender starts", "Enters a mobile number or account details in the bank's app"),
+        ("Home leg", "Sender's bank pays out over the domestic instant payment system"),
+        ("Nexus and FX", "Nexus routes the payment; an FX provider converts the currency", "key"),
+        ("Destination leg", "The recipient's bank is paid over its own instant system"),
+        ("Recipient paid", "Funds arrive, in most cases within 60 seconds of sending"),
+        cap="Sources: Nexus Global Payments documentation; BIS Innovation Hub project page.")
+ + p("NGP's documentation sets out the scope of the first version clearly:")
+ + ul("<strong>In scope:</strong> account-to-account payments between people and businesses, in any direction, started with a proxy such as a mobile number or with account details.",
+      "<strong>Cross-currency only:</strong> Nexus is built for payments that need a currency conversion. Payments in the same currency, even between two countries, are not supported.",
+      "<strong>One payment per message:</strong> each ISO 20022 pacs.008 message carries a single transaction. Banks can split a bulk file and send each payment on its own.",
+      "<strong>Not yet in scope:</strong> payments started by scanning a QR code, including merchant payments at the till or online. NGP says these will be added later.")
+ + p("Each domestic leg follows the instant-payment standard of making funds available irrevocably within seconds, which NGP describes as typically within 20 seconds.")
+ + h2("Nexus and Other Cross-Border Options")
+ + p("Nexus does not replace correspondent banking, SWIFT or newer options such as stablecoins and tokenised deposits. It targets one specific job: everyday payments between people and businesses, in local currency, between countries whose domestic instant systems are connected. "
+     "Large-value treasury payments, trade finance and same-currency transfers will continue to use other rails. For banks, the question is not which rail wins, but which rail each client payment should use.")
+ + h2("What This Means for Banks")
+ + p("<strong>In member countries</strong> (India, Indonesia, Malaysia, the Philippines, Singapore and Thailand), banks will decide how far to take part. The main questions are:")
+ + ul("<strong>Your role:</strong> will you simply send and receive Nexus payments for your own customers, or also act as an FX provider and earn a margin on conversion?",
+      "<strong>FX pricing:</strong> customers will see an instant, cross-border option next to your existing remittance products. Price and disclose it consistently, or risk losing the flow to competitors.",
+      "<strong>Screening at instant speed:</strong> sanctions and fraud checks must finish within seconds. Review whether your screening engine, false-positive rates and escalation paths can meet that without manual queues.",
+      "<strong>ISO 20022 readiness:</strong> Nexus uses ISO 20022 messages and APIs. Banks that have already migrated payment data to rich ISO 20022 fields will find onboarding easier.",
+      "<strong>Operations:</strong> plan 24/7 support, liquidity in each currency if you provide FX, and exception handling for payments that fail.")
+ + p("<strong>Banks outside the network</strong>, in the Gulf, Europe, the UK or the US, should watch Nexus as a model. A single hub with one rulebook is a far simpler route to instant cross-border payments than many bilateral links. "
+     "Global banks with branches or subsidiaries in member countries may be able to take part locally, and corporates with Asian supply chains or workforces will ask why their payments cannot move as quickly.")
+ + faqs(("Which countries are in Nexus?", "Nexus Global Payments has six member countries: India, Indonesia, Malaysia, the Philippines, Singapore and Thailand. Their central banks own the organisation. Indonesia moved from special observer to full member in February 2026."),
+        ("When will Nexus go live?", "The technical operator appointed in February 2026 was scheduled to begin development in early 2026, and go-live is targeted for 2027. Each country will connect its domestic instant payment system, so not every route may open on the same day."),
+        ("Can I pay a shop abroad with Nexus?", "Not in the first version. NGP's documentation says payments started by QR code, including merchant payments at the till or online, are out of scope for now and will be added later. The first phase covers account-to-account payments by mobile number or account details."))
+ + end("The Bottom Line", "Nexus turns the idea of instant cross-border payments into a working scheme with owners, an operator and a target date. The rules favour banks that can screen, price FX and handle ISO 20022 data at instant speed. Banks in member markets have about a year to choose their role and get ready. Banks elsewhere should study the model, because a single hub is likely to become the template for linking instant payments between other regions.")
+ + sources(S_NGP_ABOUT, S_NGP_SCOPE, S_NGP_NTO, S_NGP_CHAIR, S_BI_NEXUS, S_BIS_NEXUS, S_BIS_NEXUS24, S_MAS_NEXUS24, S_BIS_NEXUS21)}

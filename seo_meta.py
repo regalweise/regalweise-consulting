@@ -1,6 +1,8 @@
 # Search-engine title tags (<= 60 chars) and meta descriptions (<= 160 chars) per post.
 # The on-page H1 keeps the full article title. Edit freely, then run `python3 build.py`.
 SEO = {
+ "project-nexus-explained-instant-cross-border-payments": ("Project Nexus Explained: Instant Cross-Border Payments",
+  "How Project Nexus links instant payment systems in India and Southeast Asia, who runs it, the 2027 go-live target, and what banks need to prepare."),
  "fatf-us-mutual-evaluation-2026-what-banks-should-do": ("FATF US Mutual Evaluation 2026: What It Means for Banks",
   "The FATF's 2026 review of US AML: high marks for enforcement, low on beneficial ownership and gatekeepers, enhanced follow-up. What banks should do next."),
  "emirates-nbd-agentic-commerce-ai-shopping-agents": ("AI Shopping Agents: Emirates NBD and Agentic Card Payments",
