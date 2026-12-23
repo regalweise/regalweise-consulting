@@ -13,6 +13,7 @@ from articles_long import LONG  # long-form rewrites keyed by slug
 
 SITE = "https://regalweiseconsulting.in"
 WA = "https://wa.me/919380237423"
+CONSULTING = False  # Set to True and run build.py to show it again. False hides the consulting section: no nav/footer/CTA links; consulting, services and industries URLs redirect to the blog
 MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"]
 FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">'
 
@@ -48,6 +49,8 @@ for n in NEW:
     posts.append(dict(slug=n["slug"], cat=n["cat"], emoji=n["emoji"], date=n["date"], title=n["title"], body=b,
                       updated=n.get("updated")))
 posts.sort(key=lambda p: p["date"], reverse=True)
+if not CONSULTING:  # hide in-article paragraphs that link to consulting service pages (kept in the source)
+    for p in posts: p["body"] = re.sub(r'<p class="art-p">(?:(?!</p>).)*href="services/(?:(?!</p>).)*</p>', "", p["body"], flags=re.S)
 for p in posts:
     p["mins"] = mins(p["body"])
     p["seo_title"], p["desc"] = SEO.get(p["slug"], (p["title"], desc_of(p["body"])))
@@ -71,15 +74,25 @@ def head(title, desc, url, image, kind="website", extra=""):
 
 def nav(active):
     a = lambda n: ' class="active"' if n == active else ""
+    if not CONSULTING:
+        return f'''<nav><a class="logo" href="index.html"><img src="logo-horizontal.svg" alt="RegalWeise"></a>
+<div class="nav-links"><a href="index.html"{a("blog")}>Insights</a><a href="feed.xml">RSS</a></div></nav>'''
     return f'''<nav><a class="logo" href="index.html"><img src="logo-horizontal.svg" alt="RegalWeise Consulting"></a>
 <div class="nav-links"><a href="index.html"{a("blog")}>Blog</a><a href="consulting.html">Consulting</a>
 <a href="consulting.html#contact">Contact</a><a class="nav-cta" href="{WA}" target="_blank" rel="noopener">💬 Talk to Us</a></div></nav>'''
 
 def footer():
+    if not CONSULTING:
+        return f'''<footer><div>© {datetime.now().year} RegalWeise. All rights reserved.</div>
+<div class="links"><a href="index.html">Insights</a><a href="feed.xml">RSS</a></div></footer>'''
     return f'''<footer><div>© {datetime.now().year} RegalWeise Consulting. All rights reserved.</div>
 <div class="links"><a href="index.html">Blog</a><a href="consulting.html">Consulting</a><a href="consulting.html#services">Services</a><a href="consulting.html#industries">Industries</a><a href="consulting.html#contact">Contact</a><a href="feed.xml">RSS</a></div></footer>'''
 
 def band():
+    if not CONSULTING:
+        return '''<div class="band"><div class="eyebrow">RegalWeise Insights</div><h2>Stay Ahead of <em>Banking Change</em></h2>
+<p>Clear, sourced analysis of payments, stablecoins, tokenization, risk, compliance and agentic AI for financial institutions worldwide.</p>
+<a class="btn" href="index.html">Browse All Insights</a></div>'''
     return '''<div class="band"><div class="eyebrow">RegalWeise Consulting</div><h2>Need Help Putting This Into <em>Practice</em>?</h2>
 <p>From a focused expert review to an advisory sprint or ongoing programme support, we help banks and financial institutions on architecture, payments, risk, digital assets and agentic AI.</p>
 <a class="btn" href="consulting.html#engagements">See How We Engage</a></div>'''
@@ -96,8 +109,8 @@ try:
     for p in posts:
         f = f"og/{p['slug']}.png"
         if not os.path.exists(f) or os.environ.get("OG_REBUILD"): draw(f, p["title"], p["cat"])
-    if not os.path.exists("og/default.png") or os.environ.get("OG_REBUILD"):
-        draw("og/default.png", "Banking, Digital Assets & Agentic AI Consulting", "RegalWeise Consulting")
+    if True:  # redrawn every build so it follows the CONSULTING switch
+        draw("og/default.png", *(("Banking, Digital Assets & Agentic AI Consulting", "RegalWeise Consulting") if CONSULTING else ("Banking, Digital Assets & Agentic AI Insights", "RegalWeise Insights")))
 except (ImportError, OSError) as e:
     print("Share images not regenerated:", e)
 
@@ -153,7 +166,7 @@ for p in posts:
 import subprocess, shutil
 DATA = "consulting_data.json"
 if shutil.which("node"):
-    subprocess.run(["node", "extract_consulting.js", "consulting.html", DATA], check=True)
+    subprocess.run(["node", "extract_consulting.js", "_consulting.html", DATA], check=True)
 CD = json.load(open(DATA, encoding="utf-8"))
 SVC_SLUG = {"sv_bian": "banking-architecture-bian-consulting", "sv_pay": "payments-transformation-iso-20022-consulting",
   "sv_data": "data-governance-consulting-banks", "sv_credit": "credit-risk-consulting", "sv_market": "market-risk-treasury-consulting",
@@ -211,6 +224,11 @@ def clip(t, n=155):
 def sub_nav(prefix):
     return nav("").replace('href="', f'href="{prefix}').replace(f'href="{prefix}http', 'href="http').replace('src="', f'src="{prefix}')
 
+def redirect_stub():
+    return (f'<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>Moved | RegalWeise Insights</title>'
+            f'<meta name="robots" content="noindex"><link rel="canonical" href="{SITE}/"><meta http-equiv="refresh" content="0; url=/">'
+            f'</head><body><p>This page has moved. <a href="/">Go to RegalWeise Insights</a>.</p></body></html>')
+
 def sub_page(kind, key, d, url, seo_title, related_svc, post_slugs, faqs):
     pre = "../"
     img = f"{SITE}/og/{kind}-{key}.png"
@@ -247,6 +265,7 @@ def sub_page(kind, key, d, url, seo_title, related_svc, post_slugs, faqs):
 <section class="related"><h3>Related insights</h3><div class="grid">{cards}</div></section>
 {band().replace('href="', f'href="{pre}')}{footer().replace('href="', f'href="{pre}')}</body></html>'''
     os.makedirs(os.path.dirname(url.lstrip("/")), exist_ok=True)
+    if not CONSULTING: page = redirect_stub()
     open(url.lstrip("/"), "w", encoding="utf-8").write(page)
 
 def andjoin(xs):
@@ -283,7 +302,7 @@ for k, d in CD["industries"].items():
     sub_page("ind", k, d, url, IND_SEO[k], rel, IND_POSTS[k], faqs)
 
 # link each article to its most relevant service page
-for p_ in posts:
+for p_ in (posts if CONSULTING else []):
     k = SVC_OF_POST.get(p_["slug"])
     if not k: continue
     f = f"{p_['slug']}.html"; t = open(f, encoding="utf-8").read()
@@ -299,20 +318,23 @@ _home = open("index.html", encoding="utf-8").read()
 _sec = (f'<section class="wrap" style="padding-bottom:50px"><div class="eyebrow">RegalWeise Consulting</div>'
         f'<h2 style="font-family:Cormorant Garamond,serif;font-size:2rem;margin-bottom:12px">Consulting services</h2><div class="tagrow">{_links}</div>'
         f'<h2 style="font-family:Cormorant Garamond,serif;font-size:2rem;margin:26px 0 12px">Industries we serve</h2><div class="tagrow">{_ilinks}</div></section>')
-open("index.html", "w", encoding="utf-8").write(_home.replace("</main>", "</main>" + _sec, 1))
+if CONSULTING:
+    open("index.html", "w", encoding="utf-8").write(_home.replace("</main>", "</main>" + _sec, 1))
+    shutil.copyfile("_consulting.html", "consulting.html")  # the consulting page is kept in _consulting.html (not served while hidden)
+else: open("consulting.html", "w", encoding="utf-8").write(redirect_stub())
 
 # ---- 404 page ----
-nf = head("Page not found | RegalWeise", "The page you were looking for has moved. Browse RegalWeise insights and consulting services.", "/404.html", f"{SITE}/og/default.png")
+nf = head("Page not found | RegalWeise", ("The page you were looking for has moved. Browse RegalWeise insights and consulting services." if CONSULTING else "The page you were looking for has moved. Browse the latest RegalWeise insights."), "/404.html", f"{SITE}/og/default.png")
 nf = nf.replace('<meta name="robots" content="index, follow, max-image-preview:large">', '<meta name="robots" content="noindex">')
 nf = nf.replace('href="site.css"', 'href="/site.css"').replace('href="favicon.svg"', 'href="/favicon.svg"').replace('href="favicon.png"', 'href="/favicon.png"')
 nf += sub_nav("/") + '''<header class="hero"><div class="eyebrow">404</div><h1>This page has <em>moved</em></h1>
-<p>Try the latest insights or our consulting services.</p></header><main class="wrap"><div class="grid">''' + "".join(card(p_).replace('href="', 'href="/') for p_ in posts[:3]) + '''</div></main>''' + band().replace('href="', 'href="/') + footer().replace('href="', 'href="/') + "</body></html>"
+<p>''' + ('Try the latest insights or our consulting services.' if CONSULTING else 'Try the latest insights below.') + '''</p></header><main class="wrap"><div class="grid">''' + "".join(card(p_).replace('href="', 'href="/') for p_ in posts[:3]) + '''</div></main>''' + band().replace('href="', 'href="/') + footer().replace('href="', 'href="/') + "</body></html>"
 open("404.html", "w", encoding="utf-8").write(nf)
 
 # ---- sitemap, RSS, robots ----
 today = datetime.now().strftime("%Y-%m-%d")
 lm = lambda p: (p.get("updated") or p["date"]) + ("-01" if len(p.get("updated") or p["date"]) == 7 else "")
-entries = [("/", today, "1.0"), ("/consulting.html", today, "0.9")] + [(u, today, "0.8") for u in sub_urls] + [(f"/{p['slug']}.html", lm(p), "0.7") for p in posts]
+entries = [("/", today, "1.0")] + ([("/consulting.html", today, "0.9")] + [(u, today, "0.8") for u in sub_urls] if CONSULTING else []) + [(f"/{p['slug']}.html", lm(p), "0.7") for p in posts]
 open("sitemap.xml", "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
   "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{d}</lastmod><priority>{pr}</priority></url>\n" for u, d, pr in entries) + "</urlset>\n")
 def rfc(d): y, m = d.split("-")[:2]; return datetime(int(y), int(m), 1).strftime("%a, %d %b %Y 00:00:00 +0530")
