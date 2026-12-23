@@ -130,3 +130,4 @@ footer a:hover{color:var(--gold-light)}footer .links{display:flex;gap:24px}
  .ig-cmp .tag{display:block;font-size:.66rem;letter-spacing:1.2px;text-transform:uppercase;font-weight:700;margin-bottom:4px}
  .ig-cmp .old .tag{color:var(--text-light)}.ig-cmp .new .tag{color:var(--gold)}
 }
+@media(max-width:760px){.nav-cta{white-space:nowrap;padding:8px 12px!important;font-size:11px!important;letter-spacing:1px!important}}

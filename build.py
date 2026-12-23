@@ -76,7 +76,7 @@ def nav(active):
     a = lambda n: ' class="active"' if n == active else ""
     if not CONSULTING:
         return f'''<nav><a class="logo" href="index.html"><img src="logo-horizontal.svg" alt="RegalWeise"></a>
-<div class="nav-links"><a href="index.html"{a("blog")}>Insights</a><a href="feed.xml">RSS</a></div></nav>'''
+<div class="nav-links"><a href="index.html"{a("blog")}>Insights</a><a class="nav-cta" href="{WA}" target="_blank" rel="noopener">💬 Chat with Us</a></div></nav>'''
     return f'''<nav><a class="logo" href="index.html"><img src="logo-horizontal.svg" alt="RegalWeise Consulting"></a>
 <div class="nav-links"><a href="index.html"{a("blog")}>Blog</a><a href="consulting.html">Consulting</a>
 <a href="consulting.html#contact">Contact</a><a class="nav-cta" href="{WA}" target="_blank" rel="noopener">💬 Talk to Us</a></div></nav>'''
