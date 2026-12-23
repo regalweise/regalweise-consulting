@@ -187,7 +187,7 @@ SVC_POSTS = {"sv_bian": ["bian-first-architecture", "agentic-ai-banking-scale", 
   "sv_alm": ["irrbb-explained-eve-nii-outlier-tests", "tokenized-deposits-vs-stablecoins", "stablecoins-banks-position", "ifrs9-audit-readiness"],
   "sv_finance": ["ifrs9-audit-readiness", "servicenow-agentic-ai-enterprise", "agentic-ai-banking-scale"],
   "sv_auto": ["servicenow-ai-agents-banking-use-cases", "servicenow-agentic-ai-enterprise", "agentic-ai-banking-scale"],
-  "sv_capital": ["banque-de-france-euroclear-tokenised-commercial-paper", "dlt-capital-markets-production", "tokenized-real-world-assets", "digital-asset-custody-institutions"],
+  "sv_capital": ["stripe-bridge-national-trust-bank-occ-approval", "banque-de-france-euroclear-tokenised-commercial-paper", "dlt-capital-markets-production", "tokenized-real-world-assets", "digital-asset-custody-institutions"],
   "sv_kyc": ["fatf-us-mutual-evaluation-2026-what-banks-should-do", "next-gen-kyc-ai-onboarding", "aml-digital-assets-travel-rule", "agentic-ai-banking-scale"],
   "sv_ai": ["emirates-nbd-agentic-commerce-ai-shopping-agents", "agentic-ai-banking-scale", "servicenow-agentic-ai-enterprise", "servicenow-ai-agents-banking-use-cases"]}
 IND_SLUG = {k: {"payments": "payments-cards", "lending": "lending-nbfc", "shared": "financial-shared-services",

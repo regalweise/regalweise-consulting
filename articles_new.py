@@ -2,6 +2,17 @@
 # Each: slug, cat, emoji, date (YYYY-MM), title, lead, sections[(h2, para, [bullets])], end=(heading, text)
 
 NEW = [
+dict(slug="stripe-bridge-national-trust-bank-occ-approval", cat="Digital Assets", emoji="🏦", date="2026-12",
+ title="Stripe's Bridge Opens a National Trust Bank: What the OCC Approval Means for Banks",
+ lead="On 18 December 2026 the OCC gave final approval to Bridge National Trust Bank, the stablecoin trust bank of Stripe's Bridge, and authorised it to open on 21 December. It starts with digital-asset custody only, with stablecoin issuance and reserve services to follow under strict conditions.",
+ sections=[
+ ("What the OCC Approved", "A national trust bank for stablecoins and custody, opening in stages.", [
+  "Final conditional approval on 18 December 2026; authorised to open 21 December",
+  "Fiduciary digital-asset custody from day one",
+  "Stablecoin issuance to move in from an affiliate; reserve services for other issuers need 60 days' notice",
+  "Uninsured, with at least $45 million of Tier 1 capital"])],
+ end=("The Bottom Line", "Stablecoin infrastructure is becoming regulated banking business. Banks should choose their position on custody, client issuance and reserve services before the GENIUS Act takes effect.")),
+
 dict(slug="project-nexus-explained-instant-cross-border-payments", cat="Payments Transformation", emoji="🌏", date="2026-12",
  title="Project Nexus Explained: How Instant Cross-Border Payments Will Work in Asia",
  lead="Nexus links national instant payment systems through one shared hub, so money can move between countries in seconds. Six Asian central banks now own it, a technical operator is building it, and go-live is targeted for 2027. This guide explains how it works and what banks need to prepare.",

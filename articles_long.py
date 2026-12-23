@@ -808,3 +808,79 @@ LONG["project-nexus-explained-instant-cross-border-payments"] = {"updated": "202
         ("Can I pay a shop abroad with Nexus?", "Not in the first version. NGP's documentation says payments started by QR code, including merchant payments at the till or online, are out of scope for now and will be added later. The first phase covers account-to-account payments by mobile number or account details."))
  + end("The Bottom Line", "Nexus turns the idea of instant cross-border payments into a working scheme with owners, an operator and a target date. The rules favour banks that can screen, price FX and handle ISO 20022 data at instant speed. Banks in member markets have about a year to choose their role and get ready. Banks elsewhere should study the model, because a single hub is likely to become the template for linking instant payments between other regions.")
  + sources(S_NGP_ABOUT, S_NGP_SCOPE, S_NGP_NTO, S_NGP_CHAIR, S_BI_NEXUS, S_BIS_NEXUS, S_BIS_NEXUS24, S_MAS_NEXUS24, S_BIS_NEXUS21)}
+
+S_OCC_BRIDGE = ("OCC Corporate Decision #1365: Bridge National Trust Bank (preliminary approval 12 February 2026; final approval 18 December 2026)", "https://www.occ.gov/topics/charters-and-licensing/interpretations-and-decisions/2026/cd1365.pdf")
+S_BPI_BRIDGE = ("Bank Policy Institute: Comment letter on the Bridge National Trust Bank charter application (13 November 2025)", "https://bpi.com/wp-content/uploads/2025/11/BPI-comment-letter-re-Bridge-Stripe-NTB-Charter-Application-11-13-25vfinalforsubmission.pdf")
+S_GENIUS_EFF = ("Cornell LII: 12 U.S.C. § 5913 and GENIUS Act effective date note", "https://www.law.cornell.edu/uscode/text/12/5913")
+S_SC_GENIUS = ("Sullivan & Cromwell: GENIUS Act enacted (18 July 2025)", "https://www.sullcrom.com/SullivanCromwell/_Assets/PDFs/Memos/GENIUS-Act-Enacted.pdf")
+S_TP_BRIDGE = ("TokenPost: OCC gives Stripe's Bridge final approval for national trust bank (22 December 2026)", "https://www.tokenpost.com/news/regulation/80731")
+S_INF_BRIDGE = ("The Inference: Stripe's Bridge wins final OCC approval to open a federal trust bank (22 December 2026)", "https://theinference.org/article/stripe-s-bridge-bank-opens-but-the-occ-approved-less-than-planned")
+S_CT_BRIDGE = ("Cointelegraph: Bridge receives conditional OCC approval (17 February 2026)", "https://cointelegraph.com/news/bridge-stripe-occ-approval-national-trust-bank")
+
+LONG["stripe-bridge-national-trust-bank-occ-approval"] = {"updated": "2026-12", "body": lead(
+ "On 18 December 2026 the US Office of the Comptroller of the Currency (OCC) gave final approval to Bridge National Trust Bank, the trust bank set up by Bridge, the stablecoin company owned by Stripe. "
+ "The bank was authorised to open on 21 December 2026, less than a month before the federal stablecoin law, the GENIUS Act, takes effect. "
+ "It is a clear signal that payment companies can now hold a federal banking charter for stablecoins and digital-asset custody without becoming a deposit-taking bank.")
+ + keys("The OCC granted final conditional approval on 18 December 2026 and authorised Bridge National Trust Bank to open on 21 December 2026.",
+        "On opening day the bank may only offer digital-asset custody in a fiduciary capacity. Moving Bridge's stablecoin issuance into the bank comes next, and reserve services for other issuers need a further 60-day notice and OCC non-objection.",
+        "The bank is uninsured and limited to trust activities. It must hold at least $45 million of Tier 1 capital and 180 days of operating expenses in liquid assets.",
+        "For incumbent banks, the competition is now in custody, stablecoin issuance for clients and reserve management, not only in payments.")
+ + stats("The charter at a glance",
+         ("$45m", "minimum Tier 1 capital"),
+         ("$22.5m", "minimum in eligible liquid assets (or 50% of Tier 1, if higher)"),
+         ("180 days", "of operating expenses held in liquid assets"),
+         ("60 days", "notice before reserve services for other issuers"),
+         cap="Source: OCC Corporate Decision #1365, final approval letter dated 18 December 2026.")
+ + h2("What the OCC Approved")
+ + p("Bridge applied for a national trust bank charter in October 2025. The OCC gave preliminary conditional approval on 12 February 2026, which allowed the organisers to raise capital, build controls and complete the pre-opening steps. "
+     "Its letter of 18 December 2026 confirms those steps were met and authorises the New York-based bank to open on 21 December 2026.")
+ + p("The business plan described in the February letter covers five activities: issuing US-dollar stablecoins, custody of digital assets as a fiduciary, orchestration services that move value between currencies and stablecoins, reserve management for stablecoin issuers, and collateral trustee services for stablecoin holders. "
+     "The OCC states that these activities are permissible for a national trust bank.")
+ + timeline("From application to opening",
+            ("Jul 2025", "GENIUS Act signed into law"),
+            ("Oct 2025", "Bridge applies for a national trust bank charter"),
+            ("Dec 2025", "OCC letters to five digital-asset trust banks, cited as precedent"),
+            ("12 Feb 2026", "Preliminary conditional approval"),
+            ("18 Dec 2026", "Final conditional approval", "now"),
+            ("21 Dec 2026", "Authorised to open"),
+            ("18 Jan 2027", "Latest date the GENIUS Act takes effect", "next"),
+            cap="Sources: OCC Corporate Decision #1365; Cornell LII, 12 U.S.C. § 5913 note; Sullivan & Cromwell, 18 July 2025.")
+ + h2("A Narrower Start Than First Planned")
+ + p("Bridge itself asked the OCC for a reduced set of opening-day activities, phased customer onboarding and a later start for reserve management and trustee services for unaffiliated issuers. The OCC did not object. "
+     "As a result, the bank opens with fiduciary custody only. The OCC also approved the transfer of Bridge's existing stablecoin issuance, with its reserve assets and liabilities, from an affiliate into the bank, using an exemption under the Federal Reserve's affiliate-transaction rules (Regulation W). Press reports say Bridge plans to make that move in the coming weeks.")
+ + compare("Business plan versus opening day", "Feb 2026 plan", "Dec 2026 opening",
+           ("Digital-asset custody", "Fiduciary custody planned", "Allowed from opening"),
+           ("Stablecoin issuance", "Primary issuer of its own coins", "Transfer from affiliate approved"),
+           ("Reserve services for other issuers", "Part of the plan", "Deferred: 60-day notice and non-objection"),
+           ("Customer onboarding", "No phasing set", "Phased, at Bridge's request"),
+           ("Liquid-asset floor", "$27.5m or 50% of Tier 1", "$22.5m or 50% of Tier 1"),
+           cap="Source: OCC Corporate Decision #1365, letters of 12 February and 18 December 2026.")
+ + h2("The Conditions That Matter")
+ + p("Most conditions run for the first three years unless the OCC replaces them in writing.")
+ + ul("<strong>Trust activities only:</strong> the bank must not become a \"bank\" under the Bank Holding Company Act definition, so it cannot take insured deposits or make commercial loans in the usual way. The February letter states that it will not be an insured depository institution.",
+      "<strong>Capital and liquidity:</strong> at least $45 million of Tier 1 capital, of which the greater of 50% or $22.5 million must be held in eligible liquid assets, plus a separate buffer of 180 days of operating expenses.",
+      "<strong>GENIUS Act conformity:</strong> the bank must conform, stop or divest its stablecoin issuance and redemption activities to comply with the GENIUS Act and the OCC's implementing rules, with compliance judged at the OCC's discretion.",
+      "<strong>No surprises:</strong> any significant change to products or services, including new orchestration or transaction services, needs 60 days' notice and OCC non-objection.",
+      "<strong>Federal Reserve stock:</strong> the bank must complete its subscription for stock in a Federal Reserve Bank.")
+ + p("The approval did not go uncontested. In November 2025 the Bank Policy Institute argued that national trust banks should be limited to genuine fiduciary work and asked the OCC to stop the bank issuing stablecoins or holding reserves in its own name. The OCC's capital, liquidity and notice conditions address some of its concerns, but the OCC did not accept the core argument.")
+ + h2("Part of a Wider Pattern")
+ + p("Bridge is not the first. The OCC's decision cites letters issued on 12 December 2025 to five digital-asset trust banks, including Ripple National Trust, BitGo, Fidelity Digital Assets and Paxos. Press reports in February 2026 also noted pending applications from other crypto firms. "
+     "The OCC's own decision puts the scale of the existing uninsured national trust bank sector at $6.8 trillion in assets under administration as of 30 September 2025.")
+ + flow("How Bridge's bank is set to grow",
+        ("Open", "Fiduciary digital-asset custody, with phased onboarding"),
+        ("Migrate", "Move existing stablecoin issuance and reserves from the affiliate", "key"),
+        ("Conform", "Align issuance and redemption with GENIUS Act rules"),
+        ("Expand", "Reserve and trustee services for other issuers, after 60-day notice"),
+        cap="Source: OCC Corporate Decision #1365; TokenPost, 22 December 2026.")
+ + h2("What This Means for Banks")
+ + p("A federally chartered, OCC-supervised stablecoin issuer owned by a large payment company changes the competitive picture. Banks should look at four areas:")
+ + ul("<strong>Custody:</strong> fiduciary digital-asset custody is now offered by OCC-supervised trust banks whose main business is crypto. Decide where to compete and where to partner.",
+      "<strong>Stablecoin issuance for clients:</strong> Bridge markets tools that let businesses launch their own stablecoins. Corporate clients may ask their bank why it cannot offer the same, or may go to a non-bank instead. Banks should decide whether to issue, partner or offer tokenised deposits.",
+      "<strong>Reserves and treasury services:</strong> stablecoin reserves have to sit somewhere. Banks that can hold reserve cash, manage short-dated government securities and provide 24/7 liquidity can win business from issuers, including newly chartered ones.",
+      "<strong>Counterparty due diligence:</strong> an OCC charter changes the risk profile of a stablecoin partner, but it does not remove the need to review reserves, redemption terms, sanctions controls and wind-down plans.")
+ + p("Banks outside the US should take note too. Gulf, European and Southeast Asian banks with US-linked clients will increasingly deal with OCC-supervised issuers and custodians, and should map them against local rules such as MiCA or the UAE, Singapore and Hong Kong regimes.")
+ + faqs(("Can Bridge National Trust Bank take deposits?", "No. The OCC limited it to trust company activities and requires that it not become a \"bank\" under the Bank Holding Company Act definition. The OCC's February 2026 letter says it will not be an insured depository institution, and stablecoins are not treated as deposits."),
+        ("When does the GENIUS Act take effect?", "The Act was signed on 18 July 2025. It takes effect on the earlier of 18 months after enactment, which is 18 January 2027, or 120 days after the federal stablecoin regulators issue final implementing rules. Bridge's charter requires it to bring its stablecoin activities into line with the Act and the OCC's rules."),
+        ("Can the bank offer reserve management to other stablecoin issuers now?", "Not yet. Bridge asked to delay these services, and the OCC requires at least 60 days' notice and supervisory non-objection before the bank provides reserve management or collateral trustee services to unaffiliated issuers."))
+ + end("The Bottom Line", "The OCC has opened the door to stablecoin issuers inside the federal banking system, but on a step-by-step basis with tight capital, liquidity and notice conditions. For incumbent banks, the message is that stablecoin infrastructure is becoming regulated banking business. Now is the time to choose a position on custody, client issuance and reserve services, before the GENIUS Act takes effect and new trust banks scale up.")
+ + sources(S_OCC_BRIDGE, S_BPI_BRIDGE, S_GENIUS_EFF, S_SC_GENIUS, S_TP_BRIDGE, S_INF_BRIDGE, S_CT_BRIDGE)}
