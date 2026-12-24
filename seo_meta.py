@@ -1,6 +1,8 @@
 # Search-engine title tags (<= 60 chars) and meta descriptions (<= 160 chars) per post.
 # The on-page H1 keeps the full article title. Edit freely, then run `python3 build.py`.
 SEO = {
+ "eba-supervisory-reporting-overhaul-53-percent-fewer-data-points": ("EBA Cuts Bank Reporting by 53%: What Changes and When",
+  "The EBA's revised supervisory reporting ITS cut 53% of data points. What changes, the 2027 and 2028 dates, and what EU banks should do now."),
  "stripe-bridge-national-trust-bank-occ-approval": ("Stripe's Bridge Trust Bank: What OCC Approval Means",
   "The OCC approved Stripe's Bridge National Trust Bank on 18 Dec 2026. What it can do now, the conditions, the GENIUS Act link and what it means for banks."),
  "project-nexus-explained-instant-cross-border-payments": ("Project Nexus Explained: Instant Cross-Border Payments",

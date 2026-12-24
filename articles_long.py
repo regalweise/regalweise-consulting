@@ -884,3 +884,79 @@ LONG["stripe-bridge-national-trust-bank-occ-approval"] = {"updated": "2026-12", 
         ("Can the bank offer reserve management to other stablecoin issuers now?", "Not yet. Bridge asked to delay these services, and the OCC requires at least 60 days' notice and supervisory non-objection before the bank provides reserve management or collateral trustee services to unaffiliated issuers."))
  + end("The Bottom Line", "The OCC has opened the door to stablecoin issuers inside the federal banking system, but on a step-by-step basis with tight capital, liquidity and notice conditions. For incumbent banks, the message is that stablecoin infrastructure is becoming regulated banking business. Now is the time to choose a position on custody, client issuance and reserve services, before the GENIUS Act takes effect and new trust banks scale up.")
  + sources(S_OCC_BRIDGE, S_BPI_BRIDGE, S_GENIUS_EFF, S_SC_GENIUS, S_TP_BRIDGE, S_INF_BRIDGE, S_CT_BRIDGE)}
+
+# Daily post 2026-12-24: EBA revised ITS on supervisory reporting (53% fewer data points)
+S_EBA_REP = ("EBA press release: The EBA delivers simpler, smarter and more proportionate reporting requirements (18 December 2026)", "https://www.eba.europa.eu/publications-and-media/press-releases/eba-delivers-simpler-smarter-and-more-proportionate-reporting-requirements")
+S_EBA_REP_FR = ("EBA/ITS/2026/04: Final report on revised ITS on supervisory reporting (18 December 2026)", "https://www.eba.europa.eu/sites/default/files/2026-12/9ccfa1c7-8fb8-4c56-b134-933b257a12f5/EBA%20ITS%202026%2004%20%28Final%20report%20on%20revised%20ITS%20on%20supervisory%20reporting%29.pdf")
+S_EBA_RD = ("EBA press release: Risk Dashboard for Q3 2026 (21 December 2026)", "https://www.eba.europa.eu/publications-and-media/press-releases/eueea-banks-maintain-strong-profitability-lending-growth-continues-pace-and-capital-ratios-show-some")
+S_ESGN_REP = ("ESG News: EU plans 53% cut to bank reporting (22 December 2026)", "https://esgnews.com/eba-bank-reporting-53-percent-fewer-data-points/")
+
+LONG["eba-supervisory-reporting-overhaul-53-percent-fewer-data-points"] = {"updated": "2026-12", "body": lead(
+ "On 18 December 2026 the European Banking Authority (EBA) sent the European Commission its final proposals for a leaner supervisory reporting framework for EU banks. "
+ "The EBA says the package removes 53% of reporting data points on a net basis, mainly by folding stress-test and supervisory benchmarking data into one standard set of templates. "
+ "First reports under the new rules are due for the reference date of 31 December 2027, so banks have about a year to plan the change to their reporting systems.")
+ + keys("The EBA published its final revised Implementing Technical Standards (ITS) on supervisory reporting on 18 December 2026, amending Commission Implementing Regulation (EU) 2024/3117.",
+        "The headline saving is a 53% net cut in data points. Stress-testing data points fall by 55% and supervisory benchmarking data by up to 65%, especially for credit risk and IFRS 9 portfolios.",
+        "Most of the savings come from integration rather than deletion: the core ITS alone shrinks by about 4%, and reporting for small and non-complex institutions by about 11%.",
+        "Most templates apply from the 31 December 2027 reference date. Liquidity, asset encumbrance, benchmarking and ESG reports follow from 31 December 2028.",
+        "Feedback on the draft technical package is open until 1 February 2027, and the Commission is expected to adopt the ITS in the first half of 2027.")
+ + stats("The reporting cut at a glance",
+         ("53%", "net cut in reporting data points"),
+         ("55%", "fewer stress-testing data points"),
+         ("up to 65%", "less benchmarking data"),
+         ("~11%", "fewer data points for small banks"),
+         cap="Source: EBA press release and final report EBA/ITS/2026/04, 18 December 2026. Figures exclude further cuts at national level.")
+ + h2("What the EBA Published")
+ + p("The package has two parts. The first is the final report on the revised ITS on supervisory reporting, which changes the regulation that sets out what EU banks must report to supervisors, covering both financial reporting (FINREP) and prudential reporting (COREP). "
+     "The second is a draft technical package for phase 2 of reporting framework version 4.4. It contains 22 updated or new modules, validation rules, the data point model (DPM), XBRL taxonomies and a set of FAQs. Banks and software vendors need the technical package to build the changes into their reporting tools.")
+ + p("The proposals follow a consultation that opened on 10 April 2026 and further simplification measures announced on 6 November 2026. They form part of the wider EU push to cut the regulatory burden on banks without weakening supervision. "
+     "The EBA notes that the published reductions do not include any further savings that national supervisors may make in their own reporting requests.")
+ + h2("Where the Savings Come From")
+ + p("The 53% figure is easy to misread. According to the final report, the core ITS on its own, before stress-test and benchmarking data are brought in, falls by only about 4% in net data points. "
+     "The large reduction comes from replacing separate data collections with one integrated set of templates. Today, banks taking part in the EU-wide stress test and in supervisory benchmarking of internal models submit large, partly overlapping data sets alongside their regular reports. "
+     "Under the new design, much of that information is drawn from the standard reporting framework instead.")
+ + compare("Supervisory reporting: today and under the revised ITS", "Today", "Revised ITS",
+           ("Stress-test data", "Separate, ad hoc collection", "Built into standard reporting; 55% fewer data points"),
+           ("Benchmarking", "Own ITS and templates", "Integrated; up to 65% less data"),
+           ("Small banks", "Current SNCI templates", "About 11% fewer data points"),
+           ("Core ITS", "Regulation (EU) 2024/3117", "About 4% net reduction"),
+           ("Instructions", "Annexes to the ITS", "Published on the EBA website"),
+           cap="Source: EBA final report EBA/ITS/2026/04, 18 December 2026.")
+ + p("Two further design choices matter for reporting teams. First, the final report says detailed instructions will be published on the EBA website rather than in the Official Journal, which should allow faster corrections. "
+     "Second, the report aligns definitions with the European Central Bank's granular data collections, AnaCredit and the planned Integrated Reporting Framework (IReF), as part of a longer move towards one consistent data dictionary.")
+ + h2("When the Changes Apply")
+ + p("The new framework comes in two waves. Most of it, including FINREP, COREP own funds, operational risk losses, stress-test data and market risk, applies from the reference date of 31 December 2027. "
+     "Liquidity, asset encumbrance, supervisory benchmarking of credit risk and IFRS 9 models, and ESG reports follow a year later, from 31 December 2028. Until then, benchmarking continues under the existing rules.")
+ + timeline("From consultation to first reports",
+            ("10 Apr 2026", "Consultation opens"),
+            ("6 Nov 2026", "Further simplification measures announced"),
+            ("18 Dec 2026", "Final ITS sent to the Commission", "now"),
+            ("1 Feb 2027", "Feedback on technical package closes", "next"),
+            ("H1 2027", "Commission adoption and fixed implementation calendar expected"),
+            ("31 Dec 2027", "First reference date for most templates"),
+            ("31 Dec 2028", "Liquidity, encumbrance, benchmarking and ESG"),
+            cap="Source: EBA press release and final report EBA/ITS/2026/04, 18 December 2026.")
+ + p("The timing of the final technical package needs watching. The press release says the EBA plans to finalise it in March 2027, while the final report speaks of early 2027. Either way, banks will have well under a year between the final taxonomy and the first reference date.")
+ + h2("Why Supervisors Still Get What They Need")
+ + p("Lighter reporting does not mean less scrutiny. Three days after the reporting package, the EBA's Risk Dashboard for the third quarter of 2026 showed EU and EEA banks with an average CET1 ratio of 15.9%, a return on equity of 11.3% and a non-performing loan ratio of 1.8%. "
+     "These figures are built from the same supervisory reports. The aim is to collect each data point once and reuse it, not to stop collecting it.")
+ + h2("What This Means for Banks")
+ + p("Fewer data points should mean lower running costs, but the change itself is a project. Banks should plan for the following:")
+ + ul("<strong>Map the change:</strong> compare current templates and data lineage with the new version 4.4 modules, and identify which stress-test and benchmarking feeds now become part of regular reporting.",
+      "<strong>Raise data quality:</strong> stress-test and IFRS 9 benchmarking data will flow through regular, validated submissions. Weak controls in credit risk data will become visible more often, not less.",
+      "<strong>Respond by 1 February 2027:</strong> reporting teams and vendors should test the draft technical package and send feedback while it can still change.",
+      "<strong>Avoid building twice:</strong> align reporting data models with AnaCredit and IReF definitions now, so the same data can serve both EBA and ECB collections.",
+      "<strong>Budget for two go-lives:</strong> plan resources for the 31 December 2027 and 31 December 2028 reference dates, and do not switch off legacy benchmarking processes too early.")
+ + flow("A practical implementation path",
+        ("Assess", "Gap analysis against v4.4 modules and DPM"),
+        ("Feed back", "Test the draft package by 1 Feb 2027"),
+        ("Rebuild", "Update data lineage, validations and XBRL output", "key"),
+        ("Parallel run", "Dry runs before the Dec 2027 reference date"),
+        ("Wave 2", "Liquidity, benchmarking and ESG for Dec 2028"),
+        cap="Based on the dates and contents in the EBA press release and final report, 18 December 2026.")
+ + p("Banks outside the EU should take note as well. Groups from the Gulf, the UK and Asia with EU subsidiaries will report under the new templates, and other supervisors are watching the EU's move to integrated, reuse-based reporting closely.")
+ + faqs(("Does the 53% cut mean banks report half as much data?", "Not exactly. The 53% is a net reduction in data points across the whole package, largely from merging stress-test and benchmarking collections into standard reporting. The core ITS on its own falls by about 4%, so day-to-day FINREP and COREP work changes less than the headline suggests."),
+        ("When do banks first report under the new rules?", "For most templates, the first reference date is 31 December 2027. Liquidity, asset encumbrance, supervisory benchmarking and ESG reports move to the new framework from the 31 December 2028 reference date."),
+        ("Is the new framework final?", "Not yet. The EBA has sent the final draft ITS to the European Commission, which is expected to adopt them in the first half of 2027. Feedback on the draft technical package is open until 1 February 2027."))
+ + end("The Bottom Line", "The EBA's revised reporting standards are a real simplification, but the savings come from smarter integration rather than from supervisors asking fewer questions. Banks that use 2027 to clean up credit risk and IFRS 9 data, align with ECB definitions and test the new taxonomy early will gain the most from lower reporting costs.")
+ + sources(S_EBA_REP, S_EBA_REP_FR, S_EBA_RD, S_ESGN_REP)}

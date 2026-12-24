@@ -2,6 +2,17 @@
 # Each: slug, cat, emoji, date (YYYY-MM), title, lead, sections[(h2, para, [bullets])], end=(heading, text)
 
 NEW = [
+dict(slug="eba-supervisory-reporting-overhaul-53-percent-fewer-data-points", cat="Risk Management", emoji="📊", date="2026-12",
+ title="The EBA Cuts Bank Reporting by 53%: What Changes and When",
+ lead="On 18 December 2026 the EBA sent the European Commission its final revised standards on supervisory reporting. They remove 53% of data points on a net basis, mostly by folding stress-test and benchmarking data into standard reporting, with first reports due for 31 December 2027.",
+ sections=[
+ ("What the EBA Published", "Final revised ITS on supervisory reporting and a draft technical package.", [
+  "53% net cut in reporting data points",
+  "Stress-testing data down 55%; benchmarking data down up to 65%",
+  "Most templates apply from the 31 December 2027 reference date",
+  "Feedback on the technical package open until 1 February 2027"])],
+ end=("The Bottom Line", "The savings come from integration, not fewer questions. Banks should use 2027 to clean up credit risk and IFRS 9 data and test the new taxonomy early.")),
+
 dict(slug="stripe-bridge-national-trust-bank-occ-approval", cat="Digital Assets", emoji="🏦", date="2026-12",
  title="Stripe's Bridge Opens a National Trust Bank: What the OCC Approval Means for Banks",
  lead="On 18 December 2026 the OCC gave final approval to Bridge National Trust Bank, the stablecoin trust bank of Stripe's Bridge, and authorised it to open on 21 December. It starts with digital-asset custody only, with stablecoin issuance and reserve services to follow under strict conditions.",

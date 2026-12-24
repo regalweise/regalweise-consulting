@@ -181,7 +181,7 @@ SVC_SEO = {"sv_bian": "BIAN Consulting & Banking Architecture", "sv_pay": "Payme
   "sv_ai": "Agentic AI Consulting for Banks"}
 SVC_POSTS = {"sv_bian": ["bian-first-architecture", "agentic-ai-banking-scale", "iso-20022-deadline"],
   "sv_pay": ["project-nexus-explained-instant-cross-border-payments", "bank-of-england-systemic-stablecoin-rules", "iso-20022-deadline", "stablecoins-banks-position", "cbdc-india-digital-rupee"],
-  "sv_data": ["ifrs9-audit-readiness", "bian-first-architecture", "next-gen-kyc-ai-onboarding"],
+  "sv_data": ["eba-supervisory-reporting-overhaul-53-percent-fewer-data-points", "ifrs9-audit-readiness", "bian-first-architecture", "next-gen-kyc-ai-onboarding"],
   "sv_credit": ["ifrs9-audit-readiness", "agentic-ai-banking-scale", "next-gen-kyc-ai-onboarding"],
   "sv_market": ["dlt-capital-markets-production", "irrbb-explained-eve-nii-outlier-tests", "tokenized-deposits-vs-stablecoins", "stablecoins-banks-position"],
   "sv_alm": ["irrbb-explained-eve-nii-outlier-tests", "tokenized-deposits-vs-stablecoins", "stablecoins-banks-position", "ifrs9-audit-readiness"],
