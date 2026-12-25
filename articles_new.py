@@ -2,6 +2,17 @@
 # Each: slug, cat, emoji, date (YYYY-MM), title, lead, sections[(h2, para, [bullets])], end=(heading, text)
 
 NEW = [
+dict(slug="australia-aml-ctf-reforms-explained-what-banks-must-do", cat="Compliance", emoji="🛡️", date="2026-12",
+ title="Australia's AML/CTF Reforms Explained: What Banks Must Do",
+ lead="Australia's AML/CTF Amendment Act 2024 has rebuilt how banks run their anti-money-laundering programs and, from 1 July 2026, brought lawyers, accountants, real estate businesses and precious-metal dealers under AUSTRAC regulation. This guide explains what changed, when, and what banks should do next.",
+ sections=[
+ ("What Changed for Banks", "The main changes for current reporting entities took effect on 31 March 2026.", [
+  "One AML/CTF program instead of Part A and Part B",
+  "Risk assessment now covers proliferation financing",
+  "Explicit duty to appoint a fit and proper AML/CTF compliance officer",
+  "Initial and ongoing customer due diligence; travel rule for value transfers"])],
+ end=("The Bottom Line", "Banks must now show their controls work. Focus on accountability, customer and payment data, and an early start on the 2029 reporting changes.")),
+
 dict(slug="eba-supervisory-reporting-overhaul-53-percent-fewer-data-points", cat="Risk Management", emoji="📊", date="2026-12",
  title="The EBA Cuts Bank Reporting by 53%: What Changes and When",
  lead="On 18 December 2026 the EBA sent the European Commission its final revised standards on supervisory reporting. They remove 53% of data points on a net basis, mostly by folding stress-test and benchmarking data into standard reporting, with first reports due for 31 December 2027.",

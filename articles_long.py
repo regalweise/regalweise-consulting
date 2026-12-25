@@ -960,3 +960,104 @@ LONG["eba-supervisory-reporting-overhaul-53-percent-fewer-data-points"] = {"upda
         ("Is the new framework final?", "Not yet. The EBA has sent the final draft ITS to the European Commission, which is expected to adopt them in the first half of 2027. Feedback on the draft technical package is open until 1 February 2027."))
  + end("The Bottom Line", "The EBA's revised reporting standards are a real simplification, but the savings come from smarter integration rather than from supervisors asking fewer questions. Banks that use 2027 to clean up credit risk and IFRS 9 data, align with ECB definitions and test the new taxonomy early will gain the most from lower reporting costs.")
  + sources(S_EBA_REP, S_EBA_REP_FR, S_EBA_RD, S_ESGN_REP)}
+
+S_AU_REF = ("AUSTRAC: AML/CTF reform", "https://www.austrac.gov.au/amlctf-reform")
+S_AU_SUM = ("AUSTRAC: Summary of changes for current regulated entities", "https://www.austrac.gov.au/about-us/amlctf-reform/summary-changes-current-regulated-entities")
+S_AU_T2 = ("AUSTRAC: AML/CTF obligations factsheet for tranche 2 reporting entities", "https://www.austrac.gov.au/sites/default/files/2025-07/AMLCTF_obligations_factsheet_for_tranche_2_REs.pdf")
+S_AU_RISK = ("AUSTRAC: Risks facing soon-to-be regulated sectors", "https://www.austrac.gov.au/risks-facing-soon-be-regulated-sectors")
+S_AU_ACT = ("Federal Register of Legislation: AML/CTF Amendment Act 2024 (No. 110, 2024)", "https://www.legislation.gov.au/C2024A00110/asmade/details")
+S_AU_APH = ("Parliament of Australia: AML/CTF Amendment Bill 2024", "https://www.aph.gov.au/Parliamentary_Business/Bills_Legislation/Bills_Search_Results/Result?bId=r7243")
+S_AU_WA = ("Small Business Development Corporation (WA): New AML/CTF reforms explained", "https://www.smallbusiness.wa.gov.au/blog/anti-money-laundering-and-counter-terrorism-new-reforms-explained")
+
+LONG["australia-aml-ctf-reforms-explained-what-banks-must-do"] = {"updated": "2026-12", "body": lead(
+ "Australia has rebuilt its anti-money-laundering and counter-terrorism financing (AML/CTF) regime. The Anti-Money Laundering and Counter-Terrorism Financing Amendment Act 2024 changes how every reporting entity, including banks, designs its AML/CTF program and checks its customers, "
+ "and from 1 July 2026 it brought lawyers, accountants, real estate businesses and dealers in precious metals and stones into AUSTRAC's regulation. "
+ "This guide explains what changed, when each part applies, and what banks in Australia and their overseas partners should do about it.")
+ + keys("The Amendment Act received Royal Assent on 10 December 2024 and is being phased in between 2025 and 2029.",
+        "For banks and other current reporting entities, the main changes took effect on 31 March 2026: a single, outcomes-based AML/CTF program, a risk assessment that now covers proliferation financing, and an explicit duty to appoint a fit and proper AML/CTF compliance officer.",
+        "Customer due diligence is now split into initial and ongoing duties, designated business groups have been replaced by reporting groups, and a broader travel rule applies to value transfers.",
+        "So-called tranche 2 businesses, such as lawyers, accountants, real estate agents and precious-metal dealers, have had AML/CTF obligations since 1 July 2026.",
+        "Several transitions run to 2029, including the move from IFTI to IVTS reporting and new reports on unverified self-hosted virtual asset wallets.")
+ + stats("Australia's AML/CTF reform at a glance",
+         ("10 Dec 2024", "Royal Assent to the Amendment Act"),
+         ("31 Mar 2026", "new rules apply to current reporting entities"),
+         ("1 Jul 2026", "tranche 2 sectors regulated"),
+         ("31 Mar 2029", "key transitions end"),
+         cap="Sources: Federal Register of Legislation; AUSTRAC summary of changes for current regulated entities; AUSTRAC AML/CTF reform page.")
+ + h2("What the Reform Is and Why It Matters")
+ + p("Australia's AML/CTF Act dates from 2006. The Amendment Act, passed by both houses of Parliament on 29 November 2024, is the largest change to it since then. "
+     "According to the Parliament's bill summary, it extends the regime to further services that the Financial Action Task Force (FATF) treats as high risk for money laundering and terrorism financing, repeals the Financial Transaction Reports Act 1988, and makes related changes to ten other Acts.")
+ + p("The reform has two aims. The first is to simplify and modernise the obligations of businesses already regulated, such as banks, remitters, casinos and virtual asset service providers, so that they focus on outcomes rather than on box-ticking. "
+     "The second is to close a long-standing gap by regulating the professions that FATF calls gatekeepers: those who can help criminals buy property, set up companies or move value without passing through a bank.")
+ + h2("Key Dates: How the Reform Is Phased In")
+ + p("The changes arrive in stages. Banks have already passed the most important date, 31 March 2026, but several obligations are still in transition.")
+ + timeline("From Royal Assent to the end of transition",
+            ("10 Dec 2024", "Amendment Act receives Royal Assent"),
+            ("31 Mar 2025", "New tipping-off offence applies"),
+            ("31 Mar 2026", "New program, CDD, reporting group and travel rule duties for current entities"),
+            ("1 Jul 2026", "Tranche 2 obligations start; new SMR and TTR forms available"),
+            ("29 Jul 2026", "Usual deadline for tranche 2 businesses to enrol"),
+            ("Now", "Banks operating under the new rules; transitions continue", "now"),
+            ("31 Mar 2029", "Initial CDD transition and default IVTS reporting date; self-hosted wallet reports start", "next"),
+            cap="Sources: AUSTRAC summary of changes for current regulated entities; AUSTRAC tranche 2 factsheet; WA Small Business Development Corporation.")
+ + h2("What Changed for Banks on 31 March 2026")
+ + p("For banks and other entities that were already regulated, AUSTRAC's summary sets out the changes that took effect on 31 March 2026. They touch almost every part of a financial crime compliance framework.")
+ + compare("Bank AML/CTF obligations: before and after 31 March 2026", "Before", "From 31 Mar 2026",
+           ("Program", "Split into Part A and Part B", "One program: risk assessment, policies, roles"),
+           ("Risk scope", "Money laundering and terrorism financing", "Adds proliferation financing"),
+           ("Compliance officer", "Not an explicit legal duty", "Explicit duty: fit and proper officer"),
+           ("Customer checks", "Customer identification procedures", "Initial and ongoing due diligence"),
+           ("Groups", "Designated business groups", "Reporting groups"),
+           ("Value transfers", "Earlier funds transfer rules", "Broader travel rule, domestic and international"),
+           cap="Source: AUSTRAC, Summary of changes for current regulated entities (last updated 31 March 2026).")
+ + p("<strong>A single AML/CTF program.</strong> Programs no longer have to be split into Part A, covering general controls, and Part B, covering customer identification. "
+     "Instead, a program must contain a risk assessment, AML/CTF policies, and clear roles and responsibilities. The risk assessment must cover money laundering, terrorism financing and proliferation financing. "
+     "Where proliferation financing risk is low, AUSTRAC says it can be handled within the wider policies rather than in a separate set of controls.")
+ + p("<strong>Accountable people.</strong> Appointing a fit and proper AML/CTF compliance officer to run the program is now an explicit legal requirement. The governing body and senior management have defined roles in overseeing financial crime risk and compliance, which brings AML/CTF closer to the accountability model banks already know from prudential regulation.")
+ + p("<strong>Customer due diligence.</strong> Due diligence is now divided into initial and ongoing duties. Before providing a designated service, a bank must establish key facts about the customer on reasonable grounds and identify the related risk. This covers the customer, people acting for them, people on whose behalf the service is provided, and beneficial owners, together with screening. "
+     "Simplified due diligence is possible where risk is low; enhanced due diligence is required in higher-risk cases, such as foreign politically exposed persons or where a suspicious matter reporting obligation arises. Banks must also watch customers they onboarded before the change for significant changes in their circumstances.")
+ + p("<strong>Reporting groups and overseas operations.</strong> Designated business groups ceased to exist on 31 March 2026. Groups that want to share compliance functions must now form a reporting group. "
+     "Foreign branches and subsidiaries may use controls that suit local conditions, provided they achieve the outcomes the Act requires, and must comply with Australian obligations overseas unless local law prevents it.")
+ + p("<strong>The travel rule.</strong> A broader travel rule now applies to domestic and international value transfer services, including financial institutions, remittance providers and virtual asset service providers. The institution must collect, verify and pass on information about the transfer as it moves along the payment chain.")
+ + h2("Tranche 2: The New Sectors Since 1 July 2026")
+ + p("From 1 July 2026, AML/CTF obligations apply to businesses that provide certain services in four broad groups, as set out in AUSTRAC's tranche 2 factsheet:")
+ + ul("Lawyers, conveyancers and other legal services",
+      "Real estate businesses, including agents, buyer's agents and property developers",
+      "Professional services, including accountants and trust and company service providers",
+      "Dealers in precious metals, stones and products")
+ + p("These businesses must enrol with AUSTRAC, usually by 29 July 2026, and follow the same core framework as banks: an AML/CTF program overseen by the governing body, a compliance officer, customer due diligence, reporting to AUSTRAC and record keeping. "
+     "AUSTRAC's guidance on the risks facing these sectors highlights warning signs in four areas: the customer, the service, how it is delivered, and links to other countries.")
+ + p("For banks, this matters in two ways. Many of their business customers are now reporting entities themselves, which changes how banks should assess and monitor them. And the information those professions now collect should, over time, improve the quality of beneficial ownership and source-of-funds information in transactions that reach banks.")
+ + h2("Reporting Duties and What Is Still in Transition")
+ + p("Core reporting duties continue under the reformed Act. AUSTRAC's factsheet summarises them as follows.")
+ + stats("Core reporting and record-keeping duties",
+         ("24 hours", "to report a suspicious matter linked to terrorism financing"),
+         ("3 days", "business days for other suspicious matter reports"),
+         ("A$10k", "physical currency threshold for transaction reports (A$10,000)"),
+         ("7 years", "record retention for most obligations"),
+         cap="Source: AUSTRAC, AML/CTF obligations factsheet for tranche 2 reporting entities (July 2025).")
+ + p("Several changes still lie ahead for banks:")
+ + ul("<strong>IVTS replaces IFTI.</strong> International value transfer service (IVTS) reports replace international funds transfer instruction (IFTI) reports. The obligation sits with the reporting entity closest to the Australian customer. Banks must keep filing IFTI reports until the transition date: 31 March 2029 by default, or a later date notified to AUSTRAC, no later than 30 September 2029.",
+      "<strong>New report forms.</strong> From 1 July 2026 to 30 March 2029, entities already enrolled on 30 March 2026 can choose between the current and new forms for suspicious matter reports and threshold transaction reports.",
+      "<strong>Initial CDD transition.</strong> In some circumstances, entities may keep using their existing customer identification procedures until 31 March 2029.",
+      "<strong>Self-hosted wallets.</strong> Reporting of transfers involving unverified self-hosted virtual asset wallets begins on 31 March 2029.")
+ + h2("What This Means for Banks")
+ + p("Most Australian banks will have updated their programs for 31 March 2026. The work now is to make sure the new design works in practice and to prepare for the 2029 deadlines. A sensible sequence looks like this:")
+ + flow("Making the reformed program work",
+        ("Risk assessment", "ML, TF and proliferation financing, reviewed regularly"),
+        ("Accountability", "Fit and proper compliance officer; board oversight on record", "key"),
+        ("Customer checks", "Initial and ongoing CDD; re-check legacy customers on change"),
+        ("Payments", "Travel rule data on every value transfer"),
+        ("2029 readiness", "Plan the IFTI to IVTS switch and wallet reporting"),
+        cap="Based on the obligations described in AUSTRAC's summary of changes for current regulated entities.")
+ + ul("<strong>Test outcomes, not documents.</strong> An outcomes-based regime puts more weight on evidence that controls work. Keep records of how risk assessments drive policies, monitoring rules and staff decisions.",
+      "<strong>Refresh business customer risk models.</strong> Treat law firms, accountants, real estate agencies and bullion dealers as regulated entities with their own duties, while still monitoring the flows that pass through their accounts.",
+      "<strong>Fix payment data early.</strong> Travel rule compliance depends on complete payer and payee data. ISO 20022 structured fields make this easier, so align AML data requirements with payments modernisation work.",
+      "<strong>Plan IVTS as a data project.</strong> The move from IFTI to IVTS reports changes who reports and what is reported. Start mapping systems well before 2029.")
+ + p("The reform also matters to banks outside Australia. Correspondent banks in Singapore, Malaysia, the UAE and elsewhere that route payments to Australian banks should expect more detailed requests for originator and beneficiary information under the travel rule. "
+     "Foreign banks with branches or subsidiaries in Australia must meet the new program and due diligence rules there, and Australian banks with operations abroad must apply Australian outcomes to those operations unless local law prevents it.")
+ + faqs(("When did Australia's AML/CTF reforms take effect?", "The Amendment Act received Royal Assent on 10 December 2024 and is being phased in. Changes for existing reporting entities such as banks took effect on 31 March 2026, new sectors were regulated from 1 July 2026, and several transitions run until 31 March 2029."),
+        ("What is tranche 2 in Australian AML/CTF law?", "Tranche 2 refers to the businesses brought under AUSTRAC regulation from 1 July 2026: lawyers and conveyancers, real estate businesses including property developers, accountants and trust and company service providers, and dealers in precious metals, stones and products."),
+        ("Do Australian banks still need Part A and Part B AML/CTF programs?", "No. Since 31 March 2026 a program no longer has to be split into Part A and Part B. It must instead include a risk assessment covering money laundering, terrorism financing and proliferation financing, AML/CTF policies, and defined roles, including a fit and proper AML/CTF compliance officer."))
+ + end("The Bottom Line", "Australia's reformed AML/CTF regime asks banks to prove that their controls work, not just that they exist. With the 31 March 2026 changes in place and tranche 2 sectors now regulated, the priorities are clear accountability, stronger customer and payment data, and an early start on the 2029 reporting changes.")
+ + sources(S_AU_SUM, S_AU_REF, S_AU_T2, S_AU_RISK, S_AU_ACT, S_AU_APH, S_AU_WA)}

@@ -1,6 +1,8 @@
 # Search-engine title tags (<= 60 chars) and meta descriptions (<= 160 chars) per post.
 # The on-page H1 keeps the full article title. Edit freely, then run `python3 build.py`.
 SEO = {
+ "australia-aml-ctf-reforms-explained-what-banks-must-do": ("Australia's AML/CTF Reforms Explained: What Banks Must Do",
+  "What Australia's AML/CTF Amendment Act changed for banks on 31 March 2026, the tranche 2 sectors regulated from 1 July 2026, and the 2029 deadlines."),
  "eba-supervisory-reporting-overhaul-53-percent-fewer-data-points": ("EBA Cuts Bank Reporting by 53%: What Changes and When",
   "The EBA's revised supervisory reporting ITS cut 53% of data points. What changes, the 2027 and 2028 dates, and what EU banks should do now."),
  "stripe-bridge-national-trust-bank-occ-approval": ("Stripe's Bridge Trust Bank: What OCC Approval Means",
