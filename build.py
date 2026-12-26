@@ -480,18 +480,18 @@ if not CONSULTING:
     rules = "".join(f'<div class="cs-rule"><span class="cs-ic">{i}</span><b>{html.escape(a)}</b><span>{html.escape(b)}</span></div>' for i, a, b in G.AI_RULES)
     eng = "".join(f'<div class="cs-eng"><div class="cat">{a}</div><h3>{b}</h3><p>{c}</p></div>' for a, b, c in G.ENGAGEMENTS)
     mail = f"mailto:{G.CONTACT_EMAIL}?subject=" + quote("Consulting enquiry")
-    who = "".join(f'<div class="cs-eng"><h3>{html.escape(a)}</h3><p>{html.escape(b)}</p></div>' for a, b in G.CONSULT_FOR)
+    who = "".join(f'<div class="cs-grp"><p class="cs-grp-h">{html.escape(grp)}</p><div class="cs-who">' + "".join(f'<div class="cs-eng"><h3>{html.escape(a)}</h3><p>{html.escape(b)}</p></div>' for a, b in items) + "</div></div>" for grp, items in G.CONSULT_FOR.items())
     body = (f'<header class="hero"><div class="eyebrow">RegalWeise Consulting</div><h1>{G.CONSULT_HERO[0]} <em>{G.CONSULT_HERO[1]}</em></h1>'
             f'<p>{html.escape(G.CONSULT_INTRO)}</p></header><main class="wrap cs">'
             f'<section class="cs-ai"><div class="eyebrow">Our focus</div><h2>AI, agentic AI and <em>AI compliance</em> for banking</h2><div class="cs-ai-g">{ai}</div><p class="cs-ai-h">AI rules and guidance we track</p><div class="cs-rules">{rules}</div></section>'
-            f'<h2 class="sec-h">Who we work with</h2><div class="cs-who">{who}</div>'
+            f'<h2 class="sec-h">Who we work with</h2><div class="cs-groups">{who}</div>'
             f'<h2 class="sec-h">Our capabilities</h2><div class="cs-grid">{svc_tiles}</div>'
             f'<h2 class="sec-h">How we work with you</h2><div class="cs-engs">{eng}</div>'
             f'<h2 class="sec-h">Markets we cover</h2><p class="cs-p">{html.escape(G.CONSULT_REGIONS)} See our <a href="markets/index.html">insights by market</a>.</p>'
-            f'<section class="cta-box" id="contact"><div class="eyebrow">Contact</div><h3>Tell us about your opportunity</h3><p>Send a short note on the client, the solution and the timing. We reply to every enquiry.</p>'
+            f'<section class="cta-box" id="contact"><div class="eyebrow">Contact</div><h3>Tell us about your priority</h3><p>Send a short note on the challenge, the market and the timing. We reply to every enquiry.</p>'
             f'<div class="cta-btns"><a class="btn" href="{mail}">Email {G.CONTACT_EMAIL}</a><a class="btn ghost" href="{WA}" target="_blank" rel="noopener">WhatsApp</a></div>'
             f'<p class="cta-more">Not ready to talk yet? Try our <a href="checklists/index.html">free checklists</a> or the <a href="self-check/stablecoin-readiness.html">stablecoin readiness self-check</a>.</p></section></main>')
-    page_in("consult", "Banking Domain Expertise for Technology Firms", "Banking domain expertise for CEOs, CTOs, BFSI practice heads and IT companies, with a focus on AI, agentic AI and AI compliance.",
+    page_in("consult", "Banking Domain Expertise for Bank and Technology Leaders", "Banking domain expertise for bank leaders and their technology partners, with a focus on AI, agentic AI and AI compliance.",
             "/consulting.html", f"{SITE}/og/default.png",
             [{"@type": "ProfessionalService", "name": "RegalWeise Consulting", "url": f"{SITE}/consulting.html", "email": G.CONTACT_EMAIL,
               "areaServed": ["Middle East", "North Africa", "United States", "United Kingdom", "European Union", "Southeast Asia", "Australia", "India"],

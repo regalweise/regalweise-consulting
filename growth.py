@@ -10,19 +10,19 @@ FORM_ENDPOINT = ""
 # One call to action per consulting service: (headline, one-line offer). Used in the box after
 # "What this means for banks" in every post, chosen by the post's service in build.SVC_POSTS.
 SVC_CTA = {
- "sv_bian": ("Delivering core banking or architecture programmes?", "BIAN-aligned target architectures, API strategies and modernisation roadmaps for your bids and client programmes."),
- "sv_pay": ("Building payments solutions for banks?", "ISO 20022, real-time and cross-border payments expertise, from solution design to the operational controls banks expect."),
- "sv_data": ("Taking on bank data or reporting work?", "Data governance, lineage and regulatory reporting expertise that strengthens your proposals and delivery."),
- "sv_credit": ("Working on credit risk or IFRS 9 solutions?", "Credit risk and IFRS 9 domain expertise: models, staging, overlays and audit evidence, built into your solution."),
- "sv_market": ("Serving bank treasuries or trading desks?", "Market risk, valuation and treasury expertise, including the impact of digital money on treasury operations."),
- "sv_alm": ("Building ALM, liquidity or IRRBB solutions?", "ALM, IRRBB, liquidity and funds transfer pricing expertise to shape products, bids and implementations."),
- "sv_finance": ("Delivering finance transformation for banks?", "Expertise in bank close, reporting and controls, and in the right use of AI and automation in finance."),
- "sv_auto": ("Scaling automation or AI agents for bank clients?", "Domain expertise to move automation and AI agents from pilots into governed, measurable production at banks."),
- "sv_capital": ("Building for tokenisation or digital assets?", "Stablecoin, tokenised deposit, tokenised securities and custody expertise, from market strategy to operating model."),
- "sv_kyc": ("Building AML, KYC or onboarding solutions?", "Financial crime, customer due diligence and onboarding expertise aligned to the latest rules in each market."),
- "sv_ai": ("Bringing AI or agentic AI to banking clients?", "Banking use cases, guardrails, AI compliance and operating models that make AI solutions credible to bank buyers."),
+ "sv_bian": ("Planning or delivering a core banking change?", "BIAN-aligned target architectures, API strategies and modernisation roadmaps, for banks and the technology firms that deliver for them."),
+ "sv_pay": ("Modernising payments or building payment solutions?", "ISO 20022, real-time and cross-border payments expertise, from solution design to the operational controls regulators expect."),
+ "sv_data": ("Facing new reporting or data demands?", "Data governance, lineage and regulatory reporting expertise for banks and their technology partners."),
+ "sv_credit": ("Strengthening credit risk or IFRS 9?", "Credit risk and IFRS 9 expertise: models, staging, overlays and audit evidence, whether you run the process or build the solution."),
+ "sv_market": ("Rethinking market risk or treasury?", "Market risk, valuation and treasury expertise, including the impact of digital money on treasury operations."),
+ "sv_alm": ("Working on liquidity, FTP or IRRBB?", "ALM, IRRBB, liquidity and funds transfer pricing expertise to shape frameworks, products and implementations."),
+ "sv_finance": ("Transforming bank finance operations?", "Expertise in bank close, reporting and controls, and in the right use of AI and automation in finance."),
+ "sv_auto": ("Scaling automation or AI agents?", "Domain expertise to move automation and AI agents from pilots into governed, measurable production."),
+ "sv_capital": ("Exploring tokenisation or digital assets?", "Stablecoin, tokenised deposit, tokenised securities and custody expertise, from market strategy to operating model."),
+ "sv_kyc": ("Reviewing AML, KYC or onboarding?", "Financial crime, customer due diligence and onboarding expertise aligned to the latest rules in each market."),
+ "sv_ai": ("Putting AI or agentic AI to work in banking?", "Use cases, guardrails, AI compliance and operating models that make AI safe for banks and credible to bank buyers."),
 }
-GENERIC_CTA = ("Taking this to your banking clients?", "Specialist banking domain expertise for technology firms: solution design, bid support and delivery advisory.")
+GENERIC_CTA = ("Turning this into action?", "Specialist banking expertise for banks and their technology partners: from assessment and solution design to delivery.")
 
 # Free, ungated checklists (printable pages under /checklists/). Advice only: no dated facts or figures.
 CHECKLISTS = {
@@ -158,11 +158,11 @@ MARKETS.update({
 })
 
 # One-page consulting overview (consulting.html while the full consulting section is hidden)
-CONSULT_HERO = ("Banking domain expertise", "for technology leaders")
-CONSULT_INTRO = ("RegalWeise gives technology firms the banking domain depth to win and deliver financial services work: "
-                 "AI and agentic AI, AI compliance, payments, core banking architecture, risk, regulation and digital assets.")
+CONSULT_HERO = ("Banking domain expertise", "for bank and technology leaders")
+CONSULT_INTRO = ("RegalWeise works between banks and their technology partners. We help bank leaders make sound decisions on change, "
+                 "and help technology firms win and deliver banking work: AI and agentic AI, AI compliance, payments, core banking architecture, risk, regulation and digital assets.")
 CONSULT_AI = [
- ("🧠", "AI in banking solutions", "Where AI creates real value in banking, and how to build it into your products, platforms and client proposals."),
+ ("🧠", "AI in banking solutions", "Where AI creates real value in banking, and how to build it into bank operations, products and platforms."),
  ("🤖", "Agentic AI", "Banking use cases for AI agents, with the guardrails, human oversight and operating model that bank buyers need before they go live."),
  ("⚖️", "AI compliance and governance", "Model risk management, explainability, data protection, AI risk assessments and readiness for AI rules in the US, the UAE, Malaysia, Singapore and the EU."),
 ]
@@ -174,16 +174,22 @@ AI_RULES = [
  ("🇸🇬", "Singapore", "MAS Guidelines on AI Risk Management for financial institutions (October 2026, effective October 2027)"),
  ("🇪🇺", "European Union", "The EU AI Act and its requirements for high-risk AI systems"),
 ]
-CONSULT_FOR = [
- ("CEOs and founders", "Sharpen your banking proposition, choose the right markets and products, and speak credibly to bank buyers."),
- ("CTOs and product leaders", "Shape banking products and architectures around BIAN, ISO 20022 and the latest regulation."),
- ("BFSI practice heads", "Strengthen bids, solution design and delivery quality, and build domain capability in your teams."),
- ("IT services and product companies", "Add specialist banking expertise when you need it, without building it all in-house."),
-]
+CONSULT_FOR = {
+ "Banks": [
+  ("Bank CEOs, CIOs and CTOs", "Independent advice on AI, AI compliance, payments and modernisation decisions, and on choosing and overseeing technology partners."),
+  ("Heads of risk, compliance and payments", "Practical help turning new rules, AI governance and payments change into plans your teams can deliver."),
+ ],
+ "Technology partners": [
+  ("CEOs and founders", "Sharpen your banking proposition, choose the right markets and products, and speak credibly to bank buyers."),
+  ("CTOs and product leaders", "Shape banking products and architectures around BIAN, ISO 20022 and the latest regulation."),
+  ("BFSI practice heads", "Strengthen bids, solution design and delivery quality, and build domain capability in your teams."),
+  ("IT services and product companies", "Add specialist banking expertise when you need it, without building it all in-house."),
+ ],
+}
 ENGAGEMENTS = [
  ("Per opportunity", "Solution and Bid Support", "Domain input for RFP responses, solution designs, demos and client workshops, so your proposal answers the questions banks actually ask."),
- ("Short, focused", "Domain Advisory Sprint", "Focused work on one question: an AI or agentic AI use case, an AI compliance review, a product roadmap, a market entry or a target architecture for a client."),
- ("Flexible, ongoing", "Practice and Delivery Support", "Subject-matter expertise alongside your teams on live programmes: design authority, quality assurance, requirements and team enablement."),
+ ("Short, focused", "Domain Advisory Sprint", "Focused work on one question: an AI or agentic AI use case, an AI compliance review, a vendor selection, a product roadmap, a market entry or a target architecture."),
+ ("Flexible, ongoing", "Practice and Delivery Support", "Subject-matter expertise alongside your teams on live programmes: design authority, quality assurance, requirements, vendor oversight and team enablement."),
 ]
 CONSULT_REGIONS = ("Our expertise covers banking markets across the Middle East and North Africa, Southeast Asia, Australia, the United Kingdom, the European Union and the United States, "
                    "with a particular focus on Malaysia, the UAE, Singapore and Australia.")
