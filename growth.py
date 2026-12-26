@@ -144,6 +144,30 @@ MARKETS = {
   svcs=["sv_kyc", "sv_alm", "sv_pay", "sv_capital"]),
 }
 
+MARKETS.update({
+ "us": dict(name="the US", emoji="🇺🇸", seo="US Banking Insights and Consulting",
+  keywords=["United States", "US", "U.S.", "Federal Reserve", "OCC", "FDIC", "GENIUS Act", "FinCEN", "SEC"],
+  regulators=["Federal Reserve", "Office of the Comptroller of the Currency (OCC)", "Federal Deposit Insurance Corporation (FDIC)", "Securities and Exchange Commission (SEC)", "Financial Crimes Enforcement Network (FinCEN)"],
+  intro="The United States is writing new rules for stablecoins, digital-asset custody and bank charters, while its supervisors keep a close watch on AML, risk management and technology. We follow these changes for US institutions and for banks and fintechs abroad that deal with them.",
+  svcs=["sv_capital", "sv_kyc", "sv_pay", "sv_market"]),
+ "eu": dict(name="the EU", emoji="🇪🇺", seo="EU Banking Insights and Consulting",
+  keywords=["EU", "European Union", "ECB", "EBA", "ESMA", "MiCA", "euro area", "AMLA", "European Commission"],
+  regulators=["European Central Bank (ECB) and the Single Supervisory Mechanism", "European Banking Authority (EBA)", "European Securities and Markets Authority (ESMA)", "EU Anti-Money Laundering Authority (AMLA)", "European Commission"],
+  intro="The European Union is reshaping bank reporting, crypto-asset regulation, AML supervision and the digital euro debate, with rules that reach well beyond its borders. We follow these changes for EU banks and for institutions elsewhere that serve EU clients.",
+  svcs=["sv_data", "sv_capital", "sv_kyc", "sv_credit"]),
+})
+
+# One-page consulting overview (consulting.html while the full consulting section is hidden)
+CONSULT_INTRO = ("RegalWeise is a specialist advisory firm for banking and financial services. We help banks, fintechs and financial institutions "
+                 "turn regulatory and technology change into practical plans, from a focused review to hands-on programme support.")
+ENGAGEMENTS = [
+ ("1 to 2 weeks", "Expert Review", "An independent assessment of an architecture, ISO 20022 readiness, IFRS 9 models, KYC processes or an AI use case, with clear findings and a prioritised roadmap."),
+ ("2 to 6 weeks", "Advisory Sprint", "Focused design or strategy work on one question, such as a target architecture, a stablecoin or tokenisation position, a vendor selection or a regulatory response."),
+ ("Flexible, ongoing", "Programme Support", "Subject-matter expertise alongside your team on a live programme: design authority, quality assurance, requirements and vendor oversight."),
+]
+CONSULT_REGIONS = ("We work with institutions across the Middle East and North Africa, Southeast Asia, Australia, the United Kingdom, the European Union and the United States, "
+                   "with a particular focus on Malaysia, the UAE, Singapore and Australia.")
+
 # Stablecoin readiness self-check: 10 questions, scored Yes = 2, Partly = 1, No = 0.
 SELF_CHECK = dict(
  slug="stablecoin-readiness",

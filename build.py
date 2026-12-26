@@ -14,7 +14,7 @@ import growth as G  # calls to action, checklists, market pages, self-check
 
 SITE = "https://regalweiseconsulting.in"
 WA = "https://wa.me/919380237423"
-CONSULTING = True  # Set to True and run build.py to show it again. False hides the consulting section: no nav/footer/CTA links; consulting, services and industries URLs redirect to the blog
+CONSULTING = False  # Set to True and run build.py to show it again. False hides the consulting section: no nav/footer/CTA links; consulting, services and industries URLs redirect to the blog
 MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"]
 FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">'
 
@@ -77,7 +77,7 @@ def nav(active):
     a = lambda n: ' class="active"' if n == active else ""
     if not CONSULTING:
         return f'''<nav><a class="logo" href="index.html"><img src="logo-horizontal.svg" alt="RegalWeise"></a>
-<div class="nav-links"><a href="index.html"{a("blog")}>Insights</a><a class="nav-cta" href="{WA}" target="_blank" rel="noopener">💬 Chat with Us</a></div></nav>'''
+<div class="nav-links"><a href="index.html"{a("blog")}>Insights</a><a href="markets/index.html"{a("markets")}>Markets</a><a href="checklists/index.html"{a("res")}>Resources</a><a href="consulting.html"{a("consult")}>Consulting</a><a class="nav-cta" href="{WA}" target="_blank" rel="noopener">💬 Chat with Us</a></div></nav>'''
     return f'''<nav><a class="logo" href="index.html"><img src="logo-horizontal.svg" alt="RegalWeise Consulting"></a>
 <div class="nav-links"><a href="index.html"{a("blog")}>Blog</a><a href="markets/index.html"{a("markets")}>Markets</a><a href="checklists/index.html"{a("res")}>Resources</a><a href="consulting.html">Consulting</a>
 <a href="consulting.html#contact">Contact</a><a class="nav-cta" href="{WA}" target="_blank" rel="noopener">💬 Talk to Us</a></div></nav>'''
@@ -85,7 +85,7 @@ def nav(active):
 def footer():
     if not CONSULTING:
         return f'''<footer><div>© {datetime.now().year} RegalWeise. All rights reserved.</div>
-<div class="links"><a href="index.html">Insights</a><a href="feed.xml">RSS</a></div></footer>'''
+<div class="links"><a href="index.html">Insights</a><a href="markets/index.html">Markets</a><a href="checklists/index.html">Free checklists</a><a href="self-check/stablecoin-readiness.html">Self-check</a><a href="consulting.html">Consulting</a><a href="feed.xml">RSS</a></div></footer>'''
     return f'''<footer><div>© {datetime.now().year} RegalWeise Consulting. All rights reserved.</div>
 <div class="links"><a href="index.html">Blog</a><a href="markets/index.html">Markets</a><a href="checklists/index.html">Free checklists</a><a href="self-check/stablecoin-readiness.html">Self-check</a><a href="consulting.html">Consulting</a><a href="consulting.html#services">Services</a><a href="consulting.html#industries">Industries</a><a href="consulting.html#contact">Contact</a><a href="feed.xml">RSS</a></div></footer>'''
 
@@ -103,7 +103,7 @@ def band():
     if not CONSULTING:
         return '''<div class="band"><div class="eyebrow">RegalWeise Insights</div><h2>Stay Ahead of <em>Banking Change</em></h2>
 <p>Clear, sourced analysis of payments, stablecoins, tokenization, risk, compliance and agentic AI for financial institutions worldwide.</p>
-<a class="btn" href="index.html">Browse All Insights</a></div>'''
+<a class="btn" href="index.html">Browse All Insights</a>''' + signup() + "</div>"
     return '''<div class="band"><div class="eyebrow">RegalWeise Consulting</div><h2>Need Help Putting This Into <em>Practice</em>?</h2>
 <p>From a focused expert review to an advisory sprint or ongoing programme support, we help banks and financial institutions on architecture, payments, risk, digital assets and agentic AI.</p>
 <a class="btn" href="consulting.html#engagements">See How We Engage</a>''' + signup() + "</div>"
@@ -371,9 +371,9 @@ def cta_box(svc, subject, pre="", checklist=None, headline=None):
     h, t = G.SVC_CTA.get(svc, G.GENERIC_CTA)
     h = headline or h
     more = []
-    if svc and CONSULTING: more.append(f'Related service: <a href="{pre}services/{SVC_SLUG[svc]}.html">{html.escape(CD["services"][svc]["title"])}</a>')
+    if svc: more.append(f'Related service: <a href="{pre}' + (f'services/{SVC_SLUG[svc]}.html' if CONSULTING else f'consulting.html#{svc}') + f'">{html.escape(CD["services"][svc]["title"])}</a>')
     if checklist: more.append(f'Free checklist: <a href="{pre}checklists/{checklist}.html">{html.escape(G.CHECKLISTS[checklist]["short"])}</a>')
-    contact = f"{pre}consulting.html#contact" if CONSULTING else f"mailto:{G.CONTACT_EMAIL}"
+    contact = f"{pre}consulting.html#contact"
     mail = f"mailto:{G.CONTACT_EMAIL}?subject=" + quote("Enquiry: " + subject)
     return (f'<aside class="cta-box"><div class="eyebrow">Work with RegalWeise</div><h3>{html.escape(h)}</h3><p>{html.escape(t)}</p>'
             f'<div class="cta-btns"><a class="btn" href="{contact}">Discuss with our team</a><a class="btn ghost" href="{mail}">Email us</a>'
@@ -454,7 +454,7 @@ for k, m in G.MARKETS.items():
     cards = "".join(fix(card(p_), "../") for p_ in mp)
     regs = "".join(f"<li>{html.escape(r)}</li>" for r in m["regulators"])
     svcs = "".join(f'<li><a href="../services/{SVC_SLUG[x]}.html"><b>{html.escape(CD["services"][x]["title"])}</b></a><span>{html.escape(G.SVC_CTA[x][1])}</span></li>' if CONSULTING else
-                   f'<li><b>{html.escape(CD["services"][x]["title"])}</b><span>{html.escape(G.SVC_CTA[x][1])}</span></li>' for x in m["svcs"])
+                   f'<li><a href="../consulting.html#{x}"><b>{html.escape(CD["services"][x]["title"])}</b></a><span>{html.escape(G.SVC_CTA[x][1])}</span></li>' for x in m["svcs"])
     desc = f"Analysis for banks and fintechs in {name}: regulation, payments, digital assets, risk and AI, with the regulators we follow and how RegalWeise helps."
     body = (f'<header class="hero"><div class="eyebrow">Market focus {m["emoji"]}</div><h1>Banking insights for <em>{html.escape(name)}</em></h1><p>{html.escape(m["intro"])}</p></header>'
             f'<main class="wrap mkt"><h2 class="sec-h">Latest analysis on {html.escape(name)}</h2><div class="grid">{cards}</div>'
@@ -465,12 +465,33 @@ for k, m in G.MARKETS.items():
             [{"@type": "CollectionPage", "name": m["seo"], "description": desc, "url": f"{SITE}{url}", "about": {"@type": "Place", "name": Name.replace("The ", "")},
               "hasPart": [{"@type": "BlogPosting", "headline": p_["title"], "url": f"{SITE}/{p_['slug']}.html"} for p_ in mp]},
              crumbs(("Markets", "/markets/index.html"), (Name, url))], body)
-    mkt_tiles += tile(f"markets/{k}.html", m["emoji"], "Market focus", Name, f"{len(mp)} articles · regulators we follow · how we help")
-page_in("markets", "Priority Markets: Malaysia, the UAE, Singapore, Australia", "Banking analysis by market: Malaysia, the UAE, Singapore and Australia, with the regulators we follow and how RegalWeise helps banks in each.",
+    mkt_tiles += tile(f"markets/{k}.html", m["emoji"], "Market focus", Name, f"{len(mp)} article{'' if len(mp) == 1 else 's'} · regulators we follow · how we help")
+page_in("markets", "Insights by Market: Malaysia, UAE, Singapore, Australia, US, EU", "Banking analysis by market: Malaysia, the UAE, Singapore, Australia, the US and the EU, with the regulators we follow and how RegalWeise helps banks in each.",
         "/markets/index.html", f"{SITE}/og/default.png",
         [{"@type": "CollectionPage", "name": "Priority markets", "url": f"{SITE}/markets/index.html"}, crumbs(("Markets", "/markets/index.html"))],
-        '<header class="hero"><div class="eyebrow">Markets</div><h1>Insights by <em>market</em></h1><p>Our analysis for banks and fintechs in four priority markets, alongside our wider coverage of the Middle East, the UK, Europe, the US and Asia.</p></header>'
+        '<header class="hero"><div class="eyebrow">Markets</div><h1>Insights by <em>market</em></h1><p>Our analysis for banks and fintechs in Malaysia, the UAE, Singapore, Australia, the United States and the European Union, alongside our wider coverage of the Middle East, the UK and Asia.</p></header>'
         f'<main class="wrap"><div class="res-grid">{fix(mkt_tiles, "../")}</div></main>')
+
+# 5. one-page consulting overview (replaces the full consulting section while CONSULTING is False)
+if not CONSULTING:
+    svc_tiles = "".join(f'<div class="cs-svc" id="{k}"><span class="cs-ic">{html.escape(CD["services"][k].get("icon", "") or "")}</span><b>{html.escape(CD["services"][k]["title"])}</b>'
+                        f'<span>{html.escape(G.SVC_CTA[k][1])}</span></div>' for k in SVC_SLUG)
+    eng = "".join(f'<div class="cs-eng"><div class="cat">{a}</div><h3>{b}</h3><p>{c}</p></div>' for a, b, c in G.ENGAGEMENTS)
+    mail = f"mailto:{G.CONTACT_EMAIL}?subject=" + quote("Consulting enquiry")
+    body = ('<header class="hero"><div class="eyebrow">RegalWeise Consulting</div><h1>Consulting for <em>banks and financial institutions</em></h1>'
+            f'<p>{html.escape(G.CONSULT_INTRO)}</p></header><main class="wrap cs">'
+            f'<h2 class="sec-h">What we help with</h2><div class="cs-grid">{svc_tiles}</div>'
+            f'<h2 class="sec-h">How we engage</h2><div class="cs-engs">{eng}</div>'
+            f'<h2 class="sec-h">Where we work</h2><p class="cs-p">{html.escape(G.CONSULT_REGIONS)} See our <a href="markets/index.html">insights by market</a>.</p>'
+            f'<section class="cta-box" id="contact"><div class="eyebrow">Contact</div><h3>Tell us about your priority</h3><p>Send a short note on the challenge, the market and the timing. We reply to every enquiry.</p>'
+            f'<div class="cta-btns"><a class="btn" href="{mail}">Email {G.CONTACT_EMAIL}</a><a class="btn ghost" href="{WA}" target="_blank" rel="noopener">WhatsApp</a></div>'
+            f'<p class="cta-more">Not ready to talk yet? Try our <a href="checklists/index.html">free checklists</a> or the <a href="self-check/stablecoin-readiness.html">stablecoin readiness self-check</a>.</p></section></main>')
+    page_in("consult", "Consulting for Banks and Financial Institutions", "RegalWeise helps banks with architecture, payments, risk, compliance, digital assets and agentic AI through expert reviews, advisory sprints and programme support.",
+            "/consulting.html", f"{SITE}/og/default.png",
+            [{"@type": "ProfessionalService", "name": "RegalWeise Consulting", "url": f"{SITE}/consulting.html", "email": G.CONTACT_EMAIL,
+              "areaServed": ["Middle East", "North Africa", "United States", "United Kingdom", "European Union", "Southeast Asia", "Australia", "India"],
+              "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Consulting services", "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": CD["services"][k]["title"]}} for k in SVC_SLUG]}},
+             crumbs(("Consulting", "/consulting.html"))], body)
 
 # blog home: free resources and priority markets
 _res = (f'<section class="wrap res"><div class="eyebrow">Free resources</div><h2 class="sec-h">Checklists and tools for banks</h2><div class="res-grid">{res_tiles}</div>'
