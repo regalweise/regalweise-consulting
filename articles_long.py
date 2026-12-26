@@ -1061,3 +1061,79 @@ LONG["australia-aml-ctf-reforms-explained-what-banks-must-do"] = {"updated": "20
         ("Do Australian banks still need Part A and Part B AML/CTF programs?", "No. Since 31 March 2026 a program no longer has to be split into Part A and Part B. It must instead include a risk assessment covering money laundering, terrorism financing and proliferation financing, AML/CTF policies, and defined roles, including a fit and proper AML/CTF compliance officer."))
  + end("The Bottom Line", "Australia's reformed AML/CTF regime asks banks to prove that their controls work, not just that they exist. With the 31 March 2026 changes in place and tranche 2 sectors now regulated, the priorities are clear accountability, stronger customer and payment data, and an early start on the 2029 reporting changes.")
  + sources(S_AU_SUM, S_AU_REF, S_AU_T2, S_AU_RISK, S_AU_ACT, S_AU_APH, S_AU_WA)}
+
+S_MY_JOINT = ("ABM, AIBIM, ADFIM and PayNet: Joint media statement on the temporary RM10,000 transaction limit (19 December 2026)", "https://www.maybank2u.com.my/iwov-resources/pdf/personal/announcement/2026/joint-pr-temporary-rm10k-transaction-limit-19122026.pdf")
+S_MY_BNM26 = ("Malay Mail (Bernama): Bank Negara says the banking system remains on a sound footing (26 December 2026)", "https://www.malaymail.com/news/malaysia/2026/12/26/your-savings-are-safe-says-bank-negara-as-it-reaffirms-banking-system-on-sound-footing/248508")
+S_MY_SC = ("Malay Mail (Bernama): Securities Commission warning after the cyber threat level was raised (24 December 2026)", "https://www.malaymail.com/news/money/2026/12/24/malaysias-heightened-cyber-threat-alert-prompts-securities-commission-warning-to-investors-market-players/248378")
+S_MY_MBB = ("Malay Mail (Bernama): Maybank2u website unavailable until 8am on 26 December (24 December 2026)", "https://www.malaymail.com/news/money/2026/12/24/maybank2u-website-to-remain-unavailable-until-8am-on-dec-26-as-precaution-amid-cyber-incidents/248308")
+S_MY_CIMB = ("Malay Mail: CIMB cuts default daily transfer limit and limits Clicks web hours (25 December 2026)", "https://www.malaymail.com/news/money/2026/12/25/cimb-cuts-daily-transfer-limit-from-rm5000-to-rm1000-clicks-offline-midnight-to-6am-octo-app-still-available/248464")
+S_MY_BOOST = ("Malay Mail: Boost eWallet resumes in stages after its 15 December suspension (25 December 2026)", "https://www.malaymail.com/news/money/2026/12/25/boost-ewallet-resumes-after-dec-15-security-suspension-duitnow-qr-money-transfers-remain-offline/248468")
+S_MY_STAR = ("The Star: Ceiling per transaction meant to protect customers, say banks (20 December 2026)", "https://www.thestar.com.my/news/nation/2026/12/20/ceiling-per-transaction-meant-to-protect-customers-say-banks")
+S_MY_IN = ("IntelliNews via Yahoo Finance: Malaysia's banks switch off digital services as cyber alerts spread across Asia (24 December 2026)", "https://finance.yahoo.com/technology/ai/articles/malaysias-banks-switch-off-digital-033611433.html")
+S_MY_BT = ("Business Today: Association of Banks allay fears over transaction limits (21 December 2026)", "https://www.businesstoday.com.my/2026/12/21/association-of-banks-allay-fears-over-transaction-limits-say-measures-are-precautionary/")
+S_MY_BNMH = ("Bank Negara Malaysia: latest news, including \"Beware of fake content claiming to be from BNM\" (24 December 2026)", "https://www.bnm.gov.my/")
+S_SG_MAS = ("MAS: Statement on cybersecurity incidents at financial institutions (3 December 2026)", "https://www.mas.gov.sg/news/media-releases/2026/mas-statement-in-response-to-media-queries-regarding-cybersecurity-incidents-at-fis")
+S_SG_ACT = ("MAS and ABS: Taskforce to strengthen cyber and technology resilience against AI-driven threats (28 July 2026)", "https://www.mas.gov.sg/news/media-releases/2026/mas-and-abs-establish-taskforce-to-strengthen-cyber-and-technology-resilience")
+
+LONG["malaysia-cyber-alert-rm10000-transfer-cap-what-banks-should-learn"] = {"updated": "2026-12", "body": lead(
+ "Malaysia's banks have spent the run-up to the new year deliberately slowing down their own digital channels. After the National Security Council raised the national cyber threat level, every bank and payment institution in the country applied a temporary RM10,000 cap on each instant transfer, and several large banks have narrowed online banking hours or cut default limits. "
+ "On 26 December Bank Negara Malaysia (BNM) told the public that the banking system remains on a sound footing and that savings are safe. This post sets out what has happened, how it compares with Singapore's response, and what banks elsewhere should take from it.")
+ + keys("A joint statement dated 19 December by Malaysia's three banking associations and PayNet capped DuitNow Transfer, DuitNow QR and instant transfers over the Shared ATM Network at RM10,000 per transaction, for retail and corporate customers, until further notice.",
+        "The trigger was the National Security Council's decision to raise Malaysia's cyber threat level from Sederhana (moderate) to Waspada (caution). The Securities Commission said the new level took effect on 24 December.",
+        "Individual banks have gone further: CIMB cut its default daily online transfer limit from RM5,000 to RM1,000, and Maybank took its Maybank2u website offline until 8am on 26 December.",
+        "No Malaysian bank or authority has publicly said that a cyberattack caused these outages; the measures are presented as precautions.",
+        "The episode is a live test of a question every bank faces: how far to throttle digital channels during a threat, and how to keep customers served while doing so.")
+ + stats("Malaysia's precautionary measures at a glance",
+         ("RM10k", "cap per instant transfer (RM10,000), all banks"),
+         ("3", "instant channels capped: DuitNow Transfer, DuitNow QR, SAN"),
+         ("RM1,000", "CIMB's new default daily online transfer limit"),
+         ("4 Jan 2027", "end of CIMB and Maybank web maintenance windows"),
+         cap="Sources: joint statement by ABM, AIBIM, ADFIM and PayNet (19 Dec 2026); Malay Mail reports on CIMB and Maybank (24 and 25 Dec 2026).")
+ + h2("What Happened")
+ + p("The chain of events started outside Malaysia. On 3 December the Monetary Authority of Singapore (MAS) said it was following up on cybersecurity incidents at Azalea Investment Management and UOB Kay Hian, in which attackers gained unauthorised access to systems and took customers' personal information. Both firms said customers' assets were safe and no unauthorised transactions had been found. MAS placed Singapore's financial sector on heightened alert.")
+ + p("In Malaysia, the Boost eWallet suspended its service on 15 December for what it called additional security measures. IntelliNews reports that the National Security Council, at a special meeting on 18 December, decided to raise the national cyber threat level. "
+     "On 19 December the Association of Banks in Malaysia (ABM), the Association of Islamic Banking and Financial Institutions Malaysia (AIBIM), the Association of Development Finance Institutions of Malaysia (ADFIM) and Payments Network Malaysia (PayNet) announced the RM10,000 cap with immediate effect.")
+ + timeline("How the alert unfolded",
+            ("3 Dec", "MAS puts Singapore's financial sector on heightened alert"),
+            ("15 Dec", "Boost suspends its eWallet for security measures"),
+            ("19 Dec", "Banks and PayNet cap instant transfers at RM10,000"),
+            ("24 Dec", "Higher threat level in force; SC urges vigilance; Maybank2u site offline"),
+            ("25 Dec", "CIMB cuts default limits; Boost restores some services"),
+            ("26 Dec", "BNM: banking system sound, savings safe", "now"),
+            ("4 Jan 2027", "CIMB and Maybank web maintenance windows due to end", "next"),
+            cap="Sources: MAS (3 Dec 2026); joint statement (19 Dec 2026); Malay Mail and Bernama reports (24 to 26 Dec 2026).")
+ + h2("The RM10,000 Cap and How Banks Are Applying It")
+ + p("The joint statement applies the cap to every bank and financial institution and to all customers, including corporates. It covers the three instant channels most exposed to fast fraud: DuitNow Transfer, DuitNow QR and instant transfers over the Shared ATM Network. "
+     "Customers with larger payments are directed to Interbank GIRO (IBG) or RENTAS, the high-value system. Standing instructions above RM10,000 may also be affected. The associations gave no end date and said the measure will be reviewed as the situation evolves.")
+ + p("Banks have layered their own controls on top. According to Malay Mail, CIMB from 25 December cut the default daily transfer limit on its OCTO app and Clicks website from RM5,000 to RM1,000 for customers who had not set their own limit, capped debit card purchases at RM10,000 a day, and added a 12-hour cooling-off period before any increase in an online limit takes effect. Clicks web is offline from midnight to 6am until 4 January 2027. "
+     "Maybank kept its Maybank2u website offline until 8am on 26 December, leaving the MAE app, self-service machines and branches available, with daily scheduled website maintenance from 10pm to 8am until 4 January. IntelliNews, citing The Star, reports that Public Bank blocked online and mobile banking access from abroad on 23 December.")
+ + p("The cost falls hardest on businesses. IntelliNews reports that small-business groups asked for the cap to be reviewed within 72 hours, and the associations later described it as a precautionary measure focused on customer protection.")
+ + h2("Malaysia and Singapore: Two Responses Compared")
+ + p("Both countries are dealing with the same regional threat picture, but their public responses differ in emphasis. Malaysia has used visible, system-wide limits on customer channels. Singapore has so far relied on supervisory alerts and an industry taskforce built before this episode.")
+ + compare("Two regulatory responses in December 2026", "Malaysia", "Singapore",
+           ("Trigger", "National threat level raised to Waspada", "Data theft at two investment firms"),
+           ("Customer impact", "RM10,000 instant-transfer cap; shorter web hours", "Assets safe; no unauthorised trades found"),
+           ("Regulator message", "BNM: system sound, savings safe", "MAS: sector on heightened alert"),
+           ("Industry action", "Joint statement by ABM, AIBIM, ADFIM and PayNet", "MAS-ABS AI cyber taskforce, formed in 2026"),
+           cap="Sources: joint statement (19 Dec 2026); Malay Mail/Bernama (26 Dec 2026); MAS statements of 3 Dec and 28 Jul 2026.")
+ + p("Singapore's taskforce is worth noting. In July MAS and the Association of Banks in Singapore announced the AI-Driven Cyber and Technology Risk Taskforce, whose members include DBS, OCBC, UOB, SGX and NETS, to share intelligence, trial AI-enabled defensive tools and develop guidance on controls against AI-enabled threats. "
+     "The lesson for other markets is that a standing structure makes it easier to coordinate quickly when an alert comes.")
+ + h2("What This Means for Banks")
+ + p("Throttling a payment channel is a legitimate control, but it is a blunt one. Malaysia's experience shows that the decision to do it should be planned well before a crisis, not improvised during one. Banks in the UAE, Australia, the UK and elsewhere can use this episode to test their own playbooks.")
+ + flow("A playbook for a heightened cyber alert",
+        ("Pre-agree triggers", "Link threat levels to specific channel limits"),
+        ("Throttle, don't stop", "Cap amounts and hours before switching channels off", "key"),
+        ("Keep alternatives open", "Branches, ATMs, apps and high-value rails"),
+        ("Communicate early", "Clear notices to retail and corporate clients"),
+        ("Review and restore", "Set review dates and criteria to lift limits"),
+        cap="RegalWeise view, based on the measures described in the joint statement and bank notices of 19 to 25 December 2026.")
+ + ul("<strong>Pre-agree channel limits.</strong> Decide in advance which limits, cooling-off periods and service windows apply at each threat level, and who can approve them. Industry-wide caps, like PayNet's, work best when payment schemes and banks have rehearsed them.",
+      "<strong>Protect corporate payments.</strong> A per-transaction cap hits payroll, suppliers and treasury flows. Make sure corporate clients can move to high-value rails such as RENTAS quickly, and identify critical standing instructions before limits change.",
+      "<strong>Separate precaution from incident.</strong> Customers and markets react to uncertainty. Clear statements that services are limited as a precaution, as BNM and the Securities Commission have made, help maintain confidence.",
+      "<strong>Watch the fraud side-effects.</strong> BNM warned on 24 December about fake content claiming to be from the central bank. Service disruption creates openings for scammers posing as banks; customer messaging should say how the bank will and will not contact them.",
+      "<strong>Plan the exit.</strong> Limits left in place too long push activity elsewhere and hurt small businesses. Set review criteria and a timetable for restoring normal service.")
+ + faqs(("Why did Malaysian banks limit DuitNow transfers to RM10,000?", "The banking associations and PayNet introduced the temporary cap on 19 December 2026 after the National Security Council raised Malaysia's national cyber threat level from moderate to caution. They describe it as a precaution to protect customers, to be reviewed as the situation evolves."),
+        ("Which payments does the RM10,000 limit cover?", "It covers DuitNow Transfer, DuitNow QR and instant transfers through the Shared ATM Network, for all retail and corporate customers of banks and financial institutions. Larger payments can be made through Interbank GIRO or RENTAS."),
+        ("Has a cyberattack been confirmed at a Malaysian bank?", "As at 26 December 2026, no Malaysian bank or authority had publicly attributed the service limits to a cyberattack on a Malaysian bank. BNM has said the banking system remains on a sound footing and depositors' savings are safe."))
+ + end("The Bottom Line", "Malaysia has chosen to accept short-term inconvenience in exchange for lower risk during a period of heightened threat. Whether or not attacks follow, the episode gives every bank a useful test: know in advance how you would slow your channels, who decides, how customers keep paying, and when normal service returns.")
+ + sources(S_MY_JOINT, S_MY_BNM26, S_MY_SC, S_MY_MBB, S_MY_CIMB, S_MY_BOOST, S_MY_STAR, S_MY_BT, S_MY_BNMH, S_MY_IN, S_SG_MAS, S_SG_ACT)}

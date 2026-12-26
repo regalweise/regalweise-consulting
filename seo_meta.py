@@ -1,6 +1,8 @@
 # Search-engine title tags (<= 60 chars) and meta descriptions (<= 160 chars) per post.
 # The on-page H1 keeps the full article title. Edit freely, then run `python3 build.py`.
 SEO = {
+ "malaysia-cyber-alert-rm10000-transfer-cap-what-banks-should-learn": ("Malaysia Cyber Alert: RM10,000 Transfer Cap Explained",
+  "Why Malaysian banks capped instant transfers at RM10,000, how CIMB and Maybank changed online banking, how Singapore responded, and lessons for banks."),
  "australia-aml-ctf-reforms-explained-what-banks-must-do": ("Australia's AML/CTF Reforms Explained: What Banks Must Do",
   "What Australia's AML/CTF Amendment Act changed for banks on 31 March 2026, the tranche 2 sectors regulated from 1 July 2026, and the 2029 deadlines."),
  "eba-supervisory-reporting-overhaul-53-percent-fewer-data-points": ("EBA Cuts Bank Reporting by 53%: What Changes and When",

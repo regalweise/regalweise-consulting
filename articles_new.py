@@ -2,6 +2,17 @@
 # Each: slug, cat, emoji, date (YYYY-MM), title, lead, sections[(h2, para, [bullets])], end=(heading, text)
 
 NEW = [
+dict(slug="malaysia-cyber-alert-rm10000-transfer-cap-what-banks-should-learn", cat="Risk Management", emoji="🔒", date="2026-12",
+ title="Malaysia's Cyber Alert: What the RM10,000 Transfer Cap Means for Banks",
+ lead="After Malaysia raised its national cyber threat level, all banks capped instant transfers at RM10,000 and several narrowed online banking hours. What happened, how Singapore responded, and what banks elsewhere should learn.",
+ sections=[
+ ("What Happened", "A joint statement by Malaysia's banking associations and PayNet on 19 December 2026 capped instant transfers at RM10,000 per transaction until further notice.", [
+  "Applies to DuitNow Transfer, DuitNow QR and Shared ATM Network transfers",
+  "Covers retail and corporate customers at all banks",
+  "Larger payments can use IBG or RENTAS",
+  "BNM says the banking system remains on a sound footing"])],
+ end=("The Bottom Line", "Plan in advance how to slow digital channels during a threat, who decides, how customers keep paying, and when normal service returns.")),
+
 dict(slug="australia-aml-ctf-reforms-explained-what-banks-must-do", cat="Compliance", emoji="🛡️", date="2026-12",
  title="Australia's AML/CTF Reforms Explained: What Banks Must Do",
  lead="Australia's AML/CTF Amendment Act 2024 has rebuilt how banks run their anti-money-laundering programs and, from 1 July 2026, brought lawyers, accountants, real estate businesses and precious-metal dealers under AUSTRAC regulation. This guide explains what changed, when, and what banks should do next.",
