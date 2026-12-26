@@ -10,10 +10,11 @@ sys.path.insert(0, os.path.dirname(__file__))
 from articles_new import NEW
 from seo_meta import SEO
 from articles_long import LONG  # long-form rewrites keyed by slug
+import growth as G  # calls to action, checklists, market pages, self-check
 
 SITE = "https://regalweiseconsulting.in"
 WA = "https://wa.me/919380237423"
-CONSULTING = False  # Set to True and run build.py to show it again. False hides the consulting section: no nav/footer/CTA links; consulting, services and industries URLs redirect to the blog
+CONSULTING = True  # Set to True and run build.py to show it again. False hides the consulting section: no nav/footer/CTA links; consulting, services and industries URLs redirect to the blog
 MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"]
 FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">'
 
@@ -78,7 +79,7 @@ def nav(active):
         return f'''<nav><a class="logo" href="index.html"><img src="logo-horizontal.svg" alt="RegalWeise"></a>
 <div class="nav-links"><a href="index.html"{a("blog")}>Insights</a><a class="nav-cta" href="{WA}" target="_blank" rel="noopener">💬 Chat with Us</a></div></nav>'''
     return f'''<nav><a class="logo" href="index.html"><img src="logo-horizontal.svg" alt="RegalWeise Consulting"></a>
-<div class="nav-links"><a href="index.html"{a("blog")}>Blog</a><a href="consulting.html">Consulting</a>
+<div class="nav-links"><a href="index.html"{a("blog")}>Blog</a><a href="markets/index.html"{a("markets")}>Markets</a><a href="checklists/index.html"{a("res")}>Resources</a><a href="consulting.html">Consulting</a>
 <a href="consulting.html#contact">Contact</a><a class="nav-cta" href="{WA}" target="_blank" rel="noopener">💬 Talk to Us</a></div></nav>'''
 
 def footer():
@@ -86,7 +87,17 @@ def footer():
         return f'''<footer><div>© {datetime.now().year} RegalWeise. All rights reserved.</div>
 <div class="links"><a href="index.html">Insights</a><a href="feed.xml">RSS</a></div></footer>'''
     return f'''<footer><div>© {datetime.now().year} RegalWeise Consulting. All rights reserved.</div>
-<div class="links"><a href="index.html">Blog</a><a href="consulting.html">Consulting</a><a href="consulting.html#services">Services</a><a href="consulting.html#industries">Industries</a><a href="consulting.html#contact">Contact</a><a href="feed.xml">RSS</a></div></footer>'''
+<div class="links"><a href="index.html">Blog</a><a href="markets/index.html">Markets</a><a href="checklists/index.html">Free checklists</a><a href="self-check/stablecoin-readiness.html">Self-check</a><a href="consulting.html">Consulting</a><a href="consulting.html#services">Services</a><a href="consulting.html#industries">Industries</a><a href="consulting.html#contact">Contact</a><a href="feed.xml">RSS</a></div></footer>'''
+
+def signup():
+    """Monthly briefing sign-up. Posts to G.FORM_ENDPOINT when set; otherwise opens the reader's email app."""
+    return (f'<form class="signup" data-endpoint="{html.escape(G.FORM_ENDPOINT, True)}" data-mail="{G.CONTACT_EMAIL}" onsubmit="return rwSub(this)">'
+            '<p class="signup-h">The RegalWeise Monthly Briefing</p><p class="signup-p">One email a month: our latest analysis of payments, digital assets, risk, compliance and AI for banks. Unsubscribe any time.</p>'
+            '<div class="signup-row"><label class="sr" for="rw-email">Work email</label><input id="rw-email" type="email" name="email" required placeholder="Your work email" autocomplete="email">'
+            '<button type="submit">Subscribe</button></div><p class="signup-note" aria-live="polite"></p></form>'
+            "<script>function rwSub(f){var e=f.email.value,n=f.querySelector('.signup-note'),u=f.dataset.endpoint;"
+            "if(u){fetch(u,{method:'POST',headers:{'Accept':'application/json'},body:new FormData(f)}).then(function(r){n.textContent=r.ok?'Thank you. You are subscribed.':'Sorry, that did not work. Please email '+f.dataset.mail+'.'}).catch(function(){n.textContent='Sorry, that did not work. Please email '+f.dataset.mail+'.'});}"
+            "else{location.href='mailto:'+f.dataset.mail+'?subject='+encodeURIComponent('Subscribe: RegalWeise Monthly Briefing')+'&body='+encodeURIComponent('Please add '+e+' to the RegalWeise Monthly Briefing.');n.textContent='Your email app should open with a pre-filled request. Just press send.';}return false}</script>")
 
 def band():
     if not CONSULTING:
@@ -95,7 +106,7 @@ def band():
 <a class="btn" href="index.html">Browse All Insights</a></div>'''
     return '''<div class="band"><div class="eyebrow">RegalWeise Consulting</div><h2>Need Help Putting This Into <em>Practice</em>?</h2>
 <p>From a focused expert review to an advisory sprint or ongoing programme support, we help banks and financial institutions on architecture, payments, risk, digital assets and agentic AI.</p>
-<a class="btn" href="consulting.html#engagements">See How We Engage</a></div>'''
+<a class="btn" href="consulting.html#engagements">See How We Engage</a>''' + signup() + "</div>"
 
 def card(p, feature=False):
     return f'''<a class="card{" feature" if feature else ""}" data-cat="{html.escape(p["cat"],True)}" href="{p["slug"]}.html">
@@ -239,7 +250,7 @@ def sub_page(kind, key, d, url, seo_title, related_svc, post_slugs, faqs):
     desc = clip(d["sub"])
     hub = ("Services", f"{SITE}/consulting.html#services") if kind == "svc" else ("Industries", f"{SITE}/consulting.html#industries")
     graph = [{"@type": "Service", "name": d["title"], "serviceType": d["title"], "description": strip(d["sub"]).strip(),
-              "provider": {"@id": f"{SITE}/#org"}, "areaServed": ["Middle East", "North Africa", "United States", "United Kingdom", "European Union", "Southeast Asia", "India"], "url": f"{SITE}{url}", "image": img},
+              "provider": {"@id": f"{SITE}/#org"}, "areaServed": ["Middle East", "North Africa", "United States", "United Kingdom", "European Union", "Southeast Asia", "Australia", "India"], "url": f"{SITE}{url}", "image": img},
              ORG,
              {"@type": "BreadcrumbList", "itemListElement": [
                {"@type": "ListItem", "position": 1, "name": "Consulting", "item": f"{SITE}/consulting.html"},
@@ -301,15 +312,7 @@ for k, d in CD["industries"].items():
     rel = [(f"services/{SVC_SLUG[x]}.html", CD["services"][x]["title"]) for x in IND_SVC[k]]
     sub_page("ind", k, d, url, IND_SEO[k], rel, IND_POSTS[k], faqs)
 
-# link each article to its most relevant service page
-for p_ in (posts if CONSULTING else []):
-    k = SVC_OF_POST.get(p_["slug"])
-    if not k: continue
-    f = f"{p_['slug']}.html"; t = open(f, encoding="utf-8").read()
-    box = (f'<div class="wrap" style="max-width:760px"><div class="cta-inline">Related consulting service: '
-           f'<a href="services/{SVC_SLUG[k]}.html">{html.escape(CD["services"][k]["title"])}</a>. '
-           f'See how we help banks put this into practice.</div></div>')
-    open(f, "w", encoding="utf-8").write(t.replace('<section class="related">', box + '<section class="related">', 1))
+# (per-post call-to-action boxes are added in the business-development section below)
 
 # blog home: crawlable links to every service and industry page
 _links = "".join(f'<a href="services/{SVC_SLUG[k]}.html">{html.escape(d["title"])}</a>' for k, d in CD["services"].items())
@@ -331,10 +334,154 @@ nf += sub_nav("/") + '''<header class="hero"><div class="eyebrow">404</div><h1>T
 <p>''' + ('Try the latest insights or our consulting services.' if CONSULTING else 'Try the latest insights below.') + '''</p></header><main class="wrap"><div class="grid">''' + "".join(card(p_).replace('href="', 'href="/') for p_ in posts[:3]) + '''</div></main>''' + band().replace('href="', 'href="/') + footer().replace('href="', 'href="/') + "</body></html>"
 open("404.html", "w", encoding="utf-8").write(nf)
 
+# ---- business development: call-to-action boxes, checklists, market pages, self-check (content in growth.py) ----
+from urllib.parse import quote
+growth_urls = []
+
+def og_img(name, title, label):
+    f = f"og/{name}.png"
+    try:
+        if not os.path.exists(f) or os.environ.get("OG_REBUILD"): draw(f, title, label)
+        return f"{SITE}/{f}"
+    except Exception as e:
+        print("og:", e); return f"{SITE}/og/default.png"
+
+def crumbs(*items):
+    return {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i, "name": n, "item": f"{SITE}{u}"} for i, (n, u) in enumerate(items, 1)]}
+
+def fix(h, pre):  # make root-relative links work from a sub-folder
+    return h.replace('href="', f'href="{pre}').replace(f'href="{pre}http', 'href="http').replace(f'href="{pre}mailto:', 'href="mailto:').replace(f'href="{pre}#', 'href="#').replace('src="', f'src="{pre}')
+
+def page_in(active, title, desc, url, img, graph, body):
+    pre = "../" * url.strip("/").count("/")
+    pg = head(title + " | RegalWeise", desc, url, img, extra=ld({"@context": "https://schema.org", "@graph": [ORG] + graph}))
+    pg = pg.replace('href="favicon.svg"', f'href="{pre}favicon.svg"').replace('href="favicon.png"', f'href="{pre}favicon.png"').replace('href="site.css"', f'href="{pre}site.css"')
+    pg += fix(nav(active), pre) + body + fix(band(), pre) + fix(footer(), pre) + "</body></html>"
+    os.makedirs(os.path.dirname(url.lstrip("/")) or ".", exist_ok=True)
+    open(url.lstrip("/"), "w", encoding="utf-8").write(pg); growth_urls.append(url)
+
+def checklist_for(slug, svc):
+    for k, c in G.CHECKLISTS.items():
+        if slug in c["posts"]: return k
+    for k, c in G.CHECKLISTS.items():
+        if svc in c["svcs"]: return k
+    return None
+
+def cta_box(svc, subject, pre="", checklist=None, headline=None):
+    h, t = G.SVC_CTA.get(svc, G.GENERIC_CTA)
+    h = headline or h
+    more = []
+    if svc and CONSULTING: more.append(f'Related service: <a href="{pre}services/{SVC_SLUG[svc]}.html">{html.escape(CD["services"][svc]["title"])}</a>')
+    if checklist: more.append(f'Free checklist: <a href="{pre}checklists/{checklist}.html">{html.escape(G.CHECKLISTS[checklist]["short"])}</a>')
+    contact = f"{pre}consulting.html#contact" if CONSULTING else f"mailto:{G.CONTACT_EMAIL}"
+    mail = f"mailto:{G.CONTACT_EMAIL}?subject=" + quote("Enquiry: " + subject)
+    return (f'<aside class="cta-box"><div class="eyebrow">Work with RegalWeise</div><h3>{html.escape(h)}</h3><p>{html.escape(t)}</p>'
+            f'<div class="cta-btns"><a class="btn" href="{contact}">Discuss with our team</a><a class="btn ghost" href="{mail}">Email us</a>'
+            f'<a class="btn ghost" href="{WA}" target="_blank" rel="noopener">WhatsApp</a></div>'
+            + (f'<p class="cta-more">{" · ".join(more)}</p>' if more else "") + "</aside>")
+
+# 1. a call-to-action box in every post, after "What this means for banks" (before the FAQs), or at the end
+FAQ_H = '<h2 class="art-h2">Frequently Asked Questions</h2>'
+for p_ in posts:
+    f = f"{p_['slug']}.html"; t = open(f, encoding="utf-8").read()
+    svc = SVC_OF_POST.get(p_["slug"])
+    box = cta_box(svc, p_["title"], checklist=checklist_for(p_["slug"], svc))
+    t = t.replace(FAQ_H, box + FAQ_H, 1) if FAQ_H in t else t.replace("</article>", box + "</article>", 1)
+    open(f, "w", encoding="utf-8").write(t)
+
+def tile(href, icon, label, title, text):
+    return f'<a class="res-tile" href="{href}"><span class="res-ic">{icon}</span><span class="cat">{label}</span><b>{html.escape(title)}</b><span>{html.escape(text)}</span></a>'
+
+# 2. free checklists
+for k, c in G.CHECKLISTS.items():
+    url = f"/checklists/{k}.html"; img = og_img(f"chk-{k}", c["title"], "Free checklist")
+    n = sum(len(i) for _, i in c["groups"])
+    groups = "".join(f'<h2 class="art-h2">{html.escape(g)}</h2><ul class="chk">' + "".join(f'<li><label><input type="checkbox"><span>{html.escape(i)}</span></label></li>' for i in items) + "</ul>" for g, items in c["groups"])
+    reads = "".join(fix(card(BY_SLUG[s_]), "../") for s_ in c["posts"][:3] if s_ in BY_SLUG)
+    body = (f'<header class="art-head"><a class="back" href="index.html">← All checklists</a><div class="eyebrow">Free checklist</div><h1>{html.escape(c["title"])}</h1>'
+            f'<div class="meta">{n} checks · Free to use and share · RegalWeise Consulting</div></header>'
+            f'<article class="art-body"><p class="art-lead">{html.escape(c["intro"])}</p>'
+            f'<div class="chk-tip"><span>Tick each item you can evidence today. Anything left unticked is a gap worth closing.</span><button type="button" class="chk-print" onclick="window.print()">Print or save as PDF</button></div>'
+            f'{groups}<p class="chk-score" aria-live="polite">0 of {n} checks ticked</p>'
+            + cta_box(c["svcs"][0], c["title"], "../", headline="Want a second opinion on your gaps?")
+            + f'</article><section class="related"><h3>Related insights</h3><div class="grid">{reads}</div></section>'
+            "<script>(function(){var b=document.querySelectorAll('.chk input'),s=document.querySelector('.chk-score');function u(){var n=0;b.forEach(function(x){if(x.checked)n++});s.textContent=n+' of '+b.length+' checks ticked'}b.forEach(function(x){x.onchange=u})})();</script>")
+    page_in("res", c["title"], c["intro"][:155].rsplit(" ", 1)[0] + "…" if len(c["intro"]) > 155 else c["intro"], url, img,
+            [{"@type": "WebPage", "name": c["title"], "description": c["intro"], "url": f"{SITE}{url}", "publisher": {"@id": f"{SITE}/#org"}},
+             crumbs(("Resources", "/checklists/index.html"), (c["title"], url))], body)
+
+res_tiles = (tile("self-check/stablecoin-readiness.html", "🧭", "Self-check", G.SELF_CHECK["title"], "Ten questions, an instant score and next steps.")
+             + "".join(tile(f"checklists/{k}.html", "✅", "Free checklist", c["title"], c["intro"].split(". ")[0] + ".") for k, c in G.CHECKLISTS.items()))
+page_in("res", "Free Checklists and Tools for Banks", "Free, printable checklists and a self-check for banks on payments, cyber resilience, ISO 20022, stablecoins and IFRS 9.",
+        "/checklists/index.html", f"{SITE}/og/default.png",
+        [{"@type": "CollectionPage", "name": "Free checklists and tools for banks", "url": f"{SITE}/checklists/index.html"}, crumbs(("Resources", "/checklists/index.html"))],
+        '<header class="hero"><div class="eyebrow">Free resources</div><h1>Checklists and tools <em>for banks</em></h1><p>Practical, printable checklists and a quick self-check, free to use and share with your team.</p></header>'
+        f'<main class="wrap"><div class="res-grid">{fix(res_tiles, "../")}</div></main>')
+
+# 3. stablecoin readiness self-check
+sc = G.SELF_CHECK
+url = f"/self-check/{sc['slug']}.html"
+qs = "".join(f'<fieldset class="sc-q"><legend><i>{i}</i>{html.escape(q)}</legend>' + "".join(
+      f'<label><input type="radio" name="q{i}" value="{v}" required><span>{l}</span></label>' for l, v in (("Yes", 2), ("Partly", 1), ("No", 0))) + "</fieldset>"
+      for i, q in enumerate(sc["questions"], 1))
+bands_js = json.dumps([[a, b, h, t] for a, b, h, t in sc["bands"]])
+body = (f'<header class="art-head"><a class="back" href="../checklists/index.html">← All resources</a><div class="eyebrow">Self-check</div><h1>{html.escape(sc["title"])}</h1>'
+        f'<div class="meta">10 questions · About 2 minutes · Nothing is stored</div></header>'
+        f'<article class="art-body"><p class="art-lead">{html.escape(sc["intro"])}</p><form class="sc" onsubmit="return rwScore(this)">{qs}'
+        '<button class="btn" type="submit">See my score</button></form>'
+        '<div class="sc-result" hidden aria-live="polite"><div class="eyebrow">Your result</div><p class="sc-big"></p><h3 class="sc-band"></h3><p class="sc-text"></p>'
+        f'<div class="cta-btns"><a class="btn sc-mail" href="mailto:{G.CONTACT_EMAIL}">Discuss my results</a><a class="btn ghost sc-wa" href="{WA}" target="_blank" rel="noopener">WhatsApp</a>'
+        f'<a class="btn ghost" href="../checklists/{sc["checklist"]}.html">Get the full checklist</a></div></div>'
+        + cta_box("sv_capital", sc["title"], "../", checklist=sc["checklist"])
+        + "</article><script>var RWB=" + bands_js + ";function rwScore(f){var s=0;for(var i=1;i<=10;i++){s+=+f['q'+i].value}"
+        "var b=RWB.filter(function(x){return s>=x[0]&&s<=x[1]})[0],r=document.querySelector('.sc-result');"
+        "r.querySelector('.sc-big').textContent=s+' / 20';r.querySelector('.sc-band').textContent=b[2];r.querySelector('.sc-text').textContent=b[3];"
+        "var m='Hello RegalWeise, my bank scored '+s+'/20 ('+b[2]+') on your stablecoin readiness self-check. I would like to discuss next steps.';"
+        f"r.querySelector('.sc-mail').href='mailto:{G.CONTACT_EMAIL}?subject='+encodeURIComponent('Stablecoin readiness results')+'&body='+encodeURIComponent(m);"
+        f"r.querySelector('.sc-wa').href='{WA}?text='+encodeURIComponent(m);r.hidden=false;r.scrollIntoView({{behavior:'smooth'}});return false}}</script>")
+page_in("res", sc["seo"], sc["desc"], url, og_img("self-check-" + sc["slug"], sc["title"], "Self-check"),
+        [{"@type": "WebPage", "name": sc["title"], "description": sc["desc"], "url": f"{SITE}{url}", "publisher": {"@id": f"{SITE}/#org"}},
+         crumbs(("Resources", "/checklists/index.html"), (sc["title"], url))], body)
+
+# 4. priority-market pages
+def mentions(p, kws):
+    t = strip(p["body"]) + " " + p["title"]
+    return sum(len(re.findall(r"\b" + re.escape(k) + r"\b", t)) for k in kws)
+mkt_tiles = ""
+for k, m in G.MARKETS.items():
+    url = f"/markets/{k}.html"; name = m["name"]; Name = name[0].upper() + name[1:]
+    mp = [p_ for p_ in posts if mentions(p_, m["keywords"]) >= 2][:9]
+    cards = "".join(fix(card(p_), "../") for p_ in mp)
+    regs = "".join(f"<li>{html.escape(r)}</li>" for r in m["regulators"])
+    svcs = "".join(f'<li><a href="../services/{SVC_SLUG[x]}.html"><b>{html.escape(CD["services"][x]["title"])}</b></a><span>{html.escape(G.SVC_CTA[x][1])}</span></li>' if CONSULTING else
+                   f'<li><b>{html.escape(CD["services"][x]["title"])}</b><span>{html.escape(G.SVC_CTA[x][1])}</span></li>' for x in m["svcs"])
+    desc = f"Analysis for banks and fintechs in {name}: regulation, payments, digital assets, risk and AI, with the regulators we follow and how RegalWeise helps."
+    body = (f'<header class="hero"><div class="eyebrow">Market focus {m["emoji"]}</div><h1>Banking insights for <em>{html.escape(name)}</em></h1><p>{html.escape(m["intro"])}</p></header>'
+            f'<main class="wrap mkt"><h2 class="sec-h">Latest analysis on {html.escape(name)}</h2><div class="grid">{cards}</div>'
+            f'<div class="mkt-cols"><div><h2 class="sec-h">Regulators we follow</h2><ul class="art-list">{regs}</ul></div>'
+            f'<div><h2 class="sec-h">How we help banks in {html.escape(name)}</h2><ul class="mkt-svcs">{svcs}</ul></div></div>'
+            + cta_box(m["svcs"][0], f"{Name} priorities", "../", headline=f"Working on a priority in {name}?") + "</main>")
+    page_in("markets", m["seo"], desc, url, og_img(f"mkt-{k}", f"Banking Insights for {Name}", "Market focus"),
+            [{"@type": "CollectionPage", "name": m["seo"], "description": desc, "url": f"{SITE}{url}", "about": {"@type": "Place", "name": Name.replace("The ", "")},
+              "hasPart": [{"@type": "BlogPosting", "headline": p_["title"], "url": f"{SITE}/{p_['slug']}.html"} for p_ in mp]},
+             crumbs(("Markets", "/markets/index.html"), (Name, url))], body)
+    mkt_tiles += tile(f"markets/{k}.html", m["emoji"], "Market focus", Name, f"{len(mp)} articles · regulators we follow · how we help")
+page_in("markets", "Priority Markets: Malaysia, the UAE, Singapore, Australia", "Banking analysis by market: Malaysia, the UAE, Singapore and Australia, with the regulators we follow and how RegalWeise helps banks in each.",
+        "/markets/index.html", f"{SITE}/og/default.png",
+        [{"@type": "CollectionPage", "name": "Priority markets", "url": f"{SITE}/markets/index.html"}, crumbs(("Markets", "/markets/index.html"))],
+        '<header class="hero"><div class="eyebrow">Markets</div><h1>Insights by <em>market</em></h1><p>Our analysis for banks and fintechs in four priority markets, alongside our wider coverage of the Middle East, the UK, Europe, the US and Asia.</p></header>'
+        f'<main class="wrap"><div class="res-grid">{fix(mkt_tiles, "../")}</div></main>')
+
+# blog home: free resources and priority markets
+_res = (f'<section class="wrap res"><div class="eyebrow">Free resources</div><h2 class="sec-h">Checklists and tools for banks</h2><div class="res-grid">{res_tiles}</div>'
+        f'<div class="eyebrow" style="margin-top:40px">Markets</div><h2 class="sec-h">Insights by market</h2><div class="res-grid">{mkt_tiles}</div></section>')
+_home = open("index.html", encoding="utf-8").read()
+open("index.html", "w", encoding="utf-8").write(_home.replace("</main>", "</main>" + _res, 1))
+
 # ---- sitemap, RSS, robots ----
 today = datetime.now().strftime("%Y-%m-%d")
 lm = lambda p: (p.get("updated") or p["date"]) + ("-01" if len(p.get("updated") or p["date"]) == 7 else "")
-entries = [("/", today, "1.0")] + ([("/consulting.html", today, "0.9")] + [(u, today, "0.8") for u in sub_urls] if CONSULTING else []) + [(f"/{p['slug']}.html", lm(p), "0.7") for p in posts]
+entries = [("/", today, "1.0")] + ([("/consulting.html", today, "0.9")] + [(u, today, "0.8") for u in sub_urls] if CONSULTING else []) + [(u, today, "0.8") for u in growth_urls] + [(f"/{p['slug']}.html", lm(p), "0.7") for p in posts]
 open("sitemap.xml", "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
   "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{d}</lastmod><priority>{pr}</priority></url>\n" for u, d, pr in entries) + "</urlset>\n")
 def rfc(d): y, m = d.split("-")[:2]; return datetime(int(y), int(m), 1).strftime("%a, %d %b %Y 00:00:00 +0530")
