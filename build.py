@@ -455,18 +455,18 @@ for k, m in G.MARKETS.items():
     regs = "".join(f"<li>{html.escape(r)}</li>" for r in m["regulators"])
     svcs = "".join(f'<li><a href="../services/{SVC_SLUG[x]}.html"><b>{html.escape(CD["services"][x]["title"])}</b></a><span>{html.escape(G.SVC_CTA[x][1])}</span></li>' if CONSULTING else
                    f'<li><a href="../consulting.html#{x}"><b>{html.escape(CD["services"][x]["title"])}</b></a><span>{html.escape(G.SVC_CTA[x][1])}</span></li>' for x in m["svcs"])
-    desc = f"Analysis for banks and fintechs in {name}: regulation, payments, digital assets, risk and AI, with the regulators we follow and how RegalWeise helps."
+    desc = f"Banking analysis for {name}: regulation, payments, digital assets, risk and AI, with the regulators we follow and our domain expertise."
     body = (f'<header class="hero"><div class="eyebrow">Market focus {m["emoji"]}</div><h1>Banking insights for <em>{html.escape(name)}</em></h1><p>{html.escape(m["intro"])}</p></header>'
             f'<main class="wrap mkt"><h2 class="sec-h">Latest analysis on {html.escape(name)}</h2><div class="grid">{cards}</div>'
             f'<div class="mkt-cols"><div><h2 class="sec-h">Regulators we follow</h2><ul class="art-list">{regs}</ul></div>'
-            f'<div><h2 class="sec-h">How we help banks in {html.escape(name)}</h2><ul class="mkt-svcs">{svcs}</ul></div></div>'
+            f'<div><h2 class="sec-h">Our expertise for {html.escape(name)}</h2><ul class="mkt-svcs">{svcs}</ul></div></div>'
             + cta_box(m["svcs"][0], f"{Name} priorities", "../", headline=f"Working on a priority in {name}?") + "</main>")
     page_in("markets", m["seo"], desc, url, og_img(f"mkt-{k}", f"Banking Insights for {Name}", "Market focus"),
             [{"@type": "CollectionPage", "name": m["seo"], "description": desc, "url": f"{SITE}{url}", "about": {"@type": "Place", "name": Name.replace("The ", "")},
               "hasPart": [{"@type": "BlogPosting", "headline": p_["title"], "url": f"{SITE}/{p_['slug']}.html"} for p_ in mp]},
              crumbs(("Markets", "/markets/index.html"), (Name, url))], body)
-    mkt_tiles += tile(f"markets/{k}.html", m["emoji"], "Market focus", Name, f"{len(mp)} article{'' if len(mp) == 1 else 's'} · regulators we follow · how we help")
-page_in("markets", "Insights by Market: Malaysia, UAE, Singapore, Australia, US, EU", "Banking analysis by market: Malaysia, the UAE, Singapore, Australia, the US and the EU, with the regulators we follow and how RegalWeise helps banks in each.",
+    mkt_tiles += tile(f"markets/{k}.html", m["emoji"], "Market focus", Name, f"{len(mp)} article{'' if len(mp) == 1 else 's'} · regulators we follow · our expertise")
+page_in("markets", "Insights by Market: Malaysia, UAE, Singapore, Australia, US, EU", "Banking analysis by market: Malaysia, the UAE, Singapore, Australia, the US and the EU, with the regulators we follow and our expertise in each.",
         "/markets/index.html", f"{SITE}/og/default.png",
         [{"@type": "CollectionPage", "name": "Priority markets", "url": f"{SITE}/markets/index.html"}, crumbs(("Markets", "/markets/index.html"))],
         '<header class="hero"><div class="eyebrow">Markets</div><h1>Insights by <em>market</em></h1><p>Our analysis for banks and fintechs in Malaysia, the UAE, Singapore, Australia, the United States and the European Union, alongside our wider coverage of the Middle East, the UK and Asia.</p></header>'
@@ -478,15 +478,17 @@ if not CONSULTING:
                         f'<span>{html.escape(G.SVC_CTA[k][1])}</span></div>' for k in SVC_SLUG)
     eng = "".join(f'<div class="cs-eng"><div class="cat">{a}</div><h3>{b}</h3><p>{c}</p></div>' for a, b, c in G.ENGAGEMENTS)
     mail = f"mailto:{G.CONTACT_EMAIL}?subject=" + quote("Consulting enquiry")
-    body = ('<header class="hero"><div class="eyebrow">RegalWeise Consulting</div><h1>Consulting for <em>banks and financial institutions</em></h1>'
+    who = "".join(f'<div class="cs-eng"><h3>{html.escape(a)}</h3><p>{html.escape(b)}</p></div>' for a, b in G.CONSULT_FOR)
+    body = (f'<header class="hero"><div class="eyebrow">RegalWeise Consulting</div><h1>{G.CONSULT_HERO[0]} <em>{G.CONSULT_HERO[1]}</em></h1>'
             f'<p>{html.escape(G.CONSULT_INTRO)}</p></header><main class="wrap cs">'
-            f'<h2 class="sec-h">What we help with</h2><div class="cs-grid">{svc_tiles}</div>'
-            f'<h2 class="sec-h">How we engage</h2><div class="cs-engs">{eng}</div>'
-            f'<h2 class="sec-h">Where we work</h2><p class="cs-p">{html.escape(G.CONSULT_REGIONS)} See our <a href="markets/index.html">insights by market</a>.</p>'
-            f'<section class="cta-box" id="contact"><div class="eyebrow">Contact</div><h3>Tell us about your priority</h3><p>Send a short note on the challenge, the market and the timing. We reply to every enquiry.</p>'
+            f'<h2 class="sec-h">Who we work with</h2><div class="cs-who">{who}</div>'
+            f'<h2 class="sec-h">Our capabilities</h2><div class="cs-grid">{svc_tiles}</div>'
+            f'<h2 class="sec-h">How we work with you</h2><div class="cs-engs">{eng}</div>'
+            f'<h2 class="sec-h">Markets we cover</h2><p class="cs-p">{html.escape(G.CONSULT_REGIONS)} See our <a href="markets/index.html">insights by market</a>.</p>'
+            f'<section class="cta-box" id="contact"><div class="eyebrow">Contact</div><h3>Tell us about your opportunity</h3><p>Send a short note on the client, the solution and the timing. We reply to every enquiry.</p>'
             f'<div class="cta-btns"><a class="btn" href="{mail}">Email {G.CONTACT_EMAIL}</a><a class="btn ghost" href="{WA}" target="_blank" rel="noopener">WhatsApp</a></div>'
             f'<p class="cta-more">Not ready to talk yet? Try our <a href="checklists/index.html">free checklists</a> or the <a href="self-check/stablecoin-readiness.html">stablecoin readiness self-check</a>.</p></section></main>')
-    page_in("consult", "Consulting for Banks and Financial Institutions", "RegalWeise helps banks with architecture, payments, risk, compliance, digital assets and agentic AI through expert reviews, advisory sprints and programme support.",
+    page_in("consult", "Banking Domain Expertise for Technology Firms", "Banking domain expertise for CEOs, CTOs, BFSI practice heads and IT companies: payments, core banking, risk, compliance, digital assets and agentic AI.",
             "/consulting.html", f"{SITE}/og/default.png",
             [{"@type": "ProfessionalService", "name": "RegalWeise Consulting", "url": f"{SITE}/consulting.html", "email": G.CONTACT_EMAIL,
               "areaServed": ["Middle East", "North Africa", "United States", "United Kingdom", "European Union", "Southeast Asia", "Australia", "India"],

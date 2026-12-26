@@ -185,3 +185,4 @@ footer .links{flex-wrap:wrap;row-gap:10px}@media(max-width:760px){footer{flex-di
 .cs-p{color:var(--text-mid);line-height:1.8;max-width:820px}.cs-p a{color:var(--gold);text-decoration:underline}
 #contact{scroll-margin-top:90px}
 @media(max-width:760px){.cs-engs{grid-template-columns:1fr}.cta-box .btn{word-break:break-all}}
+.cs-who{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:50px}.cs-who .cs-eng h3{font-size:1.3rem}@media(max-width:1000px){.cs-who{grid-template-columns:1fr 1fr}}@media(max-width:560px){.cs-who{grid-template-columns:1fr}}

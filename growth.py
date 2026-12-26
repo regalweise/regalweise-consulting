@@ -10,19 +10,19 @@ FORM_ENDPOINT = ""
 # One call to action per consulting service: (headline, one-line offer). Used in the box after
 # "What this means for banks" in every post, chosen by the post's service in build.SVC_POSTS.
 SVC_CTA = {
- "sv_bian": ("Planning a core or architecture change?", "We help banks shape BIAN-aligned target architectures, API strategies and modernisation roadmaps that can actually be delivered."),
- "sv_pay": ("Reviewing your payment rails or channel controls?", "We help banks with ISO 20022, real-time and cross-border payments, and the operational controls around them."),
- "sv_data": ("Facing new reporting or data demands?", "We help banks build the data governance, lineage and reporting foundations that regulators and boards now expect."),
- "sv_credit": ("Strengthening credit risk or IFRS 9?", "We help banks review models, staging, overlays and audit evidence for IFRS 9 and Basel credit risk."),
- "sv_market": ("Rethinking market risk or treasury?", "We help banks and treasuries with market risk frameworks, valuation and the treasury impact of digital money."),
- "sv_alm": ("Working on liquidity, FTP or IRRBB?", "We help banks with ALM frameworks, IRRBB measurement, funds transfer pricing and balance-sheet strategy."),
- "sv_finance": ("Modernising finance operations?", "We help finance teams streamline close, reporting and controls, including the right use of AI and automation."),
- "sv_auto": ("Scaling automation or AI agents?", "We help banks move automation and AI agents from pilots into governed, measurable production."),
- "sv_capital": ("Exploring tokenisation or digital assets?", "We help banks assess stablecoins, tokenised deposits, tokenised securities and custody, from strategy to operating model."),
- "sv_kyc": ("Reviewing AML, KYC or onboarding?", "We help banks strengthen financial crime controls, customer due diligence and onboarding journeys under new rules."),
- "sv_ai": ("Putting agentic AI to work?", "We help banks choose agentic AI use cases, set guardrails and build the operating model to run them safely."),
+ "sv_bian": ("Delivering core banking or architecture programmes?", "BIAN-aligned target architectures, API strategies and modernisation roadmaps for your bids and client programmes."),
+ "sv_pay": ("Building payments solutions for banks?", "ISO 20022, real-time and cross-border payments expertise, from solution design to the operational controls banks expect."),
+ "sv_data": ("Taking on bank data or reporting work?", "Data governance, lineage and regulatory reporting expertise that strengthens your proposals and delivery."),
+ "sv_credit": ("Working on credit risk or IFRS 9 solutions?", "Credit risk and IFRS 9 domain expertise: models, staging, overlays and audit evidence, built into your solution."),
+ "sv_market": ("Serving bank treasuries or trading desks?", "Market risk, valuation and treasury expertise, including the impact of digital money on treasury operations."),
+ "sv_alm": ("Building ALM, liquidity or IRRBB solutions?", "ALM, IRRBB, liquidity and funds transfer pricing expertise to shape products, bids and implementations."),
+ "sv_finance": ("Delivering finance transformation for banks?", "Expertise in bank close, reporting and controls, and in the right use of AI and automation in finance."),
+ "sv_auto": ("Scaling automation or AI agents for bank clients?", "Domain expertise to move automation and AI agents from pilots into governed, measurable production at banks."),
+ "sv_capital": ("Building for tokenisation or digital assets?", "Stablecoin, tokenised deposit, tokenised securities and custody expertise, from market strategy to operating model."),
+ "sv_kyc": ("Building AML, KYC or onboarding solutions?", "Financial crime, customer due diligence and onboarding expertise aligned to the latest rules in each market."),
+ "sv_ai": ("Bringing agentic AI to banking clients?", "Banking use cases, guardrails and operating models that make agentic AI solutions credible to bank buyers."),
 }
-GENERIC_CTA = ("Turning this into action?", "We help banks and financial institutions put regulatory and technology change into practice.")
+GENERIC_CTA = ("Taking this to your banking clients?", "Specialist banking domain expertise for technology firms: solution design, bid support and delivery advisory.")
 
 # Free, ungated checklists (printable pages under /checklists/). Advice only: no dated facts or figures.
 CHECKLISTS = {
@@ -158,14 +158,21 @@ MARKETS.update({
 })
 
 # One-page consulting overview (consulting.html while the full consulting section is hidden)
-CONSULT_INTRO = ("RegalWeise is a specialist advisory firm for banking and financial services. We help banks, fintechs and financial institutions "
-                 "turn regulatory and technology change into practical plans, from a focused review to hands-on programme support.")
-ENGAGEMENTS = [
- ("1 to 2 weeks", "Expert Review", "An independent assessment of an architecture, ISO 20022 readiness, IFRS 9 models, KYC processes or an AI use case, with clear findings and a prioritised roadmap."),
- ("2 to 6 weeks", "Advisory Sprint", "Focused design or strategy work on one question, such as a target architecture, a stablecoin or tokenisation position, a vendor selection or a regulatory response."),
- ("Flexible, ongoing", "Programme Support", "Subject-matter expertise alongside your team on a live programme: design authority, quality assurance, requirements and vendor oversight."),
+CONSULT_HERO = ("Banking domain expertise", "for technology leaders")
+CONSULT_INTRO = ("RegalWeise gives technology firms the banking domain depth to win and deliver financial services work: "
+                 "payments, core banking architecture, risk, compliance, digital assets and agentic AI.")
+CONSULT_FOR = [
+ ("CEOs and founders", "Sharpen your banking proposition, choose the right markets and products, and speak credibly to bank buyers."),
+ ("CTOs and product leaders", "Shape banking products and architectures around BIAN, ISO 20022 and the latest regulation."),
+ ("BFSI practice heads", "Strengthen bids, solution design and delivery quality, and build domain capability in your teams."),
+ ("IT services and product companies", "Add specialist banking expertise when you need it, without building it all in-house."),
 ]
-CONSULT_REGIONS = ("We work with institutions across the Middle East and North Africa, Southeast Asia, Australia, the United Kingdom, the European Union and the United States, "
+ENGAGEMENTS = [
+ ("Per opportunity", "Solution and Bid Support", "Domain input for RFP responses, solution designs, demos and client workshops, so your proposal answers the questions banks actually ask."),
+ ("Short, focused", "Domain Advisory Sprint", "Focused work on one question: a product roadmap, a market entry, a regulatory change or a target architecture for a client."),
+ ("Flexible, ongoing", "Practice and Delivery Support", "Subject-matter expertise alongside your teams on live programmes: design authority, quality assurance, requirements and team enablement."),
+]
+CONSULT_REGIONS = ("Our expertise covers banking markets across the Middle East and North Africa, Southeast Asia, Australia, the United Kingdom, the European Union and the United States, "
                    "with a particular focus on Malaysia, the UAE, Singapore and Australia.")
 
 # Stablecoin readiness self-check: 10 questions, scored Yes = 2, Partly = 1, No = 0.
