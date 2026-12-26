@@ -35,6 +35,20 @@ def flow(title, *steps, cap=""):  # steps: (heading, text) or (heading, text, "k
 STYLES = {"briefing": "Executive briefing", "data": "Data story", "trend": "Trend report",
           "explainer": "Explainer", "spotlight": "Market spotlight", "tracker": "Regulatory tracker"}
 
+# Style for each post (used when a LONG entry has no "style"; also covers the older posts in articles_existing.json).
+POST_STYLE = {
+ "stablecoins-banks-position": "briefing", "stablecoin-regulation-compared": "tracker", "tokenized-deposits-vs-stablecoins": "explainer",
+ "cbdc-india-digital-rupee": "spotlight", "tokenized-real-world-assets": "trend", "digital-asset-custody-institutions": "explainer",
+ "aml-digital-assets-travel-rule": "briefing", "dlt-capital-markets-production": "trend", "servicenow-agentic-ai-enterprise": "briefing",
+ "servicenow-ai-agents-banking-use-cases": "trend", "bank-of-england-systemic-stablecoin-rules": "tracker",
+ "banque-de-france-euroclear-tokenised-commercial-paper": "data", "irrbb-explained-eve-nii-outlier-tests": "explainer",
+ "emirates-nbd-agentic-commerce-ai-shopping-agents": "spotlight", "fatf-us-mutual-evaluation-2026-what-banks-should-do": "data",
+ "project-nexus-explained-instant-cross-border-payments": "spotlight", "stripe-bridge-national-trust-bank-occ-approval": "data",
+ "eba-supervisory-reporting-overhaul-53-percent-fewer-data-points": "tracker",
+ "bian-first-architecture": "trend", "iso-20022-deadline": "tracker", "agentic-ai-banking-scale": "briefing",
+ "ifrs9-audit-readiness": "explainer", "next-gen-kyc-ai-onboarding": "trend",
+}
+
 def exhibit(n, headline, inner, source="", notes=""):  # numbered exhibit with a takeaway headline and source line; inner = any infographic or HTML
     return (f'<figure class="ex"><p class="ex-n">Exhibit {n}</p><p class="ex-h">{headline}</p>{inner}'
             + (f'<p class="ex-notes">Notes: {notes}</p>' if notes else "") + (f'<p class="ex-src">Source: {source}</p>' if source else "") + "</figure>")

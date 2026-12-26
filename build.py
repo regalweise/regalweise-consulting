@@ -9,7 +9,7 @@ from datetime import datetime
 sys.path.insert(0, os.path.dirname(__file__))
 from articles_new import NEW
 from seo_meta import SEO
-from articles_long import LONG, STYLES  # long-form rewrites keyed by slug; article styles
+from articles_long import LONG, STYLES, POST_STYLE  # long-form rewrites keyed by slug; article styles
 import growth as G  # calls to action, checklists, market pages, self-check
 
 SITE = "https://regalweiseconsulting.in"
@@ -145,6 +145,50 @@ home += nav("blog") + f'''<header class="hero"><div class="eyebrow">The RegalWei
 </body></html>'''
 open("index.html", "w", encoding="utf-8").write(home)
 
+# ---- presentation transforms: reuse each article's own text, add no new facts ----
+SKIP_H = ("Frequently Asked Questions", "Sources")
+def present(b, st):
+    # 1. pull quote: first sentence of the article's own conclusion, placed before "What this means" or the last main section
+    if 'class="pq"' not in b:
+        m = re.search(r'<div class="art-conclusion">\s*<h4>.*?</h4>\s*<p>(.*?)</p>', b, re.S)
+        if m:
+            first = re.split(r'(?<=[.!?])\s+', strip(m.group(1)).strip())[0]
+            if 40 <= len(first) <= 220:
+                q = f'<blockquote class="pq"><p>{html.escape(first)}</p><cite>RegalWeise</cite></blockquote>'
+                hs = [h for h in re.finditer(r'<h2 class="art-h2[^"]*">(.*?)</h2>', b) if strip(h.group(1)).strip() not in SKIP_H]
+                tgt = next((h for h in hs if "what this means" in strip(h.group(1)).lower()), hs[-1] if len(hs) > 1 else None)
+                if tgt: b = b[:tgt.start()] + q + b[tgt.start():]
+    # 2. action list: bold-led bullets in the "What this means" section (or the last main section)
+    hs = [h for h in re.finditer(r'<h2 class="art-h2[^"]*">(.*?)</h2>', b)]
+    main = [h for h in hs if strip(h.group(1)).strip() not in SKIP_H]
+    sec = next((h for h in main if "what this means" in strip(h.group(1)).lower()), main[-1] if main else None)
+    if sec and 'class="ac"' not in b:
+        nxt = next((h.start() for h in hs if h.start() > sec.start()), len(b))
+        part = b[sec.end():nxt]
+        um = re.search(r'<ul class="art-list">(.*?)</ul>', part, re.S)
+        if um:
+            items = re.findall(r'<li>\s*<strong>(.*?)</strong>\s*(.*?)</li>', um.group(1), re.S)
+            if items and len(items) == um.group(1).count("<li>"):
+                ac = '<div class="ac"><p class="ac-t">Priorities</p>' + "".join(f'<div class="ai"><b>{h.strip().rstrip(".:")}</b><span>{t.strip()}</span></div>' for h, t in items) + "</div>"
+                part = part[:um.start()] + ac + part[um.end():]
+                b = b[:sec.end()] + part + b[nxt:]
+    # 3. trend reports: numbered main sections
+    if st == "trend":
+        n = [0]
+        def num(m):
+            txt = m.group(2)
+            if strip(txt).strip() in SKIP_H or "h2n" in m.group(1): return m.group(0)
+            n[0] += 1; txt = re.sub(r"^\s*\d+\.\s*", "", txt)
+            return f'<h2 class="{m.group(1)} h2n"><span class="nn">{n[0]:02d}</span>{txt}</h2>'
+        b = re.sub(r'<h2 class="(art-h2[^"]*)">(.*?)</h2>', num, b)
+    # 4. data stories: number the exhibits
+    if st == "data":
+        n = [0]
+        def ex(m):
+            n[0] += 1; return m.group(0) + f'<p class="ex-n">Exhibit {n[0]}</p>'
+        b = re.sub(r'<figure class="ig"[^>]*>', ex, b)
+    return b
+
 # ---- article pages (site root) ----
 for p in posts:
     rel = [r for r in posts if r is not p and r["cat"] == p["cat"]][:3]
@@ -166,8 +210,8 @@ for p in posts:
     page = head(p["seo_title"] + " | RegalWeise", p["desc"], url, img, "article",
                 extra=f'<meta property="article:published_time" content="{p["date"]}"><meta property="article:section" content="{html.escape(p["cat"],True)}">' + ld(art))
     upd = f' · Updated {pretty(p["updated"])}' if p.get("updated") else ""
-    st = p.get("style"); fmt = f'<span class="fmt">{STYLES[st]}</span>' if st in STYLES else ""
-    body = p["body"]
+    st = p.get("style") or POST_STYLE.get(p["slug"]); fmt = f'<span class="fmt">{STYLES[st]}</span>' if st in STYLES else ""
+    body = present(p["body"], st)
     if st in ("trend", "explainer", "tracker", "data"):
         heads = []
         def _id(m):
