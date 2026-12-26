@@ -9,7 +9,7 @@ from datetime import datetime
 sys.path.insert(0, os.path.dirname(__file__))
 from articles_new import NEW
 from seo_meta import SEO
-from articles_long import LONG  # long-form rewrites keyed by slug
+from articles_long import LONG, STYLES  # long-form rewrites keyed by slug; article styles
 import growth as G  # calls to action, checklists, market pages, self-check
 
 SITE = "https://regalweiseconsulting.in"
@@ -48,7 +48,7 @@ for n in NEW:
     if n.get("body"): b = n["body"]  # optional full HTML body for long-form posts
     if n["slug"] in LONG: b = LONG[n["slug"]]["body"]; n = dict(n, updated=LONG[n["slug"]]["updated"])
     posts.append(dict(slug=n["slug"], cat=n["cat"], emoji=n["emoji"], date=n["date"], title=n["title"], body=b,
-                      updated=n.get("updated")))
+                      updated=n.get("updated"), style=LONG.get(n["slug"], {}).get("style")))
 posts.sort(key=lambda p: p["date"], reverse=True)
 if not CONSULTING:  # hide in-article paragraphs that link to consulting service pages (kept in the source)
     for p in posts: p["body"] = re.sub(r'<p class="art-p">(?:(?!</p>).)*href="services/(?:(?!</p>).)*</p>', "", p["body"], flags=re.S)
@@ -166,11 +166,24 @@ for p in posts:
     page = head(p["seo_title"] + " | RegalWeise", p["desc"], url, img, "article",
                 extra=f'<meta property="article:published_time" content="{p["date"]}"><meta property="article:section" content="{html.escape(p["cat"],True)}">' + ld(art))
     upd = f' · Updated {pretty(p["updated"])}' if p.get("updated") else ""
-    page += nav("blog") + f'''<header class="art-head"><a class="back" href="index.html">← All Insights</a><div class="eyebrow">{p["cat"]}</div>
+    st = p.get("style"); fmt = f'<span class="fmt">{STYLES[st]}</span>' if st in STYLES else ""
+    body = p["body"]
+    if st in ("trend", "explainer", "tracker", "data"):
+        heads = []
+        def _id(m):
+            txt = strip(m.group(2)).strip()
+            if txt in ("Frequently Asked Questions", "Sources"): return m.group(0)
+            hid = "s-" + re.sub(r"[^a-z0-9]+", "-", txt.lower()).strip("-")[:50]; heads.append((hid, txt))
+            return f'<h2 class="{m.group(1)}" id="{hid}">{m.group(2)}</h2>'
+        body = re.sub(r'<h2 class="(art-h2[^"]*)">(.*?)</h2>', _id, body)
+        if len(heads) >= 3:
+            toc = '<details class="toc" open><summary>Contents</summary><ol>' + "".join(f'<li><a href="#{a}">{html.escape(b)}</a></li>' for a, b in heads) + "</ol></details>"
+            body = body.replace('<div class="art-divider"></div>', '<div class="art-divider"></div>' + toc, 1)
+    page += nav("blog") + f'''<div class="progress" aria-hidden="true"></div><header class="art-head{" st-" + st if st else ""}"><a class="back" href="index.html">← All Insights</a><div class="eyebrow">{p["cat"]}{fmt}</div>
 <h1>{p["title"]}</h1><div class="meta">{p["mins"]} min read · {pretty(p["date"])}{upd} · RegalWeise Consulting</div></header>
-<article class="art-body">{p["body"]}</article>
+<article class="art-body{" st-" + st if st else ""}">{body}</article>
 <section class="related"><h3>Keep Reading</h3><div class="grid">{"".join(card(r) for r in rel)}</div></section>
-{band()}{footer()}</body></html>'''
+{band()}{footer()}<script>(function(){{var b=document.querySelector('.progress');addEventListener('scroll',function(){{var h=document.documentElement;b.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'}},{{passive:true}})}})();</script></body></html>'''
     open(f"{p['slug']}.html", "w", encoding="utf-8").write(page)
 
 # ---- service and industry landing pages (content lives in consulting.html's SERVICES / INDUSTRIES) ----

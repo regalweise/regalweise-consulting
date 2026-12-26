@@ -28,6 +28,47 @@ def flow(title, *steps, cap=""):  # steps: (heading, text) or (heading, text, "k
     parts = [f'<div class="ig-step {(st[2] if len(st) > 2 else "")}"><i>{i}</i><b>{st[0]}</b><span>{st[1]}</span></div>' for i, st in enumerate(steps, 1)]
     return _ig(title, '<div class="ig-flow">' + '<div class="ig-arrow" aria-hidden="true">→</div>'.join(parts) + "</div>", cap)
 
+
+# ---- Presentation library (December 2026): more ways to present an article so each post looks different ----
+# Article styles: set LONG[slug]["style"] to one of STYLES. build.py adds a format label, a style-specific hero accent,
+# numbered sections or a contents menu where the style calls for it.
+STYLES = {"briefing": "Executive briefing", "data": "Data story", "trend": "Trend report",
+          "explainer": "Explainer", "spotlight": "Market spotlight", "tracker": "Regulatory tracker"}
+
+def exhibit(n, headline, inner, source="", notes=""):  # numbered exhibit with a takeaway headline and source line; inner = any infographic or HTML
+    return (f'<figure class="ex"><p class="ex-n">Exhibit {n}</p><p class="ex-h">{headline}</p>{inner}'
+            + (f'<p class="ex-notes">Notes: {notes}</p>' if notes else "") + (f'<p class="ex-src">Source: {source}</p>' if source else "") + "</figure>")
+def bars(title, *rows, cap="", unit=""):  # horizontal bar chart: rows (label, value[, shown text]) ; values are numbers from a source
+    mx = max(r[1] for r in rows) or 1
+    inner = '<div class="ig-bars">' + "".join(f'<div class="bar"><span class="bl">{r[0]}</span><span class="bt"><i style="width:{max(2, round(r[1] / mx * 100))}%"></i></span><b>{r[2] if len(r) > 2 else f"{r[1]}{unit}"}</b></div>' for r in rows) + "</div>"
+    return _ig(title, inner, cap)
+def matrix(title, x_axis, y_axis, tl, tr, bl, br, cap=""):  # 2x2: axes (low, high); quadrants (heading, text) top-left, top-right, bottom-left, bottom-right
+    q = lambda c, cls: f'<div class="mq {cls}"><b>{c[0]}</b><span>{c[1]}</span></div>'
+    inner = (f'<div class="ig-mx"><div class="my"><span>{y_axis[1]}</span><span>{y_axis[0]}</span></div><div class="mg">{q(tl, "q-tl")}{q(tr, "q-tr")}{q(bl, "q-bl")}{q(br, "q-br")}</div>'
+             f'<div class="mx"><span>{x_axis[0]}</span><span>{x_axis[1]}</span></div></div>')
+    return _ig(title, inner, cap)
+def scale(title, *stages, current=None, cap=""):  # maturity scale / stage model: stages (name, text); current = 1-based stage to highlight
+    inner = '<ol class="ig-scale">' + "".join(f'<li class="{"on" if current == i else ""}"><b>{s[0]}</b><span>{s[1]}</span></li>' for i, s in enumerate(stages, 1)) + "</ol>"
+    return _ig(title, inner, cap)
+def regions(title, *cards, cap=""):  # region / country cards: (flag, name, headline metric or status, note)
+    inner = '<div class="ig-reg">' + "".join(f'<div class="rc"><span class="rf">{c[0]}</span><b>{c[1]}</b><strong>{c[2]}</strong><span>{c[3]}</span></div>' for c in cards) + "</div>"
+    return _ig(title, inner, cap)
+def tracker(title, *rows, cap=""):  # status tracker: (date, item, status) ; status one of proposed, consultation, final, in force, pending
+    inner = '<div class="ig-trk">' + "".join(f'<div class="trow"><span class="td">{r[0]}</span><span class="ti">{r[1]}</span><span class="pill p-{r[2].replace(" ", "-")}">{r[2]}</span></div>' for r in rows) + "</div>"
+    return _ig(title, inner, cap)
+def quote(text, who=""):  # pull quote: a short line from the article or an attributed public statement (verbatim, sourced)
+    return f'<blockquote class="pq"><p>{text}</p>' + (f'<cite>{who}</cite>' if who else "") + "</blockquote>"
+def callout(label, title, text, open_=False):  # expandable aside, e.g. "Case in point", "Behind the numbers", "Regional angle"
+    return f'<details class="co"{" open" if open_ else ""}><summary><span>{label}</span>{title}</summary><div>{text}</div></details>'
+def define(term, meaning):  # glossary / definition box
+    return f'<div class="df"><b>{term}</b><span>{meaning}</span></div>'
+def actions(title, *items):  # action list for banks: (verb heading, one sentence); for "What this means for banks" sections
+    return f'<div class="ac"><p class="ac-t">{title}</p>' + "".join(f'<div class="ai"><b>{a}</b><span>{b}</span></div>' for a, b in items) + "</div>"
+def h2n(n, text):  # numbered section heading, e.g. for "three shifts" structures
+    return f'<h2 class="art-h2 h2n"><span class="nn">{n:02d}</span>{text}</h2>'
+def brief(label, *items):  # "In brief" / "At a glance" box as an alternative to keys(); label e.g. "At a glance"
+    return f'<div class="art-keys brief"><h3>{label}</h3><ul>' + "".join(f"<li>{x}</li>" for x in items) + "</ul></div>"
+
 S_OCC = ("OCC Bulletin 2026-3: GENIUS Act regulations", "https://occ.gov/news-issuances/bulletins/2026/bulletin-2026-3.html")
 S_HKMA = ("HKMA: Granting of stablecoin issuer licences (10 April 2026)", "https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/04/20260410-4/")
 S_MICA = ("EUR-Lex: Regulation (EU) 2023/1114 on markets in crypto-assets (MiCA)", "https://eur-lex.europa.eu/eli/reg/2023/1114/oj")
@@ -969,7 +1010,7 @@ S_AU_ACT = ("Federal Register of Legislation: AML/CTF Amendment Act 2024 (No. 11
 S_AU_APH = ("Parliament of Australia: AML/CTF Amendment Bill 2024", "https://www.aph.gov.au/Parliamentary_Business/Bills_Legislation/Bills_Search_Results/Result?bId=r7243")
 S_AU_WA = ("Small Business Development Corporation (WA): New AML/CTF reforms explained", "https://www.smallbusiness.wa.gov.au/blog/anti-money-laundering-and-counter-terrorism-new-reforms-explained")
 
-LONG["australia-aml-ctf-reforms-explained-what-banks-must-do"] = {"updated": "2026-12", "body": lead(
+LONG["australia-aml-ctf-reforms-explained-what-banks-must-do"] = {"updated": "2026-12", "style": "explainer", "body": lead(
  "Australia has rebuilt its anti-money-laundering and counter-terrorism financing (AML/CTF) regime. The Anti-Money Laundering and Counter-Terrorism Financing Amendment Act 2024 changes how every reporting entity, including banks, designs its AML/CTF program and checks its customers, "
  "and from 1 July 2026 it brought lawyers, accountants, real estate businesses and dealers in precious metals and stones into AUSTRAC's regulation. "
  "This guide explains what changed, when each part applies, and what banks in Australia and their overseas partners should do about it.")
@@ -1020,6 +1061,7 @@ LONG["australia-aml-ctf-reforms-explained-what-banks-must-do"] = {"updated": "20
      "Foreign branches and subsidiaries may use controls that suit local conditions, provided they achieve the outcomes the Act requires, and must comply with Australian obligations overseas unless local law prevents it.")
  + p("<strong>The travel rule.</strong> A broader travel rule now applies to domestic and international value transfer services, including financial institutions, remittance providers and virtual asset service providers. The institution must collect, verify and pass on information about the transfer as it moves along the payment chain.")
  + h2("Tranche 2: The New Sectors Since 1 July 2026")
+ + define("Tranche 2", "The businesses brought under AUSTRAC regulation from 1 July 2026: lawyers and conveyancers, real estate businesses including property developers, accountants and trust and company service providers, and dealers in precious metals, stones and products.")
  + p("From 1 July 2026, AML/CTF obligations apply to businesses that provide certain services in four broad groups, as set out in AUSTRAC's tranche 2 factsheet:")
  + ul("Lawyers, conveyancers and other legal services",
       "Real estate businesses, including agents, buyer's agents and property developers",
@@ -1029,6 +1071,7 @@ LONG["australia-aml-ctf-reforms-explained-what-banks-must-do"] = {"updated": "20
      "AUSTRAC's guidance on the risks facing these sectors highlights warning signs in four areas: the customer, the service, how it is delivered, and links to other countries.")
  + p("For banks, this matters in two ways. Many of their business customers are now reporting entities themselves, which changes how banks should assess and monitor them. And the information those professions now collect should, over time, improve the quality of beneficial ownership and source-of-funds information in transactions that reach banks.")
  + h2("Reporting Duties and What Is Still in Transition")
+ + define("IVTS", "International value transfer service reports, which replace IFTI (international funds transfer instruction) reports. The obligation sits with the reporting entity closest to the Australian customer, with a default transition date of 31 March 2029.")
  + p("Core reporting duties continue under the reformed Act. AUSTRAC's factsheet summarises them as follows.")
  + stats("Core reporting and record-keeping duties",
          ("24 hours", "to report a suspicious matter linked to terrorism financing"),
@@ -1075,7 +1118,7 @@ S_MY_BNMH = ("Bank Negara Malaysia: latest news, including \"Beware of fake cont
 S_SG_MAS = ("MAS: Statement on cybersecurity incidents at financial institutions (3 December 2026)", "https://www.mas.gov.sg/news/media-releases/2026/mas-statement-in-response-to-media-queries-regarding-cybersecurity-incidents-at-fis")
 S_SG_ACT = ("MAS and ABS: Taskforce to strengthen cyber and technology resilience against AI-driven threats (28 July 2026)", "https://www.mas.gov.sg/news/media-releases/2026/mas-and-abs-establish-taskforce-to-strengthen-cyber-and-technology-resilience")
 
-LONG["malaysia-cyber-alert-rm10000-transfer-cap-what-banks-should-learn"] = {"updated": "2026-12", "body": lead(
+LONG["malaysia-cyber-alert-rm10000-transfer-cap-what-banks-should-learn"] = {"updated": "2026-12", "style": "tracker", "body": lead(
  "Malaysia's banks have spent the run-up to the new year deliberately slowing down their own digital channels. After the National Security Council raised the national cyber threat level, every bank and payment institution in the country applied a temporary RM10,000 cap on each instant transfer, and several large banks have narrowed online banking hours or cut default limits. "
  "On 26 December Bank Negara Malaysia (BNM) told the public that the banking system remains on a sound footing and that savings are safe. This post sets out what has happened, how it compares with Singapore's response, and what banks elsewhere should take from it.")
  + keys("A joint statement dated 19 December by Malaysia's three banking associations and PayNet capped DuitNow Transfer, DuitNow QR and instant transfers over the Shared ATM Network at RM10,000 per transaction, for retail and corporate customers, until further notice.",
@@ -1108,6 +1151,12 @@ LONG["malaysia-cyber-alert-rm10000-transfer-cap-what-banks-should-learn"] = {"up
  + p("Banks have layered their own controls on top. According to Malay Mail, CIMB from 25 December cut the default daily transfer limit on its OCTO app and Clicks website from RM5,000 to RM1,000 for customers who had not set their own limit, capped debit card purchases at RM10,000 a day, and added a 12-hour cooling-off period before any increase in an online limit takes effect. Clicks web is offline from midnight to 6am until 4 January 2027. "
      "Maybank kept its Maybank2u website offline until 8am on 26 December, leaving the MAE app, self-service machines and branches available, with daily scheduled website maintenance from 10pm to 8am until 4 January. IntelliNews, citing The Star, reports that Public Bank blocked online and mobile banking access from abroad on 23 December.")
  + p("The cost falls hardest on businesses. IntelliNews reports that small-business groups asked for the cap to be reviewed within 72 hours, and the associations later described it as a precautionary measure focused on customer protection.")
+ + tracker("Where the measures stand",
+            ("19 Dec 2026", "RM10,000 cap on DuitNow Transfer, DuitNow QR and SAN instant transfers", "in force"),
+            ("24 Dec 2026", "National cyber threat level raised to Waspada", "in force"),
+            ("25 Dec 2026", "CIMB default daily online transfer limit cut to RM1,000", "in force"),
+            ("4 Jan 2027", "CIMB and Maybank website maintenance windows due to end", "pending"),
+            cap="Sources: joint statement (19 Dec 2026); Securities Commission via Bernama (24 Dec 2026); Malay Mail reports on CIMB and Maybank.")
  + h2("Malaysia and Singapore: Two Responses Compared")
  + p("Both countries are dealing with the same regional threat picture, but their public responses differ in emphasis. Malaysia has used visible, system-wide limits on customer channels. Singapore has so far relied on supervisory alerts and an industry taskforce built before this episode.")
  + compare("Two regulatory responses in December 2026", "Malaysia", "Singapore",
@@ -1116,6 +1165,7 @@ LONG["malaysia-cyber-alert-rm10000-transfer-cap-what-banks-should-learn"] = {"up
            ("Regulator message", "BNM: system sound, savings safe", "MAS: sector on heightened alert"),
            ("Industry action", "Joint statement by ABM, AIBIM, ADFIM and PayNet", "MAS-ABS AI cyber taskforce, formed in 2026"),
            cap="Sources: joint statement (19 Dec 2026); Malay Mail/Bernama (26 Dec 2026); MAS statements of 3 Dec and 28 Jul 2026.")
+ + callout("Regional angle", "Singapore's AI-driven cyber taskforce", "In July 2026 MAS and the Association of Banks in Singapore set up the AI-Driven Cyber and Technology Risk Taskforce. Its members include DBS, OCBC, UOB, SGX and NETS, and it focuses on industry collaboration, trials of AI-enabled defensive tools and guidance on controls against AI-enabled threats.")
  + p("Singapore's taskforce is worth noting. In July MAS and the Association of Banks in Singapore announced the AI-Driven Cyber and Technology Risk Taskforce, whose members include DBS, OCBC, UOB, SGX and NETS, to share intelligence, trial AI-enabled defensive tools and develop guidance on controls against AI-enabled threats. "
      "The lesson for other markets is that a standing structure makes it easier to coordinate quickly when an alert comes.")
  + h2("What This Means for Banks")
