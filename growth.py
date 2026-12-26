@@ -164,7 +164,15 @@ CONSULT_INTRO = ("RegalWeise gives technology firms the banking domain depth to 
 CONSULT_AI = [
  ("🧠", "AI in banking solutions", "Where AI creates real value in banking, and how to build it into your products, platforms and client proposals."),
  ("🤖", "Agentic AI", "Banking use cases for AI agents, with the guardrails, human oversight and operating model that bank buyers need before they go live."),
- ("⚖️", "AI compliance and governance", "Model risk management, explainability, data protection, AI risk assessments and readiness for AI rules such as the EU AI Act."),
+ ("⚖️", "AI compliance and governance", "Model risk management, explainability, data protection, AI risk assessments and readiness for AI rules in the US, the UAE, Malaysia, Singapore and the EU."),
+]
+# AI rules and guidance shown on the consulting page (checked against official pages, December 2026).
+AI_RULES = [
+ ("🇺🇸", "United States", "Revised model risk management guidance from the OCC, Federal Reserve and FDIC (April 2026)"),
+ ("🇦🇪", "UAE", "CBUAE guidance note on consumer protection and responsible use of AI (February 2026)"),
+ ("🇲🇾", "Malaysia", "Bank Negara Malaysia's work on AI in the financial sector: discussion paper (2025) and feedback statement (November 2026)"),
+ ("🇸🇬", "Singapore", "MAS Guidelines on AI Risk Management for financial institutions (October 2026, effective October 2027)"),
+ ("🇪🇺", "European Union", "The EU AI Act and its requirements for high-risk AI systems"),
 ]
 CONSULT_FOR = [
  ("CEOs and founders", "Sharpen your banking proposition, choose the right markets and products, and speak credibly to bank buyers."),

@@ -477,12 +477,13 @@ if not CONSULTING:
     svc_tiles = "".join(f'<div class="cs-svc" id="{k}"><span class="cs-ic">{html.escape(CD["services"][k].get("icon", "") or "")}</span><b>{html.escape(CD["services"][k]["title"])}</b>'
                         f'<span>{html.escape(G.SVC_CTA[k][1])}</span></div>' for k in ["sv_ai", "sv_auto"] + [x for x in SVC_SLUG if x not in ("sv_ai", "sv_auto")])
     ai = "".join(f'<div class="cs-ai-t"><span class="cs-ic">{i}</span><b>{html.escape(a)}</b><span>{html.escape(b)}</span></div>' for i, a, b in G.CONSULT_AI)
+    rules = "".join(f'<div class="cs-rule"><span class="cs-ic">{i}</span><b>{html.escape(a)}</b><span>{html.escape(b)}</span></div>' for i, a, b in G.AI_RULES)
     eng = "".join(f'<div class="cs-eng"><div class="cat">{a}</div><h3>{b}</h3><p>{c}</p></div>' for a, b, c in G.ENGAGEMENTS)
     mail = f"mailto:{G.CONTACT_EMAIL}?subject=" + quote("Consulting enquiry")
     who = "".join(f'<div class="cs-eng"><h3>{html.escape(a)}</h3><p>{html.escape(b)}</p></div>' for a, b in G.CONSULT_FOR)
     body = (f'<header class="hero"><div class="eyebrow">RegalWeise Consulting</div><h1>{G.CONSULT_HERO[0]} <em>{G.CONSULT_HERO[1]}</em></h1>'
             f'<p>{html.escape(G.CONSULT_INTRO)}</p></header><main class="wrap cs">'
-            f'<section class="cs-ai"><div class="eyebrow">Our focus</div><h2>AI, agentic AI and <em>AI compliance</em> for banking</h2><div class="cs-ai-g">{ai}</div></section>'
+            f'<section class="cs-ai"><div class="eyebrow">Our focus</div><h2>AI, agentic AI and <em>AI compliance</em> for banking</h2><div class="cs-ai-g">{ai}</div><p class="cs-ai-h">AI rules and guidance we track</p><div class="cs-rules">{rules}</div></section>'
             f'<h2 class="sec-h">Who we work with</h2><div class="cs-who">{who}</div>'
             f'<h2 class="sec-h">Our capabilities</h2><div class="cs-grid">{svc_tiles}</div>'
             f'<h2 class="sec-h">How we work with you</h2><div class="cs-engs">{eng}</div>'
