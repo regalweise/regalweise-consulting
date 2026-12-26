@@ -24,101 +24,101 @@ SVC_CTA = {
 }
 GENERIC_CTA = ("Turning this into action?", "Specialist banking expertise for banks and their technology partners: from assessment and solution design to delivery.")
 
-# Free, ungated checklists (printable pages under /checklists/). Advice only: no dated facts or figures.
-CHECKLISTS = {
- "payment-channel-cyber-alert-controls": dict(
-  title="Payment Channel Controls During a Cyber Alert: A Checklist for Banks",
-  short="Payment channel controls during a cyber alert",
-  svcs=["sv_pay"], posts=["malaysia-cyber-alert-rm10000-transfer-cap-what-banks-should-learn"],
-  intro="When the threat level rises, banks may need to slow digital channels quickly without stopping customers from paying. Use this checklist to test whether your playbook is ready before you need it.",
-  groups=[
-   ("Governance and triggers", [
-    "Threat levels (internal and national) are linked to specific, pre-approved channel measures",
-    "It is clear who can approve limits, service windows and shutdowns, including out of hours and on public holidays",
-    "Decisions and their reasons are logged for later review by the board and the regulator"]),
-   ("Channel measures", [
-    "Per-transaction and daily limits can be changed centrally and quickly, for each channel and customer segment",
-    "Cooling-off periods for limit increases, new payees and device changes can be switched on",
-    "Access from overseas networks, new registrations and password resets can be restricted separately",
-    "Measures are rehearsed with the payment scheme operator and other banks where an industry-wide response is likely"]),
-   ("Keeping customers served", [
-    "Branches, ATMs, mobile apps and high-value payment rails stay available as alternatives",
-    "Corporate clients with payroll, supplier or treasury payments have a named route for urgent large payments",
-    "Critical standing instructions above any temporary limit are identified in advance"]),
-   ("Communication", [
-    "Pre-drafted notices for retail and corporate customers explain the measure is precautionary",
-    "Customers are told how the bank will and will not contact them, to reduce impersonation scams",
-    "Staff in branches and contact centres receive the same briefing at the same time"]),
-   ("Exit and review", [
-    "Each measure has a review date and clear criteria for lifting it",
-    "Fraud, complaint and payment-volume data are monitored to see the effect of each measure",
-    "A post-incident review updates the playbook"])]),
- "iso-20022-readiness": dict(
-  title="ISO 20022 Readiness Checklist for Banks",
-  short="ISO 20022 readiness",
-  svcs=["sv_bian", "sv_data"], posts=["iso-20022-deadline", "project-nexus-explained-instant-cross-border-payments"],
-  intro="Sending ISO 20022 messages is only the start. The value, and much of the regulatory scrutiny, lies in using the richer data well. Use this checklist to see how far your bank has gone beyond format conversion.",
-  groups=[
-   ("Scope and ownership", [
-    "All payment flows are mapped: cross-border, domestic high-value, instant and internal",
-    "A single owner is accountable for ISO 20022 across payments, operations, compliance and IT"]),
-   ("Data quality", [
-    "Structured party and address data are captured at source, not reconstructed at the gateway",
-    "Purpose codes, remittance information and legal entity identifiers are populated where available",
-    "Truncation and data loss between ISO 20022 and legacy formats are measured and reported"]),
-   ("Systems", [
-    "Core banking, payment hubs and channels can store and pass the full message data end to end",
-    "Translation layers have a planned retirement date",
-    "Testing covers the market practice guidelines of every scheme the bank uses"]),
-   ("Using the data", [
-    "Sanctions screening and transaction monitoring use the structured fields",
-    "Reconciliation and investigations use end-to-end identifiers",
-    "Corporate clients are offered richer statements and reporting based on the new data"])]),
- "stablecoin-tokenised-deposit-readiness": dict(
-  title="Stablecoin and Tokenised Deposit Readiness Checklist for Banks",
-  short="Stablecoin and tokenised deposit readiness",
-  svcs=["sv_capital", "sv_market", "sv_alm"], posts=["stablecoins-banks-position", "tokenized-deposits-vs-stablecoins", "stablecoin-regulation-compared", "bank-of-england-systemic-stablecoin-rules"],
-  intro="Every bank now needs a clear position on digital money, even if it does not plan to issue any. This checklist covers the questions boards, regulators and clients are most likely to ask.",
-  groups=[
-   ("Strategy", [
-    "The board has approved a stance: observe, connect, distribute or issue",
-    "Target use cases are named, such as cross-border payments, treasury, trade or securities settlement",
-    "The bank knows which client segments are already asking about stablecoins"]),
-   ("Regulation", [
-    "Applicable regimes are mapped for each market where the bank operates or has clients",
-    "Licensing, reserve, redemption and disclosure rules are understood for any role the bank may take",
-    "Prudential treatment of exposures and of tokenised deposits has been discussed with the regulator"]),
-   ("Risk and finance", [
-    "Liquidity effects of deposit outflows into stablecoins have been modelled",
-    "Counterparty, custody and smart-contract risks are in the risk taxonomy",
-    "Accounting treatment has been agreed with finance and the auditors"]),
-   ("Operations and compliance", [
-    "Wallet screening, travel rule and transaction monitoring tools cover on-chain activity",
-    "Custody arrangements, key management and incident response are defined",
-    "Reconciliation between on-chain records and the general ledger is designed"])]),
- "ifrs9-audit-readiness": dict(
-  title="IFRS 9 Audit Readiness Checklist",
-  short="IFRS 9 audit readiness",
-  svcs=["sv_credit", "sv_finance"], posts=["ifrs9-audit-readiness", "irrbb-explained-eve-nii-outlier-tests"],
-  intro="Most IFRS 9 audit findings come from weak evidence rather than wrong numbers. Use this checklist to check that your expected credit loss process can be explained, reproduced and defended.",
-  groups=[
-   ("Models", [
-    "Each PD, LGD and EAD model has current documentation, validation and a list of known limitations",
-    "Back-testing results and model changes are reported to the relevant committee"]),
-   ("Staging", [
-    "Significant increase in credit risk criteria are documented, tested and applied consistently",
-    "Transfers between stages can be explained for any account or portfolio"]),
-   ("Scenarios and overlays", [
-    "Forward-looking scenarios and weights are approved and their sources recorded",
-    "Every management overlay has a rationale, an owner, a size and an exit condition"]),
-   ("Data and controls", [
-    "Data lineage runs from source systems to reported provisions",
-    "Reconciliations to the general ledger are performed and evidenced each period",
-    "Key controls are mapped to risks and tested"]),
-   ("Disclosures", [
-    "Disclosure tables are produced from the same data as the provision calculation",
-    "Movements in provisions can be explained by driver"])]),
+# "What it means for technology leaders": ONE line per role giving RegalWeise's view of what the topic means for that role.
+# A view only: no advice, ideas or solutions (those are the consulting conversation). Shown after "What this means for banks".
+# LEADER_VIEW_POST[slug] gives post-specific lines (add one for each new post); otherwise LEADER_VIEW[service] is used.
+LEADER_VIEW = {
+ "sv_bian": [("CEO", "Core modernisation decisions at banks are shaping the next decade of technology spend in banking."),
+             ("CTO", "Banks increasingly judge platforms by how cleanly they fit a standard architecture, not by feature lists."),
+             ("CDO", "Data history and lineage are now as important as functionality when a bank changes core systems."),
+             ("Head of Product", "Standard, well-documented banking APIs are becoming a minimum expectation."),
+             ("BFSI Practice Head", "Bank architects expect partners who speak their language from the first workshop."),
+             ("CISO", "Every modernisation programme reopens questions of access, integration security and third-party risk."),
+             ("Chief AI Officer", "Modern, well-structured architectures are what make AI usable at scale inside banks.")],
+ "sv_pay": [("CEO", "Instant and cross-border payments are reshaping where revenue sits in the payments chain."),
+            ("CTO", "Rich ISO 20022 data end to end is becoming a baseline, not a differentiator."),
+            ("CDO", "Payment data is turning from a by-product into a source of screening, analytics and client value."),
+            ("Head of Product", "Banks expect payment controls they can change quickly, channel by channel."),
+            ("BFSI Practice Head", "Payment scheme knowledge is now as valuable as technical skill on bank programmes."),
+             ("CISO", "Faster payments leave less time to stop fraud, which raises the bar for real-time controls."),
+             ("Chief AI Officer", "Richer payment data is opening the way for AI in fraud detection and payment repair.")],
+ "sv_data": [("CEO", "Regulatory reporting change is a steady source of bank demand, whatever the economic cycle."),
+             ("CTO", "Traceability from source system to reported figure is moving from good practice to expectation."),
+             ("CDO", "Shared data definitions across risk, finance and reporting are becoming a supervisory focus."),
+             ("Head of Product", "Reporting rules change often enough that flexibility is a buying criterion."),
+             ("BFSI Practice Head", "Banks want partners who understand the rules, not only the reporting tools."),
+             ("CISO", "More data shared across reporting chains means more data to protect and to account for."),
+             ("Chief AI Officer", "The data foundations built for reporting are the same ones AI in banking depends on.")],
+ "sv_credit": [("CEO", "Credit risk and IFRS 9 remain board-level topics at banks, with steady advisory and technology demand."),
+               ("CTO", "Reproducibility and audit trails now weigh as much as model sophistication."),
+               ("CDO", "Data gaps, not models, are behind many credit risk findings."),
+               ("Head of Product", "Spreadsheets around the edges of credit solutions are drawing auditor attention."),
+               ("BFSI Practice Head", "Model validation teams expect partners who can defend methodology, not just run it."),
+             ("CISO", "Credit models and the data behind them are sensitive assets that supervisors expect to be protected."),
+             ("Chief AI Officer", "AI in credit decisions draws the closest scrutiny on fairness and explainability.")],
+ "sv_market": [("CEO", "Digital money and tokenised assets are starting to change what bank treasuries need."),
+               ("CTO", "Round-the-clock settlement puts pressure on systems built for end-of-day processing."),
+               ("CDO", "Consistent market data across front office, risk and finance is a recurring gap."),
+               ("Head of Product", "Treasury users still run important workflows outside their main platforms."),
+               ("BFSI Practice Head", "Deep market risk expertise is scarce and valued on bank engagements."),
+             ("CISO", "Always-on settlement removes the quiet hours that security operations used to rely on."),
+             ("Chief AI Officer", "AI in trading and treasury is expected to meet the same model risk standards as any other model.")],
+ "sv_alm": [("CEO", "Interest rate and liquidity risk are back at the centre of bank boardroom discussions."),
+            ("CTO", "Banks expect ALM runs fast enough to support decisions, not just reports."),
+            ("CDO", "Supervisors increasingly test the data behind deposit behaviour assumptions."),
+            ("Head of Product", "Digital money is a new scenario that ALM products will be expected to handle."),
+            ("BFSI Practice Head", "Banks value partners who can explain ALM results to treasurers and boards."),
+             ("CISO", "Liquidity and balance-sheet data are among a bank's most sensitive information."),
+             ("Chief AI Officer", "AI is entering behavioural modelling, where explainability to supervisors is essential.")],
+ "sv_finance": [("CEO", "AI is beginning to reshape bank finance functions, and buyers are watching closely."),
+                ("CTO", "Control trails for automated finance processes are becoming a hard requirement."),
+                ("CDO", "Finance, risk and reporting still too often work from different versions of the same data."),
+                ("Head of Product", "Bank CFOs want evidence of shorter closes, not promises."),
+                ("BFSI Practice Head", "Finance domain knowledge combined with automation skills is in short supply."),
+             ("CISO", "Automated finance processes need the same access controls and segregation of duties as manual ones."),
+             ("Chief AI Officer", "Finance is becoming one of the first places banks expect AI to show measurable returns.")],
+ "sv_auto": [("CEO", "Automation in banks is now judged on resilience and control as much as on cost."),
+             ("CTO", "Running automations and AI agents safely at scale is now the hard part, not building them."),
+             ("CDO", "Data quality decides whether automation holds up in production."),
+             ("Head of Product", "Banks expect to see what every bot and agent did, and why."),
+             ("BFSI Practice Head", "Moving from pilot to production depends on winning over the bank's risk function."),
+             ("CISO", "Bots and agents are new identities with access rights that must be governed like people's."),
+             ("Chief AI Officer", "The line between automation and AI agents is blurring, and so is the governance around them.")],
+ "sv_capital": [("CEO", "Stablecoins and tokenised deposits are moving from experiments to bank strategy decisions."),
+                ("CTO", "Tokenised settlement has to work alongside, not instead of, existing bank controls."),
+                ("CDO", "Reconciling on-chain records with bank ledgers is an emerging data challenge."),
+                ("Head of Product", "Digital asset capability is becoming a question in bank technology selections."),
+                ("BFSI Practice Head", "Banks need partners who understand custody, reserves and redemption, not just blockchain."),
+             ("CISO", "Key management and custody security become core risks once a bank holds digital assets."),
+             ("Chief AI Officer", "AI is set to play a role in on-chain monitoring and tokenised asset operations.")],
+ "sv_kyc": [("CEO", "AML rule changes keep financial crime high on bank budgets in every major market."),
+            ("CTO", "Explainable risk decisions are becoming as important as accurate ones."),
+            ("CDO", "Beneficial ownership and payment data quality now sit at the heart of AML compliance."),
+            ("Head of Product", "Frequent rule changes make configurability a deciding factor for bank buyers."),
+            ("BFSI Practice Head", "Supervisors test whether controls work in practice, and banks want partners who can show it."),
+             ("CISO", "Customer identity data is a prime target, and its protection is part of AML compliance."),
+             ("Chief AI Officer", "AI in AML is welcomed by banks only when every alert and decision can be explained.")],
+ "sv_ai": [("CEO", "Banks are moving from AI pilots to AI they can defend to regulators, and buying accordingly."),
+           ("CTO", "Traceability of every AI decision and agent action is becoming a condition of sale to banks."),
+           ("CDO", "Data permissions, lineage and bias controls now sit at the centre of AI compliance."),
+           ("CISO", "AI agents widen the attack surface inside bank environments."),
+           ("Head of Product", "AI compliance features are moving from optional to expected in banking products."),
+           ("BFSI Practice Head", "Bank model risk and compliance teams now shape AI buying decisions."),
+             ("Chief AI Officer", "AI governance in banks is moving from policy documents to evidence supervisors can test.")],
 }
+LEADER_VIEW_POST = {
+ "malaysia-cyber-alert-rm10000-transfer-cap-what-banks-should-learn": [
+  ("CEO", "Channel controls have become a regulatory lever, and that puts service commitments to bank clients in play."),
+  ("CTO", "Transaction limits, service windows and cooling-off periods are turning into platform requirements, not bank settings."),
+  ("CISO", "A regional alert can now trigger action at bank clients even without a confirmed attack."),
+  ("CDO", "Banks will want evidence of what each control did to fraud, complaints and payment volumes."),
+  ("Head of Product", "Resilience is moving up bank buyers' priorities in the region."),
+  ("Chief AI Officer", "AI-driven attacks are shaping how banks and regulators respond, and how quickly."),
+  ("BFSI Practice Head", "Banks will look for partners who understand payment schemes and regulators as well as technology.")],
+}
+
+# Checklists: only the public portion (about 30%) is kept here; see checklists_public.py.
+from checklists_public import CHECKLISTS, CHECKED
 
 # Priority markets. Regulators are those the blog follows; services are the most relevant for the market.
 MARKETS = {
@@ -168,11 +168,11 @@ CONSULT_AI = [
 ]
 # AI rules and guidance shown on the consulting page (checked against official pages, December 2026).
 AI_RULES = [
- ("🇺🇸", "United States", "Revised model risk management guidance from the OCC, Federal Reserve and FDIC (April 2026)"),
- ("🇦🇪", "UAE", "CBUAE guidance note on consumer protection and responsible use of AI (February 2026)"),
- ("🇲🇾", "Malaysia", "Bank Negara Malaysia's work on AI in the financial sector: discussion paper (2025) and feedback statement (November 2026)"),
- ("🇸🇬", "Singapore", "MAS Guidelines on AI Risk Management for financial institutions (October 2026, effective October 2027)"),
- ("🇪🇺", "European Union", "The EU AI Act and its requirements for high-risk AI systems"),
+ ("🇺🇸", "United States", "Revised model risk guidance (April 2026) and the OCC's supervisory framework for AI (November 2026)", "us-ai-compliance-banks"),
+ ("🇦🇪", "UAE", "CBUAE guidance note on consumer protection and responsible use of AI (February 2026)", "uae-cbuae-ai-guidance-banks"),
+ ("🇲🇾", "Malaysia", "BNM discussion paper (2025) and feedback statement (November 2026); national AI Governance Bill in consultation", "malaysia-ai-compliance-banks"),
+ ("🇸🇬", "Singapore", "MAS Guidelines on AI Risk Management (October 2026, effective October 2027)", "singapore-mas-ai-risk-management"),
+ ("🇪🇺", "European Union", "EU AI Act: high-risk rules, including credit scoring, apply from 2 December 2027", "eu-ai-act-compliance-banks"),
 ]
 CONSULT_FOR = {
  "Banks": [
@@ -218,3 +218,5 @@ SELF_CHECK = dict(
   (15, 20, "Advanced", "You are well prepared. Focus on execution: partner selection, pilots with clients and regulators, and the operating model to run digital money at scale.")],
  checklist="stablecoin-tokenised-deposit-readiness",
 )
+
+CHECKLIST_GROUPS = ["AI regulation by market", "AI governance and risk", "Payments, risk and digital assets"]

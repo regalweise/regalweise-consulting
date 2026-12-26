@@ -198,7 +198,7 @@ SVC_POSTS = {"sv_bian": ["bian-first-architecture", "agentic-ai-banking-scale", 
   "sv_alm": ["irrbb-explained-eve-nii-outlier-tests", "tokenized-deposits-vs-stablecoins", "stablecoins-banks-position", "ifrs9-audit-readiness"],
   "sv_finance": ["ifrs9-audit-readiness", "servicenow-agentic-ai-enterprise", "agentic-ai-banking-scale"],
   "sv_auto": ["servicenow-ai-agents-banking-use-cases", "servicenow-agentic-ai-enterprise", "agentic-ai-banking-scale"],
-  "sv_capital": ["stripe-bridge-national-trust-bank-occ-approval", "banque-de-france-euroclear-tokenised-commercial-paper", "dlt-capital-markets-production", "tokenized-real-world-assets", "digital-asset-custody-institutions"],
+  "sv_capital": ["stripe-bridge-national-trust-bank-occ-approval", "stablecoin-regulation-compared", "banque-de-france-euroclear-tokenised-commercial-paper", "dlt-capital-markets-production", "tokenized-real-world-assets", "digital-asset-custody-institutions"],
   "sv_kyc": ["australia-aml-ctf-reforms-explained-what-banks-must-do", "fatf-us-mutual-evaluation-2026-what-banks-should-do", "next-gen-kyc-ai-onboarding", "aml-digital-assets-travel-rule", "agentic-ai-banking-scale"],
   "sv_ai": ["emirates-nbd-agentic-commerce-ai-shopping-agents", "agentic-ai-banking-scale", "servicenow-agentic-ai-enterprise", "servicenow-ai-agents-banking-use-cases"]}
 IND_SLUG = {k: {"payments": "payments-cards", "lending": "lending-nbfc", "shared": "financial-shared-services",
@@ -380,14 +380,28 @@ def cta_box(svc, subject, pre="", checklist=None, headline=None):
             f'<a class="btn ghost" href="{WA}" target="_blank" rel="noopener">WhatsApp</a></div>'
             + (f'<p class="cta-more">{" · ".join(more)}</p>' if more else "") + "</aside>")
 
+def leader_q(slug, svc):
+    vs = G.LEADER_VIEW_POST.get(slug) or G.LEADER_VIEW.get(svc)
+    if not vs: return ""
+    order = ["CEO", "CTO", "CDO", "CISO", "Chief AI Officer", "Head of Product", "BFSI Practice Head"]
+    vs = sorted(vs, key=lambda x: order.index(x[0]) if x[0] in order else len(order))
+    items = "".join(f'<li><b>{html.escape(r)}</b><span>{html.escape(v)}</span></li>' for r, v in vs)
+    return (f'<section class="lq" aria-label="What it means for technology leaders"><div class="eyebrow">Our view</div>'
+            f'<h3>What it means for technology leaders</h3><ul class="lq-l">{items}</ul>'
+            f'<p class="lq-cta"><a href="consulting.html#contact">Want to discuss what it means for your firm? Talk to us →</a></p></section>')
+
 # 1. a call-to-action box in every post, after "What this means for banks" (before the FAQs), or at the end
 FAQ_H = '<h2 class="art-h2">Frequently Asked Questions</h2>'
 for p_ in posts:
     f = f"{p_['slug']}.html"; t = open(f, encoding="utf-8").read()
     svc = SVC_OF_POST.get(p_["slug"])
-    box = cta_box(svc, p_["title"], checklist=checklist_for(p_["slug"], svc))
+    box = leader_q(p_["slug"], svc) + cta_box(svc, p_["title"], checklist=checklist_for(p_["slug"], svc))
     t = t.replace(FAQ_H, box + FAQ_H, 1) if FAQ_H in t else t.replace("</article>", box + "</article>", 1)
     open(f, "w", encoding="utf-8").write(t)
+
+def _ig_tl(title, items):
+    return (f'<figure class="ig" role="group" aria-label="{html.escape(title)}"><p class="ig-title">{html.escape(title)}</p><ol class="ig-tl">'
+            + "".join(f'<li class="{(it[2] if len(it) > 2 else "")}"><b>{html.escape(it[0])}</b><span>{html.escape(it[1])}</span></li>' for it in items) + "</ol></figure>")
 
 def tile(href, icon, label, title, text):
     return f'<a class="res-tile" href="{href}"><span class="res-ic">{icon}</span><span class="cat">{label}</span><b>{html.escape(title)}</b><span>{html.escape(text)}</span></a>'
@@ -395,14 +409,23 @@ def tile(href, icon, label, title, text):
 # 2. free checklists
 for k, c in G.CHECKLISTS.items():
     url = f"/checklists/{k}.html"; img = og_img(f"chk-{k}", c["title"], "Free checklist")
-    n = sum(len(i) for _, i in c["groups"])
-    groups = "".join(f'<h2 class="art-h2">{html.escape(g)}</h2><ul class="chk">' + "".join(f'<li><label><input type="checkbox"><span>{html.escape(i)}</span></label></li>' for i in items) + "</ul>" for g, items in c["groups"])
+    n = c["total"]; hidden = sum(h for _, _, h in c["groups"]); shown = n - hidden
+    groups = "".join(f'<h2 class="art-h2">{html.escape(g)}</h2><ul class="chk">' + "".join(f'<li><label><input type="checkbox"><span>{html.escape(i)}</span></label></li>' for i in items)
+                     + (f'<li class="chk-lock"><span>🔒 {h} {"more " if items else ""}check{"s" if h > 1 else ""} in the full checklist</span></li>' if h else "") + "</ul>" for g, items, h in c["groups"])
+    req_body = quote(f"Please send me the full version of the RegalWeise checklist: {c['title']}.\n\nName:\nCompany:\nRole:\nMarket:\n")
+    gate = (f'<aside class="chk-gate"><div class="eyebrow">Full checklist</div><h3>Get all {n} checks</h3>'
+            f'<p>This page shows {shown} of {n} checks. The full checklist includes the remaining {hidden} checkpoints, with the references and evidence a supervisor or bank client will expect. Tell us who you are and we will send it to you.</p>'
+            f'<div class="cta-btns"><a class="btn" href="mailto:{G.CONTACT_EMAIL}?subject={quote("Full checklist request: " + c["title"])}&body={req_body}">Request the full checklist</a>'
+            f'<a class="btn ghost" href="{WA}" target="_blank" rel="noopener">WhatsApp</a></div></aside>') if hidden else ""
     reads = "".join(fix(card(BY_SLUG[s_]), "../") for s_ in c["posts"][:3] if s_ in BY_SLUG)
     body = (f'<header class="art-head"><a class="back" href="index.html">← All checklists</a><div class="eyebrow">Free checklist</div><h1>{html.escape(c["title"])}</h1>'
-            f'<div class="meta">{n} checks · Free to use and share · RegalWeise Consulting</div></header>'
+            f'<div class="meta">{shown} of {n} checks shown · {html.escape(c.get("cat", ""))} · RegalWeise Consulting</div></header>'
             f'<article class="art-body"><p class="art-lead">{html.escape(c["intro"])}</p>'
-            f'<div class="chk-tip"><span>Tick each item you can evidence today. Anything left unticked is a gap worth closing.</span><button type="button" class="chk-print" onclick="window.print()">Print or save as PDF</button></div>'
-            f'{groups}<p class="chk-score" aria-live="polite">0 of {n} checks ticked</p>'
+            f'<div class="chk-tip"><span>Tick each item you can evidence today. This free version shows the starting checks in each area; the full checklist is available on request.</span><button type="button" class="chk-print" onclick="window.print()">Print or save as PDF</button></div>'
+            + (fix(_ig_tl("Key dates", c["dates"]), "") if c.get("dates") else "")
+            + f'{groups}<p class="chk-score" aria-live="polite">0 of {shown} checks ticked</p>' + gate
+            + (f'<p class="chk-note">{html.escape(c["note"])} Last checked: {G.CHECKED}. This checklist is general information, not legal advice.</p>' if c.get("note") else "")
+            + ('<h2 class="art-h2">Sources</h2>' + '<ul class="art-sources">' + "".join(f'<li><a href="{u}" target="_blank" rel="noopener">{html.escape(nm)}</a></li>' for nm, u in c["sources"]) + "</ul>" if c.get("sources") else "")
             + cta_box(c["svcs"][0], c["title"], "../", headline="Want a second opinion on your gaps?")
             + f'</article><section class="related"><h3>Related insights</h3><div class="grid">{reads}</div></section>'
             "<script>(function(){var b=document.querySelectorAll('.chk input'),s=document.querySelector('.chk-score');function u(){var n=0;b.forEach(function(x){if(x.checked)n++});s.textContent=n+' of '+b.length+' checks ticked'}b.forEach(function(x){x.onchange=u})})();</script>")
@@ -410,13 +433,22 @@ for k, c in G.CHECKLISTS.items():
             [{"@type": "WebPage", "name": c["title"], "description": c["intro"], "url": f"{SITE}{url}", "publisher": {"@id": f"{SITE}/#org"}},
              crumbs(("Resources", "/checklists/index.html"), (c["title"], url))], body)
 
-res_tiles = (tile("self-check/stablecoin-readiness.html", "🧭", "Self-check", G.SELF_CHECK["title"], "Ten questions, an instant score and next steps.")
-             + "".join(tile(f"checklists/{k}.html", "✅", "Free checklist", c["title"], c["intro"].split(". ")[0] + ".") for k, c in G.CHECKLISTS.items()))
-page_in("res", "Free Checklists and Tools for Banks", "Free, printable checklists and a self-check for banks on payments, cyber resilience, ISO 20022, stablecoins and IFRS 9.",
+CHK_ICON = {"AI regulation by market": "⚖️", "AI governance and risk": "🤖", "Payments, risk and digital assets": "✅"}
+def res_groups():
+    out = ""
+    for grp in G.CHECKLIST_GROUPS:
+        tiles = "".join(tile(f"checklists/{k}.html", CHK_ICON.get(grp, "✅"), "Free checklist", c["title"], c["intro"].split(". ")[0] + ".")
+                        for k, c in G.CHECKLISTS.items() if c.get("cat") == grp)
+        if grp == "Payments, risk and digital assets":
+            tiles = tile("self-check/stablecoin-readiness.html", "🧭", "Self-check", G.SELF_CHECK["title"], "Ten questions, an instant score and next steps.") + tiles
+        out += f'<h2 class="sec-h res-h">{html.escape(grp)}</h2><div class="res-grid">{tiles}</div>'
+    return out
+res_tiles = res_groups()
+page_in("res", "Free Checklists for Banks: AI, Agentic AI, Payments and Risk", "Free, printable checklists for banks: AI rules in the EU, US, UAE, Singapore and Malaysia, agentic AI, AI GRC, AI model risk, payments and risk.",
         "/checklists/index.html", f"{SITE}/og/default.png",
         [{"@type": "CollectionPage", "name": "Free checklists and tools for banks", "url": f"{SITE}/checklists/index.html"}, crumbs(("Resources", "/checklists/index.html"))],
-        '<header class="hero"><div class="eyebrow">Free resources</div><h1>Checklists and tools <em>for banks</em></h1><p>Practical, printable checklists and a quick self-check, free to use and share with your team.</p></header>'
-        f'<main class="wrap"><div class="res-grid">{fix(res_tiles, "../")}</div></main>')
+        '<header class="hero"><div class="eyebrow">Free resources</div><h1>Checklists and tools <em>for banks</em></h1><p>Practical, printable checklists on AI regulation, agentic AI, AI governance, payments and risk, plus a quick self-check. Free to use and share with your team.</p></header>'
+        f'<main class="wrap res-page">{fix(res_tiles, "../")}</main>')
 
 # 3. stablecoin readiness self-check
 sc = G.SELF_CHECK
@@ -460,6 +492,7 @@ for k, m in G.MARKETS.items():
             f'<main class="wrap mkt"><h2 class="sec-h">Latest analysis on {html.escape(name)}</h2><div class="grid">{cards}</div>'
             f'<div class="mkt-cols"><div><h2 class="sec-h">Regulators we follow</h2><ul class="art-list">{regs}</ul></div>'
             f'<div><h2 class="sec-h">Our expertise for {html.escape(name)}</h2><ul class="mkt-svcs">{svcs}</ul></div></div>'
+            + "".join(f'<a class="mkt-chk" href="../checklists/{ck}.html"><span>⚖️ Free checklist</span><b>{html.escape(cc["title"])}</b></a>' for ck, cc in G.CHECKLISTS.items() if cc.get("market") == k)
             + cta_box(m["svcs"][0], f"{Name} priorities", "../", headline=f"Working on a priority in {name}?") + "</main>")
     page_in("markets", m["seo"], desc, url, og_img(f"mkt-{k}", f"Banking Insights for {Name}", "Market focus"),
             [{"@type": "CollectionPage", "name": m["seo"], "description": desc, "url": f"{SITE}{url}", "about": {"@type": "Place", "name": Name.replace("The ", "")},
@@ -477,7 +510,7 @@ if not CONSULTING:
     svc_tiles = "".join(f'<div class="cs-svc" id="{k}"><span class="cs-ic">{html.escape(CD["services"][k].get("icon", "") or "")}</span><b>{html.escape(CD["services"][k]["title"])}</b>'
                         f'<span>{html.escape(G.SVC_CTA[k][1])}</span></div>' for k in ["sv_ai", "sv_auto"] + [x for x in SVC_SLUG if x not in ("sv_ai", "sv_auto")])
     ai = "".join(f'<div class="cs-ai-t"><span class="cs-ic">{i}</span><b>{html.escape(a)}</b><span>{html.escape(b)}</span></div>' for i, a, b in G.CONSULT_AI)
-    rules = "".join(f'<div class="cs-rule"><span class="cs-ic">{i}</span><b>{html.escape(a)}</b><span>{html.escape(b)}</span></div>' for i, a, b in G.AI_RULES)
+    rules = "".join(f'<a class="cs-rule" href="checklists/{ck}.html"><span class="cs-ic">{i}</span><b>{html.escape(a)}</b><span>{html.escape(b)}</span><em>Free checklist →</em></a>' for i, a, b, ck in G.AI_RULES)
     eng = "".join(f'<div class="cs-eng"><div class="cat">{a}</div><h3>{b}</h3><p>{c}</p></div>' for a, b, c in G.ENGAGEMENTS)
     mail = f"mailto:{G.CONTACT_EMAIL}?subject=" + quote("Consulting enquiry")
     who = "".join(f'<div class="cs-grp"><p class="cs-grp-h">{html.escape(grp)}</p><div class="cs-who">' + "".join(f'<div class="cs-eng"><h3>{html.escape(a)}</h3><p>{html.escape(b)}</p></div>' for a, b in items) + "</div></div>" for grp, items in G.CONSULT_FOR.items())
@@ -499,7 +532,7 @@ if not CONSULTING:
              crumbs(("Consulting", "/consulting.html"))], body)
 
 # blog home: free resources and priority markets
-_res = (f'<section class="wrap res"><div class="eyebrow">Free resources</div><h2 class="sec-h">Checklists and tools for banks</h2><div class="res-grid">{res_tiles}</div>'
+_res = (f'<section class="wrap res"><div class="eyebrow">Free resources</div><h2 class="sec-h">Checklists and tools for banks</h2>{res_tiles}'
         f'<div class="eyebrow" style="margin-top:40px">Markets</div><h2 class="sec-h">Insights by market</h2><div class="res-grid">{mkt_tiles}</div></section>')
 _home = open("index.html", encoding="utf-8").read()
 open("index.html", "w", encoding="utf-8").write(_home.replace("</main>", "</main>" + _res, 1))
