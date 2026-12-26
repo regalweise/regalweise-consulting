@@ -20,7 +20,7 @@ SVC_CTA = {
  "sv_auto": ("Scaling automation or AI agents for bank clients?", "Domain expertise to move automation and AI agents from pilots into governed, measurable production at banks."),
  "sv_capital": ("Building for tokenisation or digital assets?", "Stablecoin, tokenised deposit, tokenised securities and custody expertise, from market strategy to operating model."),
  "sv_kyc": ("Building AML, KYC or onboarding solutions?", "Financial crime, customer due diligence and onboarding expertise aligned to the latest rules in each market."),
- "sv_ai": ("Bringing agentic AI to banking clients?", "Banking use cases, guardrails and operating models that make agentic AI solutions credible to bank buyers."),
+ "sv_ai": ("Bringing AI or agentic AI to banking clients?", "Banking use cases, guardrails, AI compliance and operating models that make AI solutions credible to bank buyers."),
 }
 GENERIC_CTA = ("Taking this to your banking clients?", "Specialist banking domain expertise for technology firms: solution design, bid support and delivery advisory.")
 
@@ -160,7 +160,12 @@ MARKETS.update({
 # One-page consulting overview (consulting.html while the full consulting section is hidden)
 CONSULT_HERO = ("Banking domain expertise", "for technology leaders")
 CONSULT_INTRO = ("RegalWeise gives technology firms the banking domain depth to win and deliver financial services work: "
-                 "payments, core banking architecture, risk, compliance, digital assets and agentic AI.")
+                 "AI and agentic AI, AI compliance, payments, core banking architecture, risk, regulation and digital assets.")
+CONSULT_AI = [
+ ("🧠", "AI in banking solutions", "Where AI creates real value in banking, and how to build it into your products, platforms and client proposals."),
+ ("🤖", "Agentic AI", "Banking use cases for AI agents, with the guardrails, human oversight and operating model that bank buyers need before they go live."),
+ ("⚖️", "AI compliance and governance", "Model risk management, explainability, data protection, AI risk assessments and readiness for AI rules such as the EU AI Act."),
+]
 CONSULT_FOR = [
  ("CEOs and founders", "Sharpen your banking proposition, choose the right markets and products, and speak credibly to bank buyers."),
  ("CTOs and product leaders", "Shape banking products and architectures around BIAN, ISO 20022 and the latest regulation."),
@@ -169,7 +174,7 @@ CONSULT_FOR = [
 ]
 ENGAGEMENTS = [
  ("Per opportunity", "Solution and Bid Support", "Domain input for RFP responses, solution designs, demos and client workshops, so your proposal answers the questions banks actually ask."),
- ("Short, focused", "Domain Advisory Sprint", "Focused work on one question: a product roadmap, a market entry, a regulatory change or a target architecture for a client."),
+ ("Short, focused", "Domain Advisory Sprint", "Focused work on one question: an AI or agentic AI use case, an AI compliance review, a product roadmap, a market entry or a target architecture for a client."),
  ("Flexible, ongoing", "Practice and Delivery Support", "Subject-matter expertise alongside your teams on live programmes: design authority, quality assurance, requirements and team enablement."),
 ]
 CONSULT_REGIONS = ("Our expertise covers banking markets across the Middle East and North Africa, Southeast Asia, Australia, the United Kingdom, the European Union and the United States, "

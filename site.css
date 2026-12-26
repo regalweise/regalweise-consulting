@@ -186,3 +186,9 @@ footer .links{flex-wrap:wrap;row-gap:10px}@media(max-width:760px){footer{flex-di
 #contact{scroll-margin-top:90px}
 @media(max-width:760px){.cs-engs{grid-template-columns:1fr}.cta-box .btn{word-break:break-all}}
 .cs-who{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:50px}.cs-who .cs-eng h3{font-size:1.3rem}@media(max-width:1000px){.cs-who{grid-template-columns:1fr 1fr}}@media(max-width:560px){.cs-who{grid-template-columns:1fr}}
+.cs-ai{background:linear-gradient(160deg,var(--navy),var(--navy-mid));color:#fff;padding:40px;margin-bottom:56px;border-top:3px solid var(--gold)}
+.cs-ai h2{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:600;margin-bottom:24px}.cs-ai h2 em{color:var(--gold-light)}
+.cs-ai-g{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.cs-ai-t{display:flex;flex-direction:column;gap:8px;background:rgba(255,255,255,.05);border:1px solid rgba(226,175,80,.35);padding:22px}
+.cs-ai-t b{font-family:'Cormorant Garamond',serif;font-size:1.35rem;color:var(--gold-light)}.cs-ai-t span:last-child{color:rgba(255,255,255,.75);line-height:1.65;font-size:.95rem}
+@media(max-width:760px){.cs-ai{padding:26px 20px}.cs-ai-g{grid-template-columns:1fr}.cs-ai h2{font-size:1.6rem}}

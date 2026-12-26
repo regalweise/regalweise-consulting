@@ -475,12 +475,14 @@ page_in("markets", "Insights by Market: Malaysia, UAE, Singapore, Australia, US,
 # 5. one-page consulting overview (replaces the full consulting section while CONSULTING is False)
 if not CONSULTING:
     svc_tiles = "".join(f'<div class="cs-svc" id="{k}"><span class="cs-ic">{html.escape(CD["services"][k].get("icon", "") or "")}</span><b>{html.escape(CD["services"][k]["title"])}</b>'
-                        f'<span>{html.escape(G.SVC_CTA[k][1])}</span></div>' for k in SVC_SLUG)
+                        f'<span>{html.escape(G.SVC_CTA[k][1])}</span></div>' for k in ["sv_ai", "sv_auto"] + [x for x in SVC_SLUG if x not in ("sv_ai", "sv_auto")])
+    ai = "".join(f'<div class="cs-ai-t"><span class="cs-ic">{i}</span><b>{html.escape(a)}</b><span>{html.escape(b)}</span></div>' for i, a, b in G.CONSULT_AI)
     eng = "".join(f'<div class="cs-eng"><div class="cat">{a}</div><h3>{b}</h3><p>{c}</p></div>' for a, b, c in G.ENGAGEMENTS)
     mail = f"mailto:{G.CONTACT_EMAIL}?subject=" + quote("Consulting enquiry")
     who = "".join(f'<div class="cs-eng"><h3>{html.escape(a)}</h3><p>{html.escape(b)}</p></div>' for a, b in G.CONSULT_FOR)
     body = (f'<header class="hero"><div class="eyebrow">RegalWeise Consulting</div><h1>{G.CONSULT_HERO[0]} <em>{G.CONSULT_HERO[1]}</em></h1>'
             f'<p>{html.escape(G.CONSULT_INTRO)}</p></header><main class="wrap cs">'
+            f'<section class="cs-ai"><div class="eyebrow">Our focus</div><h2>AI, agentic AI and <em>AI compliance</em> for banking</h2><div class="cs-ai-g">{ai}</div></section>'
             f'<h2 class="sec-h">Who we work with</h2><div class="cs-who">{who}</div>'
             f'<h2 class="sec-h">Our capabilities</h2><div class="cs-grid">{svc_tiles}</div>'
             f'<h2 class="sec-h">How we work with you</h2><div class="cs-engs">{eng}</div>'
@@ -488,7 +490,7 @@ if not CONSULTING:
             f'<section class="cta-box" id="contact"><div class="eyebrow">Contact</div><h3>Tell us about your opportunity</h3><p>Send a short note on the client, the solution and the timing. We reply to every enquiry.</p>'
             f'<div class="cta-btns"><a class="btn" href="{mail}">Email {G.CONTACT_EMAIL}</a><a class="btn ghost" href="{WA}" target="_blank" rel="noopener">WhatsApp</a></div>'
             f'<p class="cta-more">Not ready to talk yet? Try our <a href="checklists/index.html">free checklists</a> or the <a href="self-check/stablecoin-readiness.html">stablecoin readiness self-check</a>.</p></section></main>')
-    page_in("consult", "Banking Domain Expertise for Technology Firms", "Banking domain expertise for CEOs, CTOs, BFSI practice heads and IT companies: payments, core banking, risk, compliance, digital assets and agentic AI.",
+    page_in("consult", "Banking Domain Expertise for Technology Firms", "Banking domain expertise for CEOs, CTOs, BFSI practice heads and IT companies, with a focus on AI, agentic AI and AI compliance.",
             "/consulting.html", f"{SITE}/og/default.png",
             [{"@type": "ProfessionalService", "name": "RegalWeise Consulting", "url": f"{SITE}/consulting.html", "email": G.CONTACT_EMAIL,
               "areaServed": ["Middle East", "North Africa", "United States", "United Kingdom", "European Union", "Southeast Asia", "Australia", "India"],
