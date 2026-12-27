@@ -107,6 +107,30 @@ LEADER_VIEW = {
              ("Chief AI Officer", "AI governance in banks is moving from policy documents to evidence supervisors can test.")],
 }
 LEADER_VIEW_POST = {
+ "occ-ai-supervisory-framework-generative-agentic-ai-banks": [
+  ("CEO", "US bank buyers will now weigh AI products by how much autonomy they hand over, not only by what they promise."),
+  ("CTO", "Logging, permissioning and kill-switch capabilities are becoming part of what examiners expect AI platforms to support."),
+  ("CDO", "The ability to reconstruct every input, source and tool call behind an AI output is moving to the centre of bank scrutiny."),
+  ("CISO", "Broad agent permissions and prompt injection now sit inside the examiner's view of AI resilience."),
+  ("Chief AI Officer", "Consequence and reversibility, rather than model sophistication, are becoming the measure banks are judged by."),
+  ("Head of Product", "Human-in-the-loop and human-on-the-loop designs are turning into features banks will ask for by name."),
+  ("BFSI Practice Head", "Outsourcing AI does not move accountability away from the bank, which raises the bar on what partners must evidence.")],
+ "uae-post-quantum-cryptography-banks-cbuae": [
+  ("CEO", "Post-quantum readiness has become a supervisory topic in the UAE before any deadline has been set."),
+  ("CTO", "Cryptography buried in payment switches, card systems and apps is now in scope for bank-wide transition plans."),
+  ("CDO", "Data that must stay confidential for decades is now treated as exposed to future quantum decryption."),
+  ("CISO", "A complete cryptographic inventory is becoming the first thing UAE supervisors will expect banks to have."),
+  ("Chief AI Officer", "Long-lived AI training data and models share the same long-term encryption exposure as customer records."),
+  ("Head of Product", "Crypto-agility is turning from an engineering preference into a product attribute banks look for."),
+  ("BFSI Practice Head", "The UAE move signals multi-year transition programmes across Gulf banks, with vendors' quantum-safe roadmaps under the spotlight.")],
+ "rba-payments-review-priorities-debit-amex-apple-pay": [
+  ("CEO", "Australia's central bank is moving from card pricing to market structure, which reshapes where value sits in payments."),
+  ("CTO", "Provisioning both debit networks in wallets and online channels is becoming a technical question with regulatory weight."),
+  ("CDO", "Routing, fee and token data are likely to be requested as the RBA builds the evidence for its options."),
+  ("CISO", "The RBA's call for post-quantum cryptography extends resilience expectations across terminals, switches and card systems."),
+  ("Chief AI Officer", "Agentic commerce payments are now formally on a central bank's assessment list, though not yet its priority list."),
+  ("Head of Product", "Wallet access terms and network choice may change, altering the economics behind card and wallet products."),
+  ("BFSI Practice Head", "Australian issuers and acquirers face two to three years of regulatory change in cards, wallets and routing.")],
  "malaysia-cyber-alert-rm10000-transfer-cap-what-banks-should-learn": [
   ("CEO", "Channel controls have become a regulatory lever, and that puts service commitments to bank clients in play."),
   ("CTO", "Transaction limits, service windows and cooling-off periods are turning into platform requirements, not bank settings."),

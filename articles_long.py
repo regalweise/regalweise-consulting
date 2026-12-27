@@ -1201,3 +1201,196 @@ LONG["malaysia-cyber-alert-rm10000-transfer-cap-what-banks-should-learn"] = {"up
         ("Has a cyberattack been confirmed at a Malaysian bank?", "As at 26 December 2026, no Malaysian bank or authority had publicly attributed the service limits to a cyberattack on a Malaysian bank. BNM has said the banking system remains on a sound footing and depositors' savings are safe."))
  + end("The Bottom Line", "Malaysia has chosen to accept short-term inconvenience in exchange for lower risk during a period of heightened threat. Whether or not attacks follow, the episode gives every bank a useful test: know in advance how you would slow your channels, who decides, how customers keep paying, and when normal service returns.")
  + sources(S_MY_JOINT, S_MY_BNM26, S_MY_SC, S_MY_MBB, S_MY_CIMB, S_MY_BOOST, S_MY_STAR, S_MY_BT, S_MY_BNMH, S_MY_IN, S_SG_MAS, S_SG_ACT)}
+
+
+# ---- Daily posts 2026-12-27 ----
+S_OCC_SI = ("OCC Bulletin 2026-54: Super Intelligence: Supervisory Framework (4 November 2026)", "https://occ.gov/news-issuances/bulletins/2026/bulletin-2026-54.html")
+S_OCC_MRM = ("OCC News Release 2026-29: OCC Issues Updated Model Risk Management Guidance (17 April 2026)", "https://occ.gov/news-issuances/news-releases/2026/nr-occ-2026-29.html")
+S_ML_SI = ("Morgan Lewis: OCC Issues AI Supervisory Framework for Bank Examination (7 December 2026)", "https://www.morganlewis.com/pubs/2026/12/occ-issues-ai-supervisory-framework-for-bank-examination")
+S_GT_SI = ("Greenberg Traurig: OCC Issues AI Supervisory Framework for Generative and Agentic Systems (20 November 2026)", "https://www.gtlaw.com/en/insights/2026/11/occ-issues-ai-supervisory-framework-for-generative-and-agentic-systems")
+S_FS_HEAR = ("FedScoop: Financial regulators confident on bank security, mostly mum on technical details (15 December 2026)", "https://fedscoop.com/ai-agents-banking-system-cybersecurity-risks-occ-fed-fdic/")
+S_CBUAE_PQC = ("CBUAE: CBUAE and UAE Cyber Security Council strengthen financial sector readiness for post-quantum cryptography (11 December 2026)", "https://centralbank.ae/media/n1ccennm/cbuae-and-uae-csc-strengthen-financial-sector-readiness-for-post-quantum-cryptography-en.pdf")
+S_KT_PQC = ("Khaleej Times: UAE banks, financial firms prepare for cybersecurity risks posed by quantum computing (11 December 2026)", "https://www.khaleejtimes.com/uae-banks-financial-firms-prepare-for-cybersecurity-risks-posed-by-quantum-computing")
+S_PQ_PQC = ("PostQuantum: CBUAE post-quantum cryptography initiative for the financial sector (11 December 2026)", "https://postquantum.com/quantum-policy/cbuae-pqc-financial-sector/")
+S_RBA_34 = ("RBA Media Release 2026-34: Review of Payments System Regulation (9 December 2026)", "https://www.rba.gov.au/media-releases/2026/mr-26-34.html")
+S_RBA_17 = ("RBA Media Release 2026-17: Review of Payments System Regulation (25 June 2026)", "https://www.rba.gov.au/media-releases/2026/mr-26-17.html")
+S_RBA_IP = ("RBA: Review of Payments System Regulation, Issues Prioritisation (December 2026)", "https://www.rba.gov.au/payments-and-infrastructure/regulatory-reviews/review-of-payments-system-regulation-2026/issues-prioritisation/")
+S_RBA_SUB = ("RBA: Summary of Submissions to the Issues Paper (6 October 2026)", "https://www.rba.gov.au/payments-and-infrastructure/regulatory-reviews/review-of-payments-system-regulation-2026/summary-of-submissions/pdf/summary-of-submissions-to-issues-paper.pdf")
+S_BRIGHT = ("Bright Law: Reserve Bank Review of Payments System Regulation issues priorities (14 December 2026)", "https://www.brightlaw.com.au/reserve-bank-review-of-payments-system-regulation-issues-priorities/")
+
+LONG["occ-ai-supervisory-framework-generative-agentic-ai-banks"] = {"updated": "2026-12", "style": "trend", "body": lead(
+ "US bank examiners now have a playbook for generative and agentic AI. The Office of the Comptroller of the Currency (OCC) issued Bulletin 2026-54, titled \"Super Intelligence: Supervisory Framework\", on 4 November 2026. It tells examiners how to scale their work to the consequences of each AI use, the authority it is given and the human oversight around it. "
+ "On 15 December, Comptroller Jonathan Gould told the Senate Banking Committee that banks face a growing level of AI-driven attacks. This report sets out three shifts the framework brings for banks in the US and for foreign banks with US federal branches.")
+ + keys("The framework guides examiners at national banks, federal savings associations and federal branches of foreign banks, and may be used for community banks.",
+        "It creates no new requirements; examiners judge each AI use by its consequences, the agency it is given and the human oversight around it.",
+        "Law firm summaries describe 16 components around six pillars and four illustrative risk tiers.",
+        "For agentic AI, attention falls on permissions, kill switches, logging and whether reviewers can really stop an action.")
+ + timeline("How US supervision of bank AI moved in 2026",
+            ("17 Apr", "Revised model risk guidance; generative and agentic AI out of scope"),
+            ("16 Sep", "CSBS publishes an AI framework for state supervisors"),
+            ("2 Oct", "Executive Order 14434 published in the Federal Register"),
+            ("4 Nov", "OCC Bulletin 2026-54: Super Intelligence framework"),
+            ("15 Dec", "Senate hearing: Comptroller flags AI-driven attacks", "now"),
+            ("2027", "OCC technology framework for examiners to roll out", "next"),
+            cap="Sources: OCC News Release 2026-29 and Bulletin 2026-54; Morgan Lewis (7 Dec 2026) for the CSBS date; FedScoop (15 Dec 2026).")
+ + h2n(1, "From model validation to consequence-based supervision")
+ + p("For more than a decade, US supervisors looked at bank analytics mainly through model risk management. In April 2026 the OCC replaced its long-standing 2011 guidance with revised interagency guidance that it expects to matter most to banks with more than $30 billion in assets, and said that non-compliance will not lead to supervisory criticism. "
+     "Crucially, it left generative and agentic AI out of scope, describing those models as novel and rapidly evolving, and said the OCC, the Federal Reserve and the FDIC plan to ask the industry for views on them.")
+ + p("The November framework fills that gap. It does not treat AI as a separate risk category or require a separate AI risk appetite; examiners fold AI into the risks they already assess. A chatbot that drafts internal notes and an agent that moves customer money are now explicitly different supervisory problems.")
+ + compare("Two OCC documents, two kinds of system", "Model risk guidance (Apr 2026)", "AI framework (Nov 2026)",
+           ("Covers", "Models other than generative and agentic AI", "Generative and agentic AI"),
+           ("Most relevant to", "Banks with over $30bn in assets", "All OCC-supervised banks, tailored"),
+           ("Status", "Guidance, not enforceable standards", "Examiner guide, no new expectations"),
+           ("Main lens", "Model development and validation", "Consequence, autonomy, oversight"),
+           cap="Sources: OCC News Release 2026-29 (17 Apr 2026); OCC Bulletin 2026-54 (4 Nov 2026).")
+ + quote("This supervisory framework does not establish supervisory expectations for banks.", "OCC Bulletin 2026-54")
+ + h2n(2, "Autonomy becomes a risk factor in its own right")
+ + p("According to Greenberg Traurig's summary of the OCC guide, the framework sets out four illustrative tiers. At one end are low-risk tools that stay fully under human control and touch no sensitive data; at the other are critical uses that act partly or fully on their own with high customer or financial impact. There is no scoring formula and no fixed set of controls per tier.")
+ + p("Placement depends on how serious and reversible decisions are, the use's impact, its autonomy and permissions, data sensitivity, explainability and whether it was built or bought. Payment agents, real-time credit decisions and systems that can release fraud holds are singled out for closer attention.")
+ + flow("The six pillars of the OCC framework",
+        ("Purpose", "Permitted use is defined"),
+        ("Risk", "Classify by consequence", "key"),
+        ("Control", "Controls match the tier"),
+        ("Oversight", "Humans can intervene"),
+        ("Resilience", "Detect, contain, recover"),
+        ("Assurance", "Test, challenge, audit"),
+        cap="Pillars as listed in Greenberg Traurig (20 Nov 2026) and Morgan Lewis (7 Dec 2026) summaries of the OCC guide.")
+ + matrix("Where examiner attention is likely to concentrate", ("Lower consequence", "Higher consequence"), ("Assisted", "Agentic"),
+          ("Watch permissions", "Agents acting alone on low-impact internal tasks"),
+          ("Closest scrutiny", "Payment agents, real-time credit, fraud-hold release"),
+          ("Lightest touch", "Assistive tools where a person does the work"),
+          ("Review before action", "Material outputs checked by an expert first"),
+          cap="RegalWeise view, drawing on the classification factors in the OCC framework as summarised by Greenberg Traurig. Not an OCC classification.")
+ + h2n(3, "Human oversight has to be real, and provable")
+ + p("The framework distinguishes a human in the loop, who reviews an action before it happens, from a human on the loop, who monitors and can step in. Either way, reviewers need the expertise, information, time and authority to reject, change, pause or halt an action. If the volume of approvals is too high for anyone to intervene meaningfully, the oversight may not count.")
+ + define("Human on the loop", "A person who monitors an AI system as it acts and has the authority and means to intervene, as opposed to approving each action in advance.")
+ + p("For agentic systems, the summaries list least-privilege permissions, rate limits, circuit breakers, kill switches, tested fallbacks and customer remediation, plus evidence to rebuild material actions: inputs, sources, tool calls, approvals and overrides. "
+     "Buying AI from a vendor does not generally move accountability away from the bank, and the framework also covers nested or fourth-party AI inside a supplier's service.")
+ + callout("Behind the hearing", "What the Comptroller told the Senate", "At the hearing on 15 December 2026, Comptroller Gould said the OCC is working on nearly a dozen items to make cyber examinations equal to AI-enabled threats from foreign adversaries, and that a technology framework to help examiners allocate resources by risk will be rolled out over 2027.")
+ + h2("What This Means for Banks")
+ + p("The framework is addressed to examiners, but banks will feel it in their next technology and risk reviews. It also reaches beyond US-owned banks: federal branches and agencies of foreign banks, including Gulf and Asian banks with US operations, fall within its definition of a bank.")
+ + actions("Five priorities for the next examination cycle",
+           ("Inventory", "Record every generative and agentic AI use with its data, permissions and degree of autonomy."),
+           ("Tier", "Rank uses by consequence and reversibility so that controls and testing match the risk."),
+           ("Evidence", "Keep logs that show what an agent did: inputs, tool calls, approvals and overrides."),
+           ("Staff the loop", "Check that reviewers have the time, information and authority to stop an action."),
+           ("Revisit vendors", "Cover model changes, incident notice, data use and fourth-party AI in contracts."))
+ + faqs(("What is OCC Bulletin 2026-54?", "It is the OCC's supervisory framework for banks' use of what it calls super intelligence, meaning generative and agentic AI, issued on 4 November 2026. It guides examiners in scaling their work to the consequences, autonomy and human oversight of each AI use and does not create new requirements for banks."),
+        ("Does the framework apply to community banks?", "Examiners may use it for community banks, tailoring their work to the bank's size, complexity and risk profile and to the nature and autonomy of each AI use. There is no asset threshold in the bulletin."),
+        ("How does it relate to model risk management guidance?", "The OCC's revised model risk guidance of April 2026 placed generative and agentic AI out of scope. The November framework covers those systems, while the model risk principles continue to apply to other models."))
+ + end("The Bottom Line", "US supervisors have chosen proportionality over prescription: the more an AI system can do on its own, and the more harm it could cause, the more evidence of control examiners will look for. Banks that can show what their AI does, who can stop it and how they know will find these examinations far easier.")
+ + sources(S_OCC_SI, S_OCC_MRM, S_GT_SI, S_ML_SI, S_FS_HEAR)}
+
+LONG["uae-post-quantum-cryptography-banks-cbuae"] = {"updated": "2026-12", "style": "briefing", "body": lead(
+ "The UAE has started preparing its financial sector for the day quantum computers can break today's encryption. On 11 December 2026 the Central Bank of the UAE (CBUAE) and the UAE Cyber Security Council announced joint work to make banks and other licensed firms ready for post-quantum cryptography, starting with an inventory of every cryptographic asset they use. "
+ "There is no migration deadline yet, but the message to banks in the UAE is clear: the assessment should begin now. This briefing covers what was announced, why it matters and how the UAE compares with other markets.")
+ + brief("At a glance",
+         "The CBUAE and the UAE Cyber Security Council announced the initiative on 11 December 2026, during GITEX Global in Dubai, after a workshop for banks operating in the UAE.",
+         "It covers CBUAE-regulated firms, including banks, insurers and reinsurers, finance companies, payment service providers and exchange houses.",
+         "The aim is a common framework for the transition spanning planning, implementation and verification, with an emphasis on crypto-agility.",
+         "Phase one is an inventory of cryptographic assets and a risk assessment, so that firms can set priorities by data sensitivity and system criticality.",
+         "No completion date has been announced. The work rests on the UAE National Encryption Policy and the executive regulation of the Encryption Law.")
+ + stats("The UAE initiative in brief",
+         ("11 Dec", "announcement by the CBUAE and the Cyber Security Council (2026)"),
+         ("5", "types of licensed firm named, from banks to exchange houses"),
+         ("3", "stages in the planned framework: plan, implement, verify"),
+         ("15%+", "of UAE critical infrastructure entities had begun moving to PQC, per the Head of Cybersecurity"),
+         cap="Sources: CBUAE press release (11 Dec 2026); PostQuantum (11 Dec 2026), reporting Dr Mohamed Al Kuwaiti's remarks at GITEX.")
+ + h2n(1, "What was announced")
+ + p("The CBUAE said it is working with the UAE Cyber Security Council to raise the financial sector's readiness to adopt post-quantum cryptography. The announcement followed a workshop for representatives of banks operating in the UAE, with speakers including Saif Humaid Al Dhaheri, the CBUAE's Assistant Governor for Banking Operations and Support Services, Dr Mohamed Al Kuwaiti, Head of Cybersecurity for the UAE Government, and Dr Najwa Aaraj, CEO of QuantumGate.")
+ + p("The initiative aims to set a common framework for the move to quantum-safe cryptography, covering legacy systems and data that must stay confidential for a long time. The CBUAE has not published a guideline or a deadline; for now the framework is an aim, and the first concrete step is the cryptographic inventory.")
+ + define("Post-quantum cryptography (PQC)", "Encryption and digital signature methods designed to withstand attacks by large quantum computers, which could break widely used public-key algorithms such as RSA and elliptic-curve cryptography.")
+ + define("Crypto-agility", "The ability to replace cryptographic algorithms, keys and certificates quickly, without redesigning the applications and devices that rely on them.")
+ + flow("The CBUAE's planned transition path",
+        ("Inventory", "Map cryptographic assets", "key"),
+        ("Prioritise", "Rank by data sensitivity and criticality"),
+        ("Plan", "Set the transition roadmap"),
+        ("Implement", "Move to quantum-safe methods"),
+        ("Verify", "Confirm the change works"),
+        cap="Source: CBUAE press release (11 Dec 2026). Inventory and prioritisation form phase one; later phases have not yet been defined in detail.")
+ + h2n(2, "Why banks cannot wait for a deadline")
+ + p("The risk is not only in the future. Information a bank encrypts today, such as customer records, account data or long-dated contracts, may need protecting for years or even decades, as the CBUAE noted. An attacker who copies encrypted data now could read it later once quantum decryption becomes practical, which is why supervisors want the work to start well before a capable quantum computer exists.")
+ + p("Replacing cryptography is also slow: it sits inside payment switches, card systems, hardware security modules, apps, certificates and vendor links. Most banks do not know where all of it is, which is why the UAE has started with an inventory.")
+ + quote("Post-quantum readiness is essential to protecting the UAE's digital infrastructure over the long term.", "Dr Mohamed Al Kuwaiti, Head of Cybersecurity for the UAE Government")
+ + h2n(3, "How the UAE compares")
+ + p("The UAE is not alone in turning to the quantum threat this month. In Australia, the Reserve Bank urged the payments industry on 9 December to move to post-quantum cryptography in line with national cyber agency guidance, and said it may revisit regulation if industry efforts look insufficient. In the US, senators pressed bank regulators on post-quantum timelines at a hearing on 15 December.")
+ + regions("Post-quantum signals from regulators, December 2026",
+           ("🇦🇪", "UAE", "Joint programme", "CBUAE and Cyber Security Council; inventory first, no deadline yet"),
+           ("🇦🇺", "Australia", "Industry urged", "Reserve Bank urges a move to PQC in line with national guidance"),
+           ("🇺🇸", "United States", "Timelines questioned", "Senators press bank regulators at the 15 December hearing"),
+           cap="Sources: CBUAE (11 Dec 2026); Reserve Bank of Australia Media Release 2026-34 (9 Dec 2026); FedScoop (15 Dec 2026).")
+ + scale("Post-quantum readiness stages",
+         ("Unaware", "No view of where cryptography is used"),
+         ("Inventoried", "Cryptographic assets and owners mapped"),
+         ("Prioritised", "Order set by data life and criticality"),
+         ("Agile", "Algorithms can be swapped without redesign"),
+         ("Migrated", "Quantum-safe methods live and verified"),
+         current=2, cap="RegalWeise view, not a CBUAE framework. The CBUAE's phase one corresponds to stages 2 and 3; the highlighted stage is where it starts.")
+ + h2("What This Means for Banks")
+ + p("For banks in the UAE, the inventory is the immediate task, and supervisors are likely to ask about it. Banks elsewhere in the Gulf and in Asia that serve UAE clients, or plan to enter the UAE market, should expect similar questions from their own regulators.")
+ + ul("<strong>Find the cryptography.</strong> Build an inventory across applications, infrastructure, hardware security modules, certificates and third-party connections, with an owner for each item.",
+      "<strong>Rank by data life.</strong> Data that must stay secret for many years, and systems that would be hardest to change, should move first.",
+      "<strong>Ask vendors now.</strong> Core banking, card, payment and security suppliers each need a credible quantum-safe roadmap; include it in contract renewals.",
+      "<strong>Design for agility.</strong> New systems should allow algorithms to be changed by configuration, so a later switch does not require a rebuild.",
+      "<strong>Report to the board.</strong> Treat the transition as a multi-year resilience programme with a budget and milestones, not a one-off IT task.")
+ + faqs(("What did the CBUAE announce on post-quantum cryptography?", "On 11 December 2026 the CBUAE and the UAE Cyber Security Council announced joint work to prepare CBUAE-regulated firms for post-quantum cryptography. The first phase is an inventory of cryptographic assets and an assessment of the related risks."),
+        ("Is there a deadline for UAE banks to migrate?", "No. The announcement set out a phased approach but no completion date. Banks were encouraged to begin assessing their exposure now."),
+        ("Which firms does the UAE initiative cover?", "It covers financial institutions regulated by the CBUAE, including banks, insurance and reinsurance companies, finance companies, payment service providers and exchange houses."))
+ + end("The Bottom Line", "The UAE has made post-quantum cryptography a supervisory topic before setting a deadline, which gives banks time to plan but no reason to delay. Those that complete a solid inventory now will be able to move in an orderly way when timelines arrive; those that wait may find the work far harder.")
+ + sources(S_CBUAE_PQC, S_KT_PQC, S_PQ_PQC, S_RBA_34, S_FS_HEAR)}
+
+LONG["rba-payments-review-priorities-debit-amex-apple-pay"] = {"updated": "2026-12", "style": "spotlight", "body": lead(
+ "Australia's payments regulator has chosen its next battles. On 9 December 2026 the Reserve Bank of Australia (RBA) said it will prioritise possible regulation in three areas: competition between debit card networks, competition between American Express and the four-party card schemes, and access to contactless payment functions on Apple devices. "
+ "Public consultation on options is expected from mid-2027. This spotlight explains what the RBA decided, what it set aside for later, and what it means for banks and card issuers in Australia and beyond.")
+ + keys("The RBA's Review of Payments System Regulation, launched on 25 June 2026, named three priority issues on 9 December 2026: debit network competition, American Express versus four-party networks, and access to contactless functions on Apple devices.",
+        "The RBA says each raises material competition and efficiency concerns, but prioritising an issue does not mean it will necessarily regulate.",
+        "Four-party scheme fees, the future of account-to-account payments and agentic commerce will be assessed further before the RBA decides whether to consider options.",
+        "The RBA urged the industry to move to post-quantum cryptography and said it may revisit regulation if industry efforts on AI and quantum threats fall short.",
+        "Any public consultation on regulatory options is expected to start from mid-2027.")
+ + stats("Australia's payments review in numbers",
+         ("3", "issues prioritised for possible regulation"),
+         ("12", "issues assessed in the RBA's prioritisation paper"),
+         ("75", "stakeholders made written submissions"),
+         ("Mid-2027", "earliest public consultation on options"),
+         cap="Sources: RBA Media Release 2026-34 (9 Dec 2026); RBA Issues Prioritisation paper (Dec 2026); RBA Summary of Submissions (6 Oct 2026).")
+ + h2("What the RBA Decided")
+ + p("The review followed changes to the Payment Systems (Regulation) Act 1998 that widened the payment systems and participants the RBA can oversee. It opened with an issues paper in June, took written submissions until 7 August and published a summary of submissions in October. The December paper sorts the issues into three groups.")
+ + table(("Approach", "Issues", "What happens next"),
+         ("Priority", "Debit network competition; Amex vs four-party networks; Apple contactless access", "Develop possible regulatory options; consult from mid-2027"),
+         ("Further assessment", "Four-party scheme fees; account-to-account payments; agentic commerce", "Gather more evidence, including on existing initiatives"),
+         ("Industry action urged", "Cryptography and resilience to AI and quantum threats", "Move to post-quantum cryptography; regulation may be revisited"),
+         ("Monitor", "Other topics, such as buy now, pay later and token portability", "Reconsider if significant issues arise"))
+ + timeline("Australia's payments review so far",
+            ("25 Jun 2026", "Review launched with an issues paper"),
+            ("7 Aug 2026", "Written submissions close"),
+            ("6 Oct 2026", "Summary of 75 submissions published"),
+            ("9 Dec 2026", "RBA names three priority issues", "now"),
+            ("Mid-2027", "Public consultation on options expected", "next"),
+            cap="Sources: RBA Media Releases 2026-17 and 2026-34; RBA Summary of Submissions.")
+ + h2("Priority 1: Competition Between Debit Networks")
+ + define("Dual-network debit card", "A debit card carrying two networks, usually eftpos and either Visa or Mastercard, so that a payment can be processed over either one.")
+ + p("Australia has pushed least-cost routing for years, letting merchants send dual-network debit payments over the cheaper network. Submissions summarised by the RBA argue that the gap is now in mobile wallets and online payments: when these cards were first tokenised, only the international networks were supported, and adding an eftpos token alongside an existing one remains difficult. "
+     "Some proposed requiring both networks in every form; others said wallet routing is improving and extending it everywhere could cost more than it saves.")
+ + h2("Priority 2: American Express and the Four-Party Schemes")
+ + p("American Express runs a three-party network and is outside Australia's interchange regulation. Stakeholders cited RBA estimates that three-party networks accounted for almost a quarter of the value of credit and charge card transactions in 2024, and argued that Amex's use of partner banks and third-party acquirers now looks much like a four-party model. Amex and some industry groups disagreed, saying it is a genuine competitor and that recent reforms should be given time to work.")
+ + h2("Priority 3: Contactless Access on Apple Devices")
+ + p("The third priority concerns access to the NFC chip on iPhones and Apple Watches. Many submissions said third-party wallets face restrictive or costly terms and that Apple Pay fees, which issuers pay, are not visible to merchants or consumers. Apple responded that Apple Pay is network-neutral, supported by more than 125 Australian financial institutions, and that its NFC and Secure Element platform has been open in Australia since October 2024.")
+ + regions("The three priorities at a glance",
+           ("🏧", "Debit networks", "Wallets and online", "Can eftpos compete in tokenised and online payments?"),
+           ("💳", "Amex vs four-party", "Almost a quarter", "Three-party share of credit and charge card value, 2024"),
+           ("📱", "Apple contactless", "125+ institutions", "Support Apple Pay in Australia, according to Apple"),
+           cap="Sources: RBA Media Release 2026-34; RBA Summary of Submissions (stakeholder and Apple statements, RBA estimates as cited).")
+ + callout("Regional angle", "What submissions borrowed from Europe and the UK", "Several stakeholders pointed to Europe, where fee-free access to host card emulation has allowed competing third-party wallets, and asked for similar terms in Australia. On American Express, some pointed to the UK's approach to three-party schemes that use third-party acquirers. These are stakeholder arguments, not RBA conclusions.")
+ + quote("prioritising an issue does not mean that the RBA will necessarily take regulatory action.", "Reserve Bank of Australia, 9 December 2026")
+ + h2("What This Means for Banks")
+ + p("For Australian issuers and acquirers, the decisions shape the next two to three years of card economics. For international banks and fintechs, Australia is again a test case for how far a central bank will go in regulating big technology platforms and global card schemes.")
+ + ul("<strong>Issuers.</strong> Expect scrutiny of how debit cards are provisioned in wallets and online. Plans to tokenise both networks will be easier to defend than plans to keep one.",
+      "<strong>Apple Pay economics.</strong> Wallet fees and terms could change if the RBA pursues fair-access rules. Banks should know what they pay today and what alternatives would cost.",
+      "<strong>Amex partner banks.</strong> Any interchange-like regulation of three-party networks would affect rewards cards issued with Amex.",
+      "<strong>Payments strategy.</strong> Account-to-account payments and agentic commerce remain under assessment, so investment cases should allow for regulation arriving later.",
+      "<strong>Resilience.</strong> The RBA's call to move to post-quantum cryptography applies across the payments chain, including terminals, switches and card systems.")
+ + faqs(("What are the RBA's payments regulation priorities?", "On 9 December 2026 the RBA said it will prioritise possible regulatory options for competition across debit card networks, competition between American Express and four-party networks, and access to contactless payment functions on Apple devices."),
+        ("When will the RBA consult on new payments rules?", "The RBA expects to begin any public consultation on regulatory options from mid-2027."),
+        ("Is the RBA regulating agentic commerce?", "Not yet. The RBA will further assess evidence on agentic commerce payments, along with four-party scheme fees and account-to-account payments, before deciding whether to consider regulatory options."))
+ + end("The Bottom Line", "Australia's central bank is turning from card prices to market structure: who controls the routing, the wallet and the network. Banks that understand their exposure to each of the three priorities now will be ready to shape the options when consultation opens in 2027.")
+ + sources(S_RBA_34, S_RBA_17, S_RBA_IP, S_RBA_SUB, S_BRIGHT)}

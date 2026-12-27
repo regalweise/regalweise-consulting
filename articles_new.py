@@ -2,6 +2,38 @@
 # Each: slug, cat, emoji, date (YYYY-MM), title, lead, sections[(h2, para, [bullets])], end=(heading, text)
 
 NEW = [
+dict(slug="occ-ai-supervisory-framework-generative-agentic-ai-banks", cat="Agentic AI", emoji="🤖", date="2026-12",
+ title="How US Examiners Will Judge Bank AI: The OCC's Framework for Generative and Agentic AI",
+ lead="The OCC has given its examiners a risk-based framework for generative and agentic AI. Three shifts for banks: consequence-based supervision, autonomy as a risk factor, and human oversight that must be real and provable.",
+ sections=[
+ ("What the OCC Issued", "OCC Bulletin 2026-54 of 4 November 2026 guides examiners on banks' use of generative and agentic AI.", [
+  "Examiners scale their work to each use's consequences, autonomy and human oversight",
+  "No new expectations or enforceable standards for banks",
+  "Covers national banks, federal savings associations and federal branches of foreign banks",
+  "Fills the gap left by the April 2026 model risk guidance"])],
+ end=("The Bottom Line", "The more an AI system can do on its own, and the more harm it could cause, the more evidence of control examiners will look for.")),
+
+dict(slug="uae-post-quantum-cryptography-banks-cbuae", cat="Risk Management", emoji="🔐", date="2026-12",
+ title="UAE Banks and the Quantum Threat: What the CBUAE's Post-Quantum Push Means",
+ lead="The CBUAE and the UAE Cyber Security Council have started preparing the financial sector for post-quantum cryptography, beginning with an inventory of cryptographic assets. What was announced, why it matters and how the UAE compares.",
+ sections=[
+ ("What Was Announced", "On 11 December 2026 the CBUAE and the UAE Cyber Security Council announced joint work on post-quantum readiness.", [
+  "Covers banks, insurers, finance companies, payment firms and exchange houses",
+  "A common framework spanning planning, implementation and verification",
+  "Phase one: an inventory of cryptographic assets and a risk assessment",
+  "No migration deadline announced yet"])],
+ end=("The Bottom Line", "The UAE has made post-quantum cryptography a supervisory topic before setting a deadline: time to plan, but no reason to delay.")),
+
+dict(slug="rba-payments-review-priorities-debit-amex-apple-pay", cat="Payments Transformation", emoji="💳", date="2026-12",
+ title="Australia's Payments Review: Debit Competition, Amex and Apple Pay Top the RBA's List",
+ lead="The Reserve Bank of Australia will prioritise debit network competition, American Express and access to Apple's contactless technology, with consultation from mid-2027. What it decided and what it means for banks.",
+ sections=[
+ ("What the RBA Decided", "On 9 December 2026 the RBA named three priority issues in its Review of Payments System Regulation.", [
+  "Competition across debit card networks",
+  "Competition between American Express and four-party networks",
+  "Access to contactless functions on Apple devices",
+  "Public consultation on options expected from mid-2027"])],
+ end=("The Bottom Line", "Australia's central bank is turning from card prices to market structure: who controls the routing, the wallet and the network.")),
 dict(slug="malaysia-cyber-alert-rm10000-transfer-cap-what-banks-should-learn", cat="Risk Management", emoji="🔒", date="2026-12",
  title="Malaysia's Cyber Alert: What the RM10,000 Transfer Cap Means for Banks",
  lead="After Malaysia raised its national cyber threat level, all banks capped instant transfers at RM10,000 and several narrowed online banking hours. What happened, how Singapore responded, and what banks elsewhere should learn.",
