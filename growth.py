@@ -107,6 +107,30 @@ LEADER_VIEW = {
              ("Chief AI Officer", "AI governance in banks is moving from policy documents to evidence supervisors can test.")],
 }
 LEADER_VIEW_POST = {
+ "ai-rules-for-banks-2027-tracker-fsb-mas-hkma-eu-fdic": [
+  ("CEO", "AI rulebooks across the FSB, Asia, the EU and the US now share a common core, which makes AI governance a cross-border selling point rather than a local cost."),
+  ("CTO", "Inventories, materiality ratings and intervention controls are becoming platform features that banks in several jurisdictions will expect as standard."),
+  ("CDO", "Data governance sits inside every regime on the tracker, so data lineage for AI systems is turning into regulatory evidence."),
+  ("CISO", "Supervisors are treating AI-related cyber risk and AI-enabled attacks as one topic, with the FDIC asking directly about both."),
+  ("Chief AI Officer", "Agentic AI is the open question in 2027, with MAS consulting, the HKMA drafting and US examiners already asking how agents can be stopped."),
+  ("Head of Product", "AI features sold to banks will increasingly be judged against dated obligations in Singapore and the EU, not only against general principles."),
+  ("BFSI Practice Head", "Banks operating across several of these markets face a multi-year AI compliance programme with deadlines from January 2027 to October 2028.")],
+ "bnm-rmit-explained-risk-management-in-technology-malaysia": [
+  ("CEO", "RMiT makes technology resilience in Malaysia a measurable board-level obligation, with downtime limits and testing cycles that shape client expectations."),
+  ("CTO", "Stand-in processing, early-warning mechanisms and the 4-hour downtime limit are turning into hard architecture requirements for Malaysian banks."),
+  ("CDO", "Quarterly availability reporting from October 2027 means banks will need clean, auditable data on system performance."),
+  ("CISO", "The NCII Code of Practice adds a statutory layer under the Cyber Security Act 2024, including six-hour incident reporting to NC4."),
+  ("Chief AI Officer", "RMiT's prior-consultation rule for emerging technology on critical systems brings AI deployments in Malaysian banks under the same gate as public cloud."),
+  ("Head of Product", "Kill switches, default limits for new customers and credential reissue after fraud are product features RMiT already expects."),
+  ("BFSI Practice Head", "Two revisions in a year and 2027 deadlines put RMiT work high on Malaysian banks' technology agendas.")],
+ "apra-2026-bank-stress-test-results-cet1-cyber-scenario": [
+  ("CEO", "Australian supervisors now test cyber attacks alongside recessions, which puts operational resilience inside the capital conversation."),
+  ("CTO", "A cyber incident at an offshore operation was part of the scenario, showing that group technology dependencies are now stress-tested."),
+  ("CDO", "Stress results depend on banks' own models and data, and APRA's feedback will expose gaps in both."),
+  ("CISO", "Cyber risk has moved from a separate operational exercise into the scenarios that determine how much capital banks need."),
+  ("Chief AI Officer", "Reports that APRA is developing a test for AI-enabled cyber attacks point to AI threats becoming a formal stress-testing input."),
+  ("Head of Product", "Repricing products was one of the levers banks modelled to rebuild capital, so pricing flexibility is part of resilience planning."),
+  ("BFSI Practice Head", "Australia's major banks face closer review of recovery and exit plans and of stress-testing capability after these results.")],
  "occ-ai-supervisory-framework-generative-agentic-ai-banks": [
   ("CEO", "US bank buyers will now weigh AI products by how much autonomy they hand over, not only by what they promise."),
   ("CTO", "Logging, permissioning and kill-switch capabilities are becoming part of what examiners expect AI platforms to support."),

@@ -2,6 +2,36 @@
 # Each: slug, cat, emoji, date (YYYY-MM), title, lead, sections[(h2, para, [bullets])], end=(heading, text)
 
 NEW = [
+dict(slug="ai-rules-for-banks-2027-tracker-fsb-mas-hkma-eu-fdic", cat="Agentic AI", emoji="🧭", date="2026-12",
+ title="AI Rules for Banks in 2027: A Tracker of What Is Final, Delayed and Still Open",
+ lead="The FSB, MAS, the HKMA, the EU and US examiners have all set out AI expectations for banks. What is final, which dates are running and what remains open on agentic AI.",
+ sections=[
+ ("Where the Rules Stand", "Most AI rulebooks for banks were written in the second half of 2026.", [
+  "FSB: 12 sound practices finalised on 15 October 2026",
+  "MAS: AI risk management guidelines take effect on 7 October 2027",
+  "EU: Annex III high-risk obligations apply from 2 December 2027",
+  "US: FDIC comments on IT examinations due 15 January 2027"])],
+ end=("The Bottom Line", "AI regulation for banks is converging on the same few controls, even as dates and legal forms differ.")),
+dict(slug="bnm-rmit-explained-risk-management-in-technology-malaysia", cat="Risk Management", emoji="🛡️", date="2026-12",
+ title="Bank Negara Malaysia's RMiT Explained: What the Technology Risk Rules Require of Banks",
+ lead="A guide to Bank Negara Malaysia's Risk Management in Technology policy: who it covers, the downtime limits, cyber testing, cloud and digital services rules, the 2025 and 2026 changes and the 2027 deadlines.",
+ sections=[
+ ("What RMiT Requires", "RMiT is Bank Negara Malaysia's main policy document on technology and cyber risk.", [
+  "No more than 4 hours of unplanned downtime a year on critical systems",
+  "Quarterly vulnerability assessments and annual penetration tests",
+  "A Code of Practice for critical infrastructure entities since September 2026",
+  "Stand-in processing required by 30 September 2027"])],
+ end=("The Bottom Line", "RMiT turns technology resilience in Malaysia into measurable obligations: hours of downtime, testing cycles and reporting deadlines.")),
+dict(slug="apra-2026-bank-stress-test-results-cet1-cyber-scenario", cat="Risk Management", emoji="📉", date="2026-12",
+ title="APRA's Toughest Bank Stress Test in Numbers: What the 2026 Results Tell Banks",
+ lead="Australia's five largest banks came through APRA's most severe stress test, with CET1 falling from 12.2% to 8.3% in a scenario of recession, a housing slump and a cyber attack. The numbers and the lessons.",
+ sections=[
+ ("What the Test Found", "APRA published the results of its 2026 trans-Tasman bank stress test on 18 December 2026.", [
+  "Five banks, about 80% of Australian bank lending",
+  "Aggregate CET1 fell from 12.2% to 8.3% before mitigating actions",
+  "Modelled credit losses of $153 billion over five years",
+  "A cyber attack was built into the scenario"])],
+ end=("The Bottom Line", "Operational and cyber shocks now sit inside the stress scenarios that determine how much capital is enough.")),
 dict(slug="occ-ai-supervisory-framework-generative-agentic-ai-banks", cat="Agentic AI", emoji="🤖", date="2026-12",
  title="How US Examiners Will Judge Bank AI: The OCC's Framework for Generative and Agentic AI",
  lead="The OCC has given its examiners a risk-based framework for generative and agentic AI. Three shifts for banks: consequence-based supervision, autonomy as a risk factor, and human oversight that must be real and provable.",

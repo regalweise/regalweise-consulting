@@ -1394,3 +1394,220 @@ LONG["rba-payments-review-priorities-debit-amex-apple-pay"] = {"updated": "2026-
         ("Is the RBA regulating agentic commerce?", "Not yet. The RBA will further assess evidence on agentic commerce payments, along with four-party scheme fees and account-to-account payments, before deciding whether to consider regulatory options."))
  + end("The Bottom Line", "Australia's central bank is turning from card prices to market structure: who controls the routing, the wallet and the network. Banks that understand their exposure to each of the three priorities now will be ready to shape the options when consultation opens in 2027.")
  + sources(S_RBA_34, S_RBA_17, S_RBA_IP, S_RBA_SUB, S_BRIGHT)}
+
+# ---- Daily posts, 28 December 2026 ----
+S_FSB_AI = ("FSB: FSB finalises sound practices for the responsible adoption of AI (15 October 2026)", "https://www.fsb.org/2026/10/fsb-finalises-sound-practices-for-the-responsible-adoption-of-artificial-intelligence/")
+S_MAS_AI = ("MAS: Supervisory expectations on responsible AI adoption by financial institutions (7 October 2026)", "https://www.mas.gov.sg/news/media-releases/2026/mas-sets-out-supervisory-expectations-on-responsible-ai-adoption-by-financial-institutions")
+S_HKMA_ART = ("HKMA: \"ART\" Framework to promote responsible A.I. adoption (15 October 2026)", "https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/10/20261015-3/")
+S_EU_1744 = ("EUR-Lex: Regulation (EU) 2026/1744, Digital Omnibus on AI (8 July 2026)", "https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng/xhtml")
+S_FDIC_RFI = ("Federal Register: FDIC Request for Information Regarding Information Technology Exams (FR Doc. 2026-24372)", "https://public-inspection.federalregister.gov/2026-24372.pdf")
+S_CFM_RFI = ("Consumer Finance Monitor (Ballard Spahr): FDIC seeks public input on modernising IT examinations (18 December 2026)", "https://www.consumerfinancemonitor.com/2026/12/18/fdic-seeks-public-input-on-modernizing-it-examinations-and-addressing-emerging-technology-risks/")
+S_BIS_MACKLEM = ("BIS: Tiff Macklem, Financial stability in the age of AI (17 December 2026)", "https://www.bis.org/speeches/20261217-financial-stability-age-ai")
+
+LONG["ai-rules-for-banks-2027-tracker-fsb-mas-hkma-eu-fdic"] = {"updated": "2026-12", "style": "tracker", "body": lead(
+ "Banks go into 2027 with more AI rulebooks than ever, and most of them were written in the last six months. Global standard setters, Asian supervisors, the European Union and US examiners have each set out what they expect, and several clocks are now running. "
+ "On 17 December the Bank for International Settlements published a speech by Bank of Canada Governor Tiff Macklem, who chairs the Financial Stability Board's vulnerabilities committee, describing the outlook for AI in finance as a flashing yellow light. This tracker sets out what is final, what has been delayed and what is still open.")
+ + keys("The FSB finalised 12 sound practices for responsible AI adoption on 15 October 2026; they are not binding but boards are strongly encouraged to reference them.",
+        "MAS Guidelines on AI Risk Management take effect on 7 October 2027, with later sections expected by 7 October 2028; MAS plans to consult on agentic AI guidance in 2027.",
+        "The EU's Digital Omnibus on AI moved high-risk obligations for Annex III systems to 2 December 2027 and for Annex I systems to 2 August 2028.",
+        "Comments on the FDIC's request for information on IT examinations, which asks about agentic AI, are due by 15 January 2027.",
+        "The HKMA has promised a discussion paper on supervising agentic AI, including a registry of material AI agents.")
+ + tracker("AI rules for banks: status at the end of 2026",
+           ("8 Jul 2026", "EU Digital Omnibus on AI adopted (Regulation 2026/1744)", "in force"),
+           ("7 Oct 2026", "MAS Guidelines on AI Risk Management issued", "final"),
+           ("15 Oct 2026", "FSB sound practices for responsible AI adoption", "final"),
+           ("15 Oct 2026", "HKMA ART framework; agentic AI discussion paper to follow", "proposed"),
+           ("4 Nov 2026", "OCC supervisory framework for generative and agentic AI", "final"),
+           ("1 Dec 2026", "FDIC request for information on IT exams", "consultation"),
+           cap="Sources: Regulation (EU) 2026/1744; MAS media release (7 Oct 2026); FSB press release (15 Oct 2026); HKMA press release (15 Oct 2026); OCC Bulletin 2026-54; Federal Register Doc. 2026-24372.")
+ + h2("The Global Baseline: the FSB's 12 Sound Practices")
+ + p("The FSB's final report follows a consultation launched in June 2026. It groups 12 practices into two sets. The first covers organisation-wide governance: the role of the board and senior management, a governance framework, building AI into risk management and documentation, and continuous learning. The second covers the lifecycle of each use: materiality assessment, technology selection, data governance, explainability, performance evaluation, human oversight, AI-related cyber and ICT risk, and dependencies on third-party AI.")
+ + p("The practices are described as a toolkit that institutions can tailor, not a rulebook. Their weight comes from who wrote them: national supervisors from the FSB's member jurisdictions, who are likely to use them as a reference point when they write or apply their own expectations.")
+ + quote("It's a flashing yellow light.", "Tiff Macklem, Governor of the Bank of Canada, in a speech published by the BIS on 17 December 2026")
+ + h2("Asia: Singapore Sets Dates, Hong Kong Turns to Agents")
+ + p("MAS has gone furthest in Asia. Its Guidelines on AI Risk Management, issued on 7 October 2026 after a consultation in November 2025, apply to all financial institutions and all forms of AI. Institutions should meet the expectations in Sections 3 and 4 from 7 October 2027, and those in Sections 5 and 6 by 7 October 2028. MAS expects an inventory of AI use, an assessment of each use case's risk materiality and controls in proportion to the risk. It does not require a dedicated AI committee, and it is clear that firms stay accountable for AI supplied by third parties.")
+ + p("The HKMA's ART framework, announced on 15 October and standing for accountability, resilience and trust, takes a different route. It pairs new supervisory guidance on responsible AI adoption with further testing of agentic AI in its sandbox, where more than 60% of second-cohort use cases explored agentic AI. A discussion paper is due on a proposed supervisory framework for agentic AI governance, covering intent-anchored accountability, a registry of material AI agents and intervention mechanisms. No date has been given.")
+ + regions("Where each regime stands",
+           ("🌐", "FSB", "12 practices", "Final; non-binding reference for boards"),
+           ("🇸🇬", "Singapore", "7 Oct 2027", "MAS guidelines take effect; agentic AI consultation in 2027"),
+           ("🇭🇰", "Hong Kong", "Paper pending", "HKMA discussion paper on agentic AI governance"),
+           ("🇪🇺", "EU", "2 Dec 2027", "Annex III high-risk obligations apply"),
+           ("🇺🇸", "US", "15 Jan 2027", "FDIC comment deadline on IT exams"),
+           cap="Sources: FSB (15 Oct 2026); MAS (7 Oct 2026); HKMA (15 Oct 2026); Regulation (EU) 2026/1744; Consumer Finance Monitor (18 Dec 2026).")
+ + h2("Europe: More Time, Same Destination")
+ + p("The EU did not soften the AI Act's high-risk regime; it moved the dates. Regulation (EU) 2026/1744, adopted on 8 July 2026, says the high-risk obligations apply from 2 December 2027 for systems classified as high-risk under Article 6(2) and Annex III, and from 2 August 2028 for those under Article 6(1) and Annex I. Annex III is where most bank uses sit, including the assessment of individuals' creditworthiness. The amendment also reshapes the AI literacy duty and simplifies registration of some systems.")
+ + define("Annex III high-risk system", "An AI system used in one of the areas listed in Annex III of the EU AI Act, such as credit decisions about individuals, which must meet requirements on risk management, data, documentation, human oversight and accuracy before use.")
+ + h2("United States: Examiners First, Rules Later")
+ + p("US agencies are working through examination practice rather than new rules. The OCC's framework of 4 November tells examiners how to scale their work to each AI use. The FDIC's request for information, dated 27 November and published on 1 December, asks 25 questions on how IT examinations should change, including how to assess risk management for agentic and frontier AI, external AI-enabled threats, post-quantum migration and reliance on a narrow base of third-party technology providers. Comments are due on 15 January 2027.")
+ + timeline("Dates to put in the diary",
+            ("15 Jan 2027", "FDIC comments on IT examinations close", "next"),
+            ("2027", "MAS consults on agentic AI guidance"),
+            ("7 Oct 2027", "MAS guidelines, Sections 3 and 4, take effect"),
+            ("2 Dec 2027", "EU AI Act Annex III high-risk obligations apply"),
+            ("2 Aug 2028", "EU AI Act Annex I high-risk obligations apply"),
+            ("7 Oct 2028", "MAS guidelines, Sections 5 and 6, expected"),
+            cap="Sources: Consumer Finance Monitor; MAS (7 Oct 2026); Regulation (EU) 2026/1744, Article 113.")
+ + h2("What This Means for Banks")
+ + p("The regimes differ in form, but they ask for the same building blocks: an inventory, a way to rank uses by materiality, controls and human oversight in proportion to risk, and accountability for third-party AI. A bank that operates in Singapore, Hong Kong, the EU and the US can build these once and map them to each rulebook, rather than running four separate programmes.")
+ + actions("Five priorities for 2027",
+           ("Map", "Link each AI use in the inventory to the regimes that apply to it and their dates."),
+           ("Rank", "Use one materiality method that can satisfy MAS, the FSB practices and EU high-risk classification."),
+           ("Prepare for agents", "Record the permissions, tools and intervention points of every agentic system before supervisors ask."),
+           ("Respond", "Banks with US operations should decide whether to comment to the FDIC by 15 January 2027."),
+           ("Review suppliers", "Bring third-party and embedded AI into contracts, assurance and exit plans."))
+ + faqs(("What are the FSB's sound practices for AI?", "They are 12 practices for the responsible adoption of AI by financial institutions, published in final form on 15 October 2026. They cover organisation-wide governance and the lifecycle of each AI use, including materiality assessment, data governance, human oversight, cyber risk and third-party AI. They are not binding, but the FSB strongly encourages boards to reference them."),
+        ("When do the MAS AI risk management guidelines take effect?", "On 7 October 2027. Financial institutions should meet the expectations in Sections 3 and 4 from that date, and those in Sections 5 and 6 by 7 October 2028."),
+        ("Has the EU delayed the AI Act for banks?", "The Digital Omnibus on AI moved the application date of high-risk obligations. For Annex III systems, which include credit decisions about individuals, they now apply from 2 December 2027."))
+ + end("The Bottom Line", "AI regulation for banks is converging on the same few controls, even as dates and legal forms differ. Banks that treat 2027 as one programme, built around a good inventory and a clear view of each system's autonomy, will meet each deadline as it arrives.")
+ + sources(S_FSB_AI, S_MAS_AI, S_HKMA_ART, S_EU_1744, S_FDIC_RFI, S_CFM_RFI, S_OCC_SI, S_BIS_MACKLEM)}
+
+S_BNM_RMIT_NEWS = ("Bank Negara Malaysia: Revised Policy Document on Risk Management in Technology (RMiT)", "https://www.bnm.gov.my/news/revised-policy-document-on-risk-management-in-technology-rmit/")
+S_BNM_RMIT_PD = ("Bank Negara Malaysia: Risk Management in Technology (RMiT) policy document, BNM/RH/PD 028-98", "https://www.bnm.gov.my/documents/20124/938039/pd-rmit-sep26.pdf")
+S_AG_RMIT = ("Allen & Gledhill: Bank Negara Malaysia revises Risk Management in Technology Policy Document (2 October 2026)", "https://www.allenandgledhill.com/perspectives/publications/bulletins-malaysia/2026/bank-negara-malaysia-revises-risk-management-in-technology-policy-document/")
+S_PWC_RMIT = ("PwC Malaysia: 2025 updates to BNM RMiT", "https://www.pwc.com/my/en/assets/pdf/2025-updates-bnm-rmit-risk-management-in-technology.pdf")
+S_BNM_DEC20 = ("Bank Negara Malaysia: Ensuring Safe and Reliable Access to Financial Services (20 December 2026)", "https://www.bnm.gov.my/news/ensuring-safe-and-reliable-access-to-financial-services/")
+
+LONG["bnm-rmit-explained-risk-management-in-technology-malaysia"] = {"updated": "2026-12", "style": "explainer", "body": lead(
+ "If you run technology, cyber security or digital channels at a bank in Malaysia, one document sets the bar: Bank Negara Malaysia's policy document on Risk Management in Technology, known as RMiT. It covers everything from the board's technology risk appetite to how long a critical system may be down, how often systems must be tested by attackers and what to do when a customer's account is compromised. "
+ "This guide explains what RMiT is, who it applies to, what it requires, what changed in the latest revisions and which dates matter next. It is written for banks in Malaysia and for the technology firms and international banks that serve them.")
+ + brief("At a glance",
+         "RMiT is Bank Negara Malaysia's main policy document on technology and cyber risk for financial institutions. The current version supersedes the one issued on 1 June 2023.",
+         "Bank Negara revised RMiT in November 2025, effective 28 November 2025, and updated it on 25 September 2026 to add a Code of Practice for National Critical Information Infrastructure entities.",
+         "Critical systems may have no more than 4 hours of cumulative unplanned downtime over a rolling 12 months, and no more than 120 minutes per incident.",
+         "Banks need early-warning mechanisms and stand-in processing by 30 September 2027, and quarterly availability reporting from 15 October 2027.",
+         "Cyber testing includes quarterly vulnerability assessments, annual intelligence-led penetration tests and a red team exercise at least once every three years.")
+ + define("RMiT", "Risk Management in Technology, Bank Negara Malaysia's policy document BNM/RH/PD 028-98. It sets requirements, marked S, and guidance, marked G, on how financial institutions in Malaysia govern and manage technology and cyber risk.")
+ + h2("What RMiT Is and Why It Matters")
+ + p("Bank Negara Malaysia uses RMiT to make sure that the digital services Malaysians rely on are secure and available, and that institutions can recover quickly when things go wrong. Its stated aims are to strengthen how financial institutions manage technology and cyber risks, to improve service availability and resilience, and to keep public trust in the security of the financial system.")
+ + p("The document matters well beyond the IT department. It assigns duties to the board, senior management and the Chief Information Security Officer, and it shapes how banks buy cloud services, launch mobile apps and contract with technology vendors. For a technology firm selling to a Malaysian bank, RMiT is in effect part of the specification.")
+ + h2("Who RMiT Applies To")
+ + p("RMiT applies to all financial institutions as the document defines them, which includes licensed banks, Islamic banks and investment banks. Some parts are narrowed for smaller or different types of firm. Designated payment system operators, eligible e-money issuers, non-bank registered merchant acquirers and certain other entities are excluded from Part C and two of the appendices, and some requirements on digital services and technology audits do not apply to them unless they are designated as national critical infrastructure.")
+ + p("Since the September 2026 update, a further layer applies to banks and other institutions that Bank Negara designates as National Critical Information Infrastructure (NCII) entities in the banking and finance sector, under Malaysia's Cyber Security Act 2024.")
+ + define("NCII entity", "An organisation designated as running National Critical Information Infrastructure. In Malaysia's banking and finance sector, Bank Negara designates these entities, and the Code of Practice in RMiT Appendix 12 applies to them.")
+ + h2("How the Document Is Structured")
+ + flow("The structure of RMiT",
+        ("Part A", "Overview, scope, definitions and supersession"),
+        ("Part B", "Policy requirements, from governance to security awareness", "key"),
+        ("Part C", "Notification, cloud and emerging technology, gap analysis"),
+        ("Appendices", "12 appendices, including control measures and the NCII Code of Practice"),
+        cap="Source: Bank Negara Malaysia, RMiT policy document BNM/RH/PD 028-98.")
+ + p("Part B is the heart of the document. Its sections cover governance, technology risk management, technology operations management, cybersecurity management, digital services, technology audits, external party assurance and security awareness. The appendices set out detailed control measures, for example for self-service terminals, digital services, mobile applications, cybersecurity, cloud services and fraud detection.")
+ + h2("The Key Requirements, Area by Area")
+ + p("<strong>Governance.</strong> The board approves the institution's technology risk appetite, and technology strategic plans must cover at least three years. A board-level committee must include at least one member with technology experience. Institutions need an independent, enterprise-wide technology risk management function and must designate a CISO who is independent from day-to-day technology operations and appropriately certified.")
+ + p("<strong>Availability.</strong> This is where RMiT is most specific. For critical systems, cumulative unplanned downtime affecting customers or counterparties must not exceed 4 hours over a rolling 12 months, and the maximum tolerable downtime is 120 minutes per incident. Disruptions affecting 5% or more of expected daily customers or transactions must be escalated to senior management.")
+ + stats("RMiT's availability and response thresholds",
+         ("4 hrs", "maximum cumulative unplanned downtime for critical systems, rolling 12 months"),
+         ("120 min", "maximum tolerable downtime per incident"),
+         ("5%", "share of daily customers or transactions that triggers escalation"),
+         ("6 hrs", "for NCII entities to submit a cyber incident report to the NC4 portal"),
+         cap="Source: Bank Negara Malaysia, RMiT policy document, paragraphs 10.31 and 10.32 and Appendix 12, paragraph 18.1.3.")
+ + p("<strong>Cyber resilience.</strong> Institutions need a cyber resilience framework, a cyber risk management function, a security operations centre and a cyber incident response plan, with an annual cyber drill. Appendix 5 requires quarterly vulnerability assessments, annual intelligence-led penetration tests and a compromise assessment of critical systems at least once every three years, with the security operations centre running 24 hours a day. A red team exercise is required at least once every three years.")
+ + p("<strong>Cloud and emerging technology.</strong> A risk assessment is required before adopting cloud services. Before using public cloud or an emerging technology for a critical system for the first time, an institution must consult Bank Negara, and it must include its cloud roadmap in its annual outsourcing plan.")
+ + p("<strong>Digital services.</strong> Appendix 3 sets controls for online and mobile banking, including a conservative default transaction limit for new customers, such as RM1,000 a day. Customers must have a secure self-service kill switch to suspend their accounts, and institutions must notify customers and reissue credentials after fraud or a data compromise.")
+ + p("<strong>Audit and assurance.</strong> The technology audit plan is reviewed every year by certified auditors. A data centre resilience and risk assessment and a network resilience and risk assessment are required at least once every three years or when there is a material change.")
+ + compare("RMiT main body and the NCII Code of Practice", "RMiT main body", "Appendix 12 Code of Practice",
+           ("Applies to", "Financial institutions as defined", "NCII entities designated by Bank Negara"),
+           ("Legal basis", "Bank Negara's policy powers", "Cyber Security Act 2024, binding once endorsed by NACSA"),
+           ("Incident reporting", "Notify Bank Negara under its policy documents", "Email NC4 at once; full report within 6 hours"),
+           ("Cyber audit", "Annual technology audit plan", "Cyber security audit at least every two years"),
+           cap="Sources: RMiT policy document, paragraphs 11.18 and 13.2 and Appendix 12; Allen & Gledhill (2 Oct 2026).")
+ + h2("What Changed in 2025 and 2026")
+ + p("Bank Negara revised RMiT in November 2025, with effect from 28 November 2025 unless a paragraph says otherwise. According to PwC Malaysia's summary, the revision added stand-in processing for the least substitutable services, stronger testing expectations, mandatory identification of critical technology functions and their interdependencies, reinforced CISO independence, software bills of materials and open-source security policies, and an annual review of fraud playbooks.")
+ + p("On 25 September 2026, Bank Negara updated the document again to add Appendix 12, a Code of Practice for NCII entities endorsed by Malaysia's National Cyber Security Agency (NACSA). According to Allen & Gledhill, the Code becomes legally binding on designated entities once endorsed by NACSA's Chief Executive and takes precedence over general RMiT requirements where they overlap. Entities may use alternative measures if they can show NACSA an equivalent or higher level of protection.")
+ + timeline("RMiT: the dates that matter",
+            ("1 Jun 2023", "Previous RMiT issued"),
+            ("28 Nov 2025", "Revised RMiT takes effect"),
+            ("25 Sep 2026", "Update adds the NCII Code of Practice"),
+            ("20 Dec 2026", "Bank Negara statement on cyber precautions", "now"),
+            ("30 Sep 2027", "Early warning and stand-in processing in place", "next"),
+            ("15 Oct 2027", "Quarterly availability reporting begins", "next"),
+            cap="Sources: RMiT policy document; Bank Negara Malaysia news releases; Allen & Gledhill (2 Oct 2026).")
+ + callout("Regional angle", "Why RMiT is in the news in Malaysia this December", "On 20 December 2026, as banks in Malaysia took extra precautions against heightened cyber threats, Bank Negara said some digital banking and payment services might be adjusted or disrupted, that this did not reflect concerns about the safety of deposits, and that institutions were expected to keep customers informed and offer alternatives such as ATMs and branches. Our earlier analysis covers <a href=\"malaysia-cyber-alert-rm10000-transfer-cap-what-banks-should-learn.html\">the RM10,000 transfer cap</a>. Episodes like this are exactly what RMiT's availability, incident response and customer communication requirements are designed for.")
+ + scale("Where banks typically stand against RMiT",
+         ("Documented", "Policies exist and map to RMiT paragraphs"),
+         ("Measured", "Downtime, testing and incidents tracked against thresholds"),
+         ("Tested", "Drills, red teaming and recovery proven in practice"),
+         ("Resilient", "Stand-in processing and early warning working end to end"),
+         current=2, cap="RegalWeise view, not a Bank Negara Malaysia framework. The highlighted stage reflects where the 2027 requirements push most banks next.")
+ + h2("What This Means for Banks")
+ + p("For banks in Malaysia, RMiT is a living document: it has changed twice in a year, and the 2027 dates are close. For regional and international banks with Malaysian subsidiaries, and for the technology firms that serve them, it is a useful benchmark because it is more specific than most rulebooks on availability and testing.")
+ + actions("Five things to do now",
+           ("Re-map", "Check internal policies against the current RMiT paragraph numbers and Appendix 12, not the 2023 text."),
+           ("Measure", "Track unplanned downtime on critical systems against the 4-hour and 120-minute limits."),
+           ("Build", "Plan stand-in processing and early-warning mechanisms to be live before 30 September 2027."),
+           ("Report", "Set up the data and sign-off needed for quarterly availability reporting from October 2027."),
+           ("Contract", "Make sure cloud and technology contracts cover RMiT's service-level and incident-disclosure terms."))
+ + faqs(("What is RMiT in Malaysia?", "RMiT is Bank Negara Malaysia's policy document on Risk Management in Technology. It sets the requirements financial institutions in Malaysia must meet on technology governance, cyber security, system availability, cloud, digital services and technology audits."),
+        ("What is the RMiT downtime limit?", "For critical systems, cumulative unplanned downtime affecting customers or counterparties must not exceed 4 hours on a rolling 12-month basis, and the maximum tolerable downtime is 120 minutes per incident."),
+        ("What is Appendix 12 of RMiT?", "Appendix 12 is a Code of Practice for National Critical Information Infrastructure entities designated by Bank Negara Malaysia in the banking and finance sector. It was added on 25 September 2026 and supports compliance with the Cyber Security Act 2024."))
+ + end("The Bottom Line", "RMiT turns technology resilience in Malaysia into measurable obligations: hours of downtime, testing cycles and reporting deadlines. Banks that treat it as an operating standard, not a compliance checklist, will be better placed when the 2027 requirements arrive and when the next disruption tests them.")
+ + sources(S_BNM_RMIT_NEWS, S_BNM_RMIT_PD, S_AG_RMIT, S_PWC_RMIT, S_BNM_DEC20)}
+
+S_APRA_ST = ("APRA: 2026 trans-Tasman Bank Stress Test (information paper, 18 December 2026)", "https://www.apra.gov.au/news-and-publications/2026-trans-tasman-bank-stress-test")
+S_APRA_ST_MR = ("APRA: Australia's banking system remains resilient in APRA's most severe bank stress test (18 December 2026)", "https://www.apra.gov.au/news-and-publications/australias-banking-system-remains-resilient-apras-most-severe-bank-stress")
+S_APRA_RBNZ = ("APRA: APRA and RBNZ complete joint bank stress test to promote trans-Tasman resilience", "https://www.apra.gov.au/news-and-publications/apra-and-rbnz-complete-joint-bank-stress-test-promote-trans-tasman-resilience")
+S_CD_CYBER = ("Cyber Daily: APRA developing world-first bank cyber stress test (8 December 2026)", "https://www.cyberdaily.au/security/14549-apra-developing-world-first-bank-cyber-stress-test")
+
+LONG["apra-2026-bank-stress-test-results-cet1-cyber-scenario"] = {"updated": "2026-12", "style": "data", "body": lead(
+ "Australia's five largest banks have come through the most severe stress test the Australian Prudential Regulation Authority (APRA) has run. Results published on 18 December 2026 show their combined Common Equity Tier 1 (CET1) ratio falling from 12.2% to 8.3% in a scenario of deep recession, a 46% fall in house prices and a cyber attack, while staying above minimum requirements before any management action. "
+ "This data story sets out the numbers behind the 2026 trans-Tasman test, what they say about Australia's banks and what banks elsewhere can take from the way APRA built it.")
+ + keys("ANZ, Commonwealth Bank, NAB, Westpac and Macquarie Bank, about 80% of Australian bank lending, took part in the first joint test with the Reserve Bank of New Zealand since 2017.",
+        "The scenario combined a 6.0% fall in real GDP, unemployment of 10.5%, a 46% fall in house prices, oil at US$160 a barrel and a cyber attack on an offshore operation.",
+        "Aggregate CET1 fell from 12.2% to a low of 8.3% before mitigating actions, and modelled credit losses reached $153 billion over five years.",
+        "No bank fell below its minimum CET1 requirement; some relied on mitigating actions, which APRA judged credible, to stay above Total Capital requirements.",
+        "APRA will use the results in supervision and in reviewing banks' recovery and exit plans.")
+ + stats("The harshest scenario APRA has set for Australia's banks",
+                 ("-6.0%", "fall in real GDP"),
+                 ("10.5%", "peak unemployment rate"),
+                 ("-46%", "fall in house prices"),
+                 ("-54%", "fall in the ASX 200"),
+                 ("US$160", "oil price a barrel, for more than a year"),
+                 cap="Source: APRA, 2026 trans-Tasman Bank Stress Test information paper (18 December 2026). Three years of stress, then two of recovery, with no extraordinary government or central bank support.")
+ + h2("How the Test Was Built")
+ + p("APRA designed the scenario with the Reserve Bank of New Zealand (RBNZ). It starts with escalating geopolitical tensions and a prolonged oil price shock, which lead to recessions in both Australia and New Zealand and a temporary closure of key funding markets. On top of the downturn, banks had to model a cyber attack on a bank-owned offshore operation that disrupted critical services and compromised customer data.")
+ + p("APRA supplied the narrative and the parameters, and the banks ran them through their own models. Four of the five Australian participants were also tested through their New Zealand subsidiaries, which the RBNZ assessed separately and reported on in October.")
+ + timeline("A ten-month exercise from design to results",
+            ("Feb to Apr 2026", "Scenario developed by APRA and the RBNZ"),
+            ("May 2026", "Exercise launched with participating banks"),
+            ("Aug 2026", "Bank submissions received"),
+            ("15 Oct 2026", "RBNZ publishes New Zealand findings"),
+            ("18 Dec 2026", "APRA publishes Australian findings", "now"),
+            ("1 Jan 2027", "Revised capital framework removes Additional Tier 1", "next"),
+            cap="Sources: APRA information paper and media releases (October and December 2026).")
+ + h2("What Happened to Capital")
+ + p("The headline result is the fall in CET1, the highest-quality capital. In aggregate it dropped from 12.2% to a trough of 8.3% before mitigating actions, a decline of 3.9 percentage points for the Australian banking groups. Total Capital fell further, from 21.0% to 14.4%, partly because closed funding markets stopped banks from replacing maturing capital instruments.")
+ + bars("CET1 fell almost four points but stayed above minimums",
+                ("CET1 at start", 12.2, "12.2%"),
+                ("CET1 low, before actions", 8.3, "8.3%"),
+                ("CET1 low, after actions", 11.1, "11.1%"),
+                ("Total Capital at start", 21.0, "21.0%"),
+                ("Total Capital low", 14.4, "14.4%"),
+                cap="Aggregate capital ratios of the five banks. Source: APRA, 2026 trans-Tasman Bank Stress Test information paper (18 December 2026).")
+ + p("Credit losses drove most of the damage. Modelled losses reached $153 billion over five years, a cumulative loss rate of 3.2%, which APRA places at the severe end of its recent tests and compares with the early-1990s recession in Australia and international experience in the global financial crisis. Business lending, especially to small and medium-sized enterprises, had higher loss rates than residential mortgages, although mortgages accounted for the largest share of exposures and losses.")
+ + stats("Credit losses at the severe end of APRA's recent tests",
+         ("$153bn", "modelled credit losses over five years"),
+         ("3.2%", "cumulative credit loss rate"),
+         ("~80%", "share of Australian bank lending covered by the five banks"),
+         ("15bp", "aggregate fall in net interest margin"),
+         cap="Sources: APRA information paper and media release (18 December 2026).")
+ + h2("What Banks Did to Recover")
+ + p("Banks were asked what they would do to rebuild capital. With mitigating actions, the aggregate CET1 low rose from 8.3% to 11.1%. The biggest single lever was new equity, modelled at about $46 billion, alongside about $47 billion of Tier 2 issuance. Banks also cut dividends and costs, repriced products, sold assets and managed lending growth. APRA judged these actions credible and effective, and found that, in aggregate, the banks kept lending to households and businesses.")
+ + bars("New capital did most of the work in recovery",
+                ("Tier 2 issuance", 47, "about $47bn"),
+                ("Equity issuance", 46, "about $46bn"),
+                cap="Modelled capital issuance in mitigating actions. Other actions, such as lower dividends, cost cuts, repricing and asset sales, were not quantified in aggregate. Source: APRA information paper (18 December 2026).")
+ + quote("These results are reassuring, but we cannot be complacent.", "Therese McCarthy Hockey, APRA Deputy Chair, 18 December 2026")
+ + callout("Behind the numbers", "Why the cyber scenario matters", "Adding a cyber attack to a macroeconomic stress test is a sign of where APRA's attention is moving. In the 2026 test, the attack added significant customer compensation and recovery costs. Separately, Cyber Daily reported on 8 December that APRA is developing a stress test focused on AI-enabled cyber attacks, and quoted APRA Chair John Lonsdale warning that the next financial crisis might be caused by a non-financial event. APRA has not yet published details of that work.")
+ + h2("What This Means for Banks")
+ + p("For Australia's major banks, the result confirms strong starting capital but also shows how much recovery depends on access to markets that may be shut in a real crisis. For banks in New Zealand, Asia and the Gulf, the test is a useful model of how supervisors are joining credit, funding and operational shocks in one exercise.")
+ + actions("Five lessons from Australia's stress test",
+           ("Combine shocks", "Model cyber and operational events inside macroeconomic scenarios, not in a separate exercise."),
+           ("Test the levers", "Check that capital-raising and asset-sale assumptions hold if markets close for a time."),
+           ("Watch SME books", "Business and SME portfolios showed higher loss rates than mortgages and deserve closer monitoring."),
+           ("Link to recovery plans", "Expect supervisors to compare stress results with recovery and exit plans."),
+           ("Invest in models", "Supervisors will give feedback on modelling capability, so model gaps will be visible."))
+ + faqs(("What was APRA's 2026 bank stress test?", "It was a joint exercise with the Reserve Bank of New Zealand testing ANZ, Commonwealth Bank, NAB, Westpac and Macquarie Bank against a severe scenario of geopolitical tension, an oil price shock, recession in Australia and New Zealand, closed funding markets and a cyber attack. APRA published its findings on 18 December 2026."),
+        ("How far did bank capital fall in the APRA stress test?", "The banks' aggregate CET1 ratio fell from 12.2% to a low of 8.3% before mitigating actions, and to a low of 11.1% after them. No bank fell below its minimum CET1 requirement."),
+        ("Did the APRA stress test include a cyber attack?", "Yes. Banks modelled a cyber incident affecting a bank-owned offshore operation that disrupted critical operations and compromised customer data, adding customer compensation and recovery costs."))
+ + end("The Bottom Line", "Australia's major banks can absorb a deep recession, a housing slump and a cyber attack, but the 2026 test shows how much of the recovery depends on raising capital in markets that may not be open. The direction of travel is clear: operational and cyber shocks now sit inside the stress scenarios that determine how much capital is enough.")
+ + sources(S_APRA_ST, S_APRA_ST_MR, S_APRA_RBNZ, S_CD_CYBER)}
