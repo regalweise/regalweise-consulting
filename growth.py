@@ -107,6 +107,30 @@ LEADER_VIEW = {
              ("Chief AI Officer", "AI governance in banks is moving from policy documents to evidence supervisors can test.")],
 }
 LEADER_VIEW_POST = {
+ "hsbc-bars-third-party-ai-agents-what-banks-should-learn": [
+  ("CEO", "Large banks are signalling that customer trust and liability now outweigh the convenience of letting outside AI agents act on accounts."),
+  ("CTO", "The line banks are drawing runs between agents using customers' credentials and agents using access routes the bank controls, which puts APIs and consent at the centre of agent strategy."),
+  ("CDO", "HSBC's concern about customer data feeding unauthorised model training makes data use by AI agents a governance issue as much as a security one."),
+  ("CISO", "Credential sharing with AI agents is now treated as a fraud and security risk in its own right, alongside phishing and account takeover."),
+  ("Chief AI Officer", "Banks are separating their own AI ambitions from third-party agents, with identity, delegated authority and liability as the open questions."),
+  ("Head of Product", "Read-only, permissioned agent access, of the kind Wise has launched, is emerging as the acceptable first step for customer-facing agent features."),
+  ("BFSI Practice Head", "Bank positions on AI agents are diverging between outright bans, liability clauses and limited access, and the FCA's agentic payments work will shape where the UK lands.")],
+ "uae-cheque-decline-electronic-transfers-uaefts-data": [
+  ("CEO", "The first fall in UAE cheque numbers since 2020 marks the start of a long run-off of one of the region's most entrenched payment habits."),
+  ("CTO", "Value moving from cheque clearing to UAEFTS and instant payments shifts processing load onto real-time, always-on systems."),
+  ("CDO", "Electronic transfers carry far richer data than cheques, which makes UAE payment flows a growing source of insight for banks."),
+  ("CISO", "Faster electronic money in the UAE raises the stakes for real-time fraud detection and authorised push payment scams."),
+  ("Chief AI Officer", "Rising electronic payment volumes give UAE banks larger, cleaner datasets for AI-based fraud and cash-flow models."),
+  ("Head of Product", "Post-dated cheques used as security for rent and credit are the product gap that digital alternatives in the UAE still need to fill."),
+  ("BFSI Practice Head", "UAE banks face a multi-year shift in payment operations, from cheque processing towards electronic, instant and data-rich services.")],
+ "mas-tokenised-deposits-guide-singapore-what-banks-need-to-know": [
+  ("CEO", "Singapore has given tokenised deposits the same legal footing as ordinary deposits, which removes a barrier to turning pilots into products."),
+  ("CTO", "MAS's guide makes reconciliation between the ledger and core banking, and a clear authoritative record, a design requirement for any tokenised deposit platform."),
+  ("CDO", "Which record prevails when ledger and core disagree is now a disclosure item, putting data lineage between the two in front of customers."),
+  ("CISO", "Banks must explain what happens when the technology fails, so ledger resilience and key management become part of the deposit promise."),
+  ("Chief AI Officer", "Programmable, account-based deposits in Singapore create a regulated base on which automated and agent-driven payments can later run."),
+  ("Head of Product", "The deposit label is now protected in Singapore, so naming and disclosure become part of product design rather than marketing."),
+  ("BFSI Practice Head", "MAS's approach applies existing deposit law to new technology, making it a likely reference for other supervisors in Southeast Asia and the Gulf.")],
  "ai-rules-for-banks-2027-tracker-fsb-mas-hkma-eu-fdic": [
   ("CEO", "AI rulebooks across the FSB, Asia, the EU and the US now share a common core, which makes AI governance a cross-border selling point rather than a local cost."),
   ("CTO", "Inventories, materiality ratings and intervention controls are becoming platform features that banks in several jurisdictions will expect as standard."),

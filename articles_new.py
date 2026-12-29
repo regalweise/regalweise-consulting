@@ -2,6 +2,36 @@
 # Each: slug, cat, emoji, date (YYYY-MM), title, lead, sections[(h2, para, [bullets])], end=(heading, text)
 
 NEW = [
+dict(slug="hsbc-bars-third-party-ai-agents-what-banks-should-learn", cat="Agentic AI", emoji="🚫", date="2026-12",
+ title="HSBC Shuts Out Third-Party AI Agents: What It Means for Banks and Their Customers",
+ lead="HSBC has barred third-party AI agents from customer accounts, BBVA is changing its terms and the FCA says responsibility stays with firms. What banks should settle now.",
+ sections=[
+ ("What Happened", "Banks are drawing a line on AI agents that use customers' credentials.", [
+  "HSBC bars third-party AI agents from accounts (16 December 2026)",
+  "BBVA password clause takes effect on 24 February 2027",
+  "FCA: firms stay responsible when an agent is involved",
+  "Open Banking Limited interim guidance on AI agents (18 December 2026)"])],
+ end=("The Bottom Line", "Agents acting on customers' credentials are being shut out; agents acting through bank-controlled routes are where standards are heading.")),
+dict(slug="uae-cheque-decline-electronic-transfers-uaefts-data", cat="Payments Transformation", emoji="🧾", date="2026-12",
+ title="UAE Cheques Fall for the First Time Since 2020: The Payments Shift in Numbers",
+ lead="Central Bank of the UAE data show cheque numbers down 4.8% in the first ten months of 2026 while UAEFTS transfers rose about 19% to Dh23.85 trillion. The numbers and what they mean for banks.",
+ sections=[
+ ("What the Data Show", "The UAE payments mix is shifting from cheques to electronic transfers.", [
+  "18.14 million cheques settled, January to October 2026, down 4.8%",
+  "Cheque value down 7.9% to Dh1.11 trillion",
+  "UAEFTS transfers up to Dh23.85 trillion from Dh20.05 trillion",
+  "Aani instant payments passed 12.5 million users"])],
+ end=("The Bottom Line", "Cheques are finally falling in the UAE while electronic transfers grow by close to a fifth a year.")),
+dict(slug="mas-tokenised-deposits-guide-singapore-what-banks-need-to-know", cat="Digital Assets", emoji="🪙", date="2026-12",
+ title="Singapore Defines the Tokenised Deposit: Three Shifts in MAS's New Guide for Banks",
+ lead="MAS's Guide on the Tokenisation of Bank Deposits settles when a digital token is a deposit in Singapore. Three shifts: a substance test, naming discipline and on-chain record keeping.",
+ sections=[
+ ("What the Guide Says", "MAS issued the guide on 18 November 2026.", [
+  "Tokenisation does not change a product's legal nature",
+  "Tokenised deposits must stay account-based; no bearer tokens",
+  "Do not call a product a deposit unless it qualifies",
+  "Reconciled on-chain records and clear disclosures"])],
+ end=("The Bottom Line", "In Singapore a tokenised deposit is a deposit, with the same protections and the same obligations.")),
 dict(slug="ai-rules-for-banks-2027-tracker-fsb-mas-hkma-eu-fdic", cat="Agentic AI", emoji="🧭", date="2026-12",
  title="AI Rules for Banks in 2027: A Tracker of What Is Final, Delayed and Still Open",
  lead="The FSB, MAS, the HKMA, the EU and US examiners have all set out AI expectations for banks. What is final, which dates are running and what remains open on agentic AI.",

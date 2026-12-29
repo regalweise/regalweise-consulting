@@ -1611,3 +1611,172 @@ LONG["apra-2026-bank-stress-test-results-cet1-cyber-scenario"] = {"updated": "20
         ("Did the APRA stress test include a cyber attack?", "Yes. Banks modelled a cyber incident affecting a bank-owned offshore operation that disrupted critical operations and compromised customer data, adding customer compensation and recovery costs."))
  + end("The Bottom Line", "Australia's major banks can absorb a deep recession, a housing slump and a cyber attack, but the 2026 test shows how much of the recovery depends on raising capital in markets that may not be open. The direction of travel is clear: operational and cyber shocks now sit inside the stress scenarios that determine how much capital is enough.")
  + sources(S_APRA_ST, S_APRA_ST_MR, S_APRA_RBNZ, S_CD_CYBER)}
+
+# ---- Daily posts, 29 December 2026 ----
+S_HSBC_AGENTS = ("HSBC: Keep your online banking safe – do not share login details with third-party agents (16 December 2026)", "https://www.hsbc.com/news-and-views/news/media-releases/2026/keep-your-online-banking-safe-do-not-share-login-details-with-third-party-agents")
+S_FCA_AGENTIC = ("FCA: Our approach to agentic AI (first published 24 November 2026, updated 4 December 2026)", "https://www.fca.org.uk/firms/innovation/ai-approach/agentic-ai")
+S_RT_AGENTS = ("Regulation Tomorrow (Norton Rose Fulbright): FCA good and poor practice guide on personal AI agents (1 December 2026)", "https://www.regulationtomorrow.com/2026/12/fca-good-and-poor-practice-guide-on-personal-ai-agents/")
+S_TNW_BBVA = ("TNW: BBVA will bar customers from giving AI agents their bank passwords (25 December 2026)", "https://thenextweb.com/news/bbva-ai-agents-bank-passwords-contract-clause")
+S_FX_OBL = ("FinanceX: Open banking and AI agents, HSBC, Wise and OBL guidance (December 2026)", "https://www.financexmagazine.com/post/open-banking-and-ai-agents-hsbc-wise-and-obl-guidance")
+S_AIST_HSBC = ("AI Security Times: HSBC blocks third-party AI agents from customer accounts (December 2026)", "https://aisecuritytimes.com/ai/hsbc-blocks-ai-agents-customer-accounts")
+
+LONG["hsbc-bars-third-party-ai-agents-what-banks-should-learn"] = {"updated": "2026-12", "style": "briefing", "body": lead(
+ "On 16 December 2026 HSBC told its customers that third-party AI agents may not access their accounts or carry out transactions on its digital banking platforms, and asked them not to hand passwords or one-time passcodes to such agents or their developers. Within ten days BBVA said it would change its contract terms in the same direction, and US banks were reported to have added clauses making customers liable for losses caused by agents they authorise. "
+ "Meanwhile the UK Financial Conduct Authority (FCA) has told firms that responsibility stays with them when an AI agent is involved. This briefing sets out what has happened, why banks are drawing the line and what it means for banks everywhere.")
+ + brief("At a glance",
+         "HSBC's statement of 16 December 2026 bars third-party AI agents from customer accounts, covering payments, deposits, custody and contract execution, fund transfers, security controls, personal information and delegated authority.",
+         "HSBC says it would only reconsider once the associated risks can be safely managed.",
+         "BBVA's contract change barring customers from giving AI agents their passwords takes effect on 24 February 2027, according to TNW.",
+         "The FCA expects firms to establish when they are dealing with an agent, what consents are in place and whether to accept payments instructed by one.",
+         "Open Banking Limited published voluntary interim guidance on AI agents in open banking on 18 December, according to FinanceX.")
+ + h2("What HSBC Said")
+ + p("HSBC's statement is short and firm. It says the bank does not permit third-party AI agents to access customers' accounts or to transact within its digital banking platforms, and lists the areas covered: payments, deposits, custody and contract execution, unrestricted fund transfers, changes to security controls, personal information and delegated authority. It tells customers not to share banking details or passwords with third parties, including AI agents and their developers, and reminds them that the bank will never ask them to share a one-time passcode or Secure Key code with a third party.")
+ + quote("Any change to this position would only be considered once the associated risks can be safely managed.", "HSBC statement, 16 December 2026")
+ + p("The statement does not name any AI product or say which markets it covers, and it does not set out a penalty for customers who share credentials. It was published in nine languages, which suggests a group-wide position rather than a UK-only one. HSBC's Chief AI Officer, David Rice, has argued separately that agents need common standards on identity, consent, security, accountability and liability before they can safely act on customers' money, according to AI Security Times.")
+ + timeline("Six weeks that set the terms for AI agents and bank accounts",
+            ("24 Nov 2026", "FCA publishes its approach to agentic AI"),
+            ("30 Nov 2026", "FCA good and poor practice on personal AI agents"),
+            ("4 Dec 2026", "FCA adds an agentic payments policy sprint"),
+            ("16 Dec 2026", "HSBC bars third-party AI agents from accounts", "now"),
+            ("18 Dec 2026", "Open Banking Limited interim guidance on AI agents"),
+            ("24 Feb 2027", "BBVA password clause takes effect", "next"),
+            cap="Sources: FCA, Our approach to agentic AI; Regulation Tomorrow (1 Dec 2026); HSBC (16 Dec 2026); FinanceX; TNW (25 Dec 2026).")
+ + h2("Banks Are Choosing Different Routes")
+ + p("Banks and fintechs are not all responding the same way. Some refuse access outright, some shift liability to the customer, and some offer narrow, permissioned access that does not involve sharing a password.")
+ + table(["Firm", "Position", "Effect for customers"],
+         ["HSBC", "No third-party AI agent access to accounts or transactions", "Agents should not be given logins or passcodes"],
+         ["BBVA", "Contract change from 24 Feb 2027", "Passwords are personal; customers are bound by transactions that follow if they share them"],
+         ["Wells Fargo, JPMorgan Chase", "Liability clauses, as reported by Reuters via TNW", "Customers liable for losses caused by agents they authorise"],
+         ["Wise (fintech)", "Read-only access for AI assistants, as reported by FinanceX", "Balances and quotes, but no moving money"])
+ + p("The common thread is that no large bank has yet let an outside agent move money using the customer's own credentials. Where access is offered, it is read-only or routed through a sign-in that the firm controls.")
+ + h2("What the FCA Expects")
+ + p("The FCA's page on agentic AI, first published on 24 November and updated on 4 December, applies existing rules rather than new ones. Under the Consumer Duty, firms must avoid causing foreseeable harm. Under the Senior Managers and Certification Regime, senior managers are responsible for AI used in their area, whether built in-house or by a third party. Firms should work out how they know they are dealing with an agent, what consents are in place and what the agent is allowed to do.")
+ + p("The FCA also asks firms to consider any liabilities that may arise from accepting instructions from an agent, and whether it is appropriate to accept payments instructed by an AI agent or from a digital wallet controlled by one. Its good and poor practice guide on personal AI agents, summarised by Norton Rose Fulbright, lists as poor practice allowing agents to access customers' security credentials and assuming that an agent's involvement transfers responsibility away from the firm.")
+ + matrix("How banks can think about agent access", ("Customer credentials", "Bank-controlled access"), ("Read only", "Can move money"),
+          ("Highest risk", "Agent logs in as the customer and can pay. The model HSBC and BBVA are closing."),
+          ("Managed delegation", "Permissioned access with limits, consent and kill switches. Where standards are heading."),
+          ("Hidden exposure", "Agent uses shared logins to read data. Still breaches credential rules."),
+          ("Low risk", "Read-only access through a sign-in the firm controls, as Wise offers."),
+          cap="RegalWeise view, not a regulatory framework. Based on positions described by HSBC, the FCA, TNW and FinanceX.")
+ + h2("What This Means for Banks")
+ + p("Customers are already using AI assistants with their finances, so a bank that says nothing is still making a choice. The safest short-term position is clear rules on credentials and liability. The longer-term opportunity is to offer a safe, permissioned route before customers find an unsafe one.")
+ + actions("Five things to settle now",
+           ("State a position", "Tell customers plainly whether AI agents may use their credentials, as HSBC has done."),
+           ("Review terms", "Check whether account terms address agents, credential sharing and who bears losses."),
+           ("Detect agents", "Assess whether fraud and channel monitoring can tell an agent session from a human one."),
+           ("Design a route", "Decide what read-only or limited access could be offered through APIs and strong consent."),
+           ("Track the rules", "Follow the FCA's agentic payments work and open banking guidance on agents."))
+ + faqs(("Has HSBC banned AI agents?", "HSBC said on 16 December 2026 that it does not permit third-party AI agents to access customers' accounts or transact within its digital banking platforms, and asked customers not to share passwords or passcodes with them. It said it would reconsider only once the risks can be safely managed."),
+        ("What does the FCA say about AI agents in financial services?", "The FCA says existing rules apply. Firms remain responsible under the Consumer Duty and the Senior Managers and Certification Regime, and should consider how they identify agents, what consents are in place, and whether to accept payments instructed by an AI agent."),
+        ("Who is liable if an AI agent makes a payment?", "It depends on the bank's terms and the law in each market. Some banks, such as BBVA from February 2027, state that customers who share credentials are bound by the transactions that follow, while the FCA warns firms not to assume an agent's involvement shifts responsibility away from them."))
+ + end("The Bottom Line", "Banks are drawing a line between AI agents that act on a customer's credentials and agents that act through a route the bank controls. The first is being shut down; the second is where standards, regulators and banks are now heading.")
+ + sources(S_HSBC_AGENTS, S_FCA_AGENTIC, S_RT_AGENTS, S_TNW_BBVA, S_FX_OBL, S_AIST_HSBC)}
+
+S_E247_CHQ = ("Emirates 24|7: UAE cheque use falls for the first time since 2020 as electronic transfers surge, Central Bank data shows (26 December 2026)", "https://www.emirates247.com/uae/uae-cheque-use-falls-for-the-first-time-since-2020-as-electronic-transfers-surge-central-bank-data-shows/9255")
+S_CBUAE_MBOS = ("Central Bank of the UAE: Monthly Banking Operations Statistics, 2019 to July 2026", "https://centralbank.ae/media/v1cidvdd/monthly-banking-operations-statisitics-2019-2026-_july-2026.pdf")
+S_CBUAE_PAY = ("Central Bank of the UAE: Payments and Settlements", "https://centralbank.ae/en/our-operations/payments-and-settlements/")
+S_CBUAE_AANI = ("Central Bank of the UAE: Aani delivers a transformational leap in the UAE's digital payments landscape, 12.5 million users and instant transfers in 3 seconds (10 April 2026)", "https://www.centralbank.ae/en/news-and-publications/news-and-insights/press-release/aani-delivers-a-transformational-leap-in-the-uae-s-digital-payments-landscape-12-5-million-users-and-instant-transfers-in-3-seconds/")
+
+LONG["uae-cheque-decline-electronic-transfers-uaefts-data"] = {"updated": "2026-12", "style": "data", "body": lead(
+ "The UAE is one of the last advanced economies where cheques still matter in daily business, from rent to supplier payments. That is starting to change. Central Bank of the UAE data for January to October 2026, reported on 26 December, show the number of cheques settled falling by 4.8% on the same period of 2025, the first decline for that period since 2020, while the value of electronic transfers through the UAE Funds Transfer System (UAEFTS) rose by about 19%. "
+ "This data story looks at the numbers behind the shift and what they mean for banks in the UAE and for those that serve UAE businesses.")
+ + keys("18.14 million cheques were settled in the UAE from January to October 2026, down 918,330, or 4.8%, on a year earlier.",
+        "The value of those cheques fell 7.9% to Dh1.11 trillion, and the average cheque fell from Dh63,167 to Dh61,113.",
+        "UAEFTS transfers reached Dh23.85 trillion over the same ten months, up from Dh20.05 trillion.",
+        "UAEFTS customer transfers were worth about 8.4 times the value of cheques, up from 6.6 times a year earlier.",
+        "In 2025, by contrast, the number of UAE cheques still grew by 1.4%, according to the Central Bank's monthly statistics.")
+ + stats("Cheques fall as UAE transfers climb, January to October 2026",
+         ("-4.8%", "number of cheques settled"),
+         ("-7.9%", "value of cheques settled"),
+         ("+19%", "value of UAEFTS transfers"),
+         ("8.4x", "customer transfers to cheques, by value"),
+         cap="Change on January to October 2025; the ratio compares UAEFTS customer transfers with cheques. Source: Central Bank of the UAE data, as reported by Emirates 24|7 (26 December 2026).")
+ + h2("Cheques: The First Real Decline")
+ + p("For years, cheque volumes in the UAE held up even as card and app payments grew. The Central Bank's monthly statistics show 22.59 million cheques cleared in 2024 and 22.90 million in 2025, a rise of 1.4%, with the value of cheques up 8.6% to about Dh1.45 trillion. Post-dated cheques remain embedded in rental contracts, trade credit and security arrangements, which is why the number has been slow to move.")
+ + p("2026 is different. Over the first ten months, 18,140,542 cheques were settled, 918,330 fewer than a year earlier. Their value fell faster than their number, by 7.9% to Dh1.1086 trillion, so the average cheque shrank by about 3.25%. A falling average suggests that some larger payments are moving to electronic channels first.")
+ + bars("Cheque numbers turned down in 2026",
+        ("2024, full year", 22.59, "22.59m"),
+        ("2025, full year", 22.90, "22.90m"),
+        ("Jan to Oct 2025", 19.06, "19.06m"),
+        ("Jan to Oct 2026", 18.14, "18.14m"),
+        cap="Cheques cleared in the UAE, millions. Full-year figures: Central Bank of the UAE, Monthly Banking Operations Statistics. Ten-month figures: Central Bank data reported by Emirates 24|7 (26 December 2026); the 2025 figure is derived from the reported 2026 total and fall.")
+ + h2("Electronic Transfers: Growth on Both Sides")
+ + p("The other side of the story is UAEFTS, the Central Bank's large-value transfer system. From January to October 2026 it carried Dh23.85 trillion, up from Dh20.05 trillion a year earlier. Customer transfers, made by banks on behalf of their clients, grew 16.5% to about Dh9.31 trillion, and transfers between banks themselves grew 20.6% to about Dh14.54 trillion.")
+ + bars("UAEFTS values rose by almost a fifth",
+        ("Customer transfers, Jan to Oct 2026", 9.31, "Dh9.31tn"),
+        ("Bank transfers, Jan to Oct 2026", 14.54, "Dh14.54tn"),
+        ("Total, Jan to Oct 2025", 20.05, "Dh20.05tn"),
+        ("Total, Jan to Oct 2026", 23.85, "Dh23.85tn"),
+        cap="Value of UAEFTS transfers, trillions of dirhams. Source: Central Bank of the UAE data, as reported by Emirates 24|7 (26 December 2026).")
+ + p("The trend was visible before 2026. According to the Central Bank's monthly statistics, customer transfers through UAEFTS rose 33.1% in 2025 to about Dh9.85 trillion, while cheque values grew far more slowly. Customer transfers alone were worth about 6.6 times cheques in the first ten months of 2025 and about 8.4 times in the same period of 2026.")
+ + compare("The UAE payments mix, a year apart", "Jan to Oct 2025", "Jan to Oct 2026",
+           ("Cheques settled", "19.06 million", "18.14 million"),
+           ("Cheque value", "Dh1.20 trillion", "Dh1.11 trillion"),
+           ("Average cheque", "Dh63,167", "Dh61,113"),
+           ("UAEFTS value", "Dh20.05 trillion", "Dh23.85 trillion"),
+           cap="Source: Central Bank of the UAE data, as reported by Emirates 24|7 (26 December 2026). 2025 cheque figures derived from the reported 2026 figures and changes.")
+ + callout("Behind the numbers", "Instant payments and e-cheques", "Two pieces of UAE infrastructure sit behind the shift. Aani, the instant payments platform run by Al Etihad Payments, a Central Bank subsidiary, passed 12.5 million users with transfers in about three seconds, according to the Central Bank's announcement of 10 April 2026. And the UAE Image Cheque Clearing System offers e-cheques as a value-added service under the National Payment Systems Strategy, which gives banks a digital route even for customers who still want a cheque.")
+ + h2("What This Means for Banks")
+ + p("For banks in the UAE, a shrinking cheque book is good news for costs and fraud risk, but it moves value into channels that need different controls. Cheque-based products, such as post-dated cheques used as security for loans and rent, will need digital equivalents. For international banks and fintechs serving UAE corporates, the data show that electronic and instant rails are becoming the default for business payments in the UAE.")
+ + actions("Five priorities for UAE banks",
+           ("Plan the run-off", "Model branch, clearing and processing costs as UAE cheque volumes keep falling."),
+           ("Replace the security role", "Develop digital alternatives to post-dated cheques for rent, trade credit and loan security."),
+           ("Scale fraud controls", "Strengthen real-time monitoring as more value moves through instant and electronic transfers."),
+           ("Use richer data", "Build services such as reconciliation and cash forecasting on electronic payment data."),
+           ("Serve corporates", "Offer UAE business clients integrated transfer, collection and treasury tools."))
+ + faqs(("Is cheque use falling in the UAE?", "Yes. Central Bank of the UAE data show 18.14 million cheques settled from January to October 2026, down 4.8% on a year earlier, the first decline for that period since 2020. The value of cheques fell 7.9%."),
+        ("What is UAEFTS?", "The UAE Funds Transfer System is the Central Bank of the UAE's system for electronic transfers between banks, covering both customer transfers made on clients' behalf and transfers between banks. It carried Dh23.85 trillion from January to October 2026."),
+        ("What is Aani?", "Aani is the UAE's instant payments platform, run by Al Etihad Payments, a subsidiary of the Central Bank. The Central Bank said in April 2026 that it had passed 12.5 million users, with transfers completed in about three seconds."))
+ + end("The Bottom Line", "The UAE has reached a turning point: cheques are finally falling while electronic transfers grow by close to a fifth a year. Banks that plan for the run-off of cheques, and for the new risks of faster money, will be ready when the shift accelerates.")
+ + sources(S_E247_CHQ, S_CBUAE_MBOS, S_CBUAE_PAY, S_CBUAE_AANI)}
+
+S_MAS_TD = ("MAS: Guide on the Tokenisation of Bank Deposits (issued 18 November 2026)", "https://www.mas.gov.sg/-/media/mas-media-library/regulation/guidelines/ppd/guide-on-the-tokenisation-of-bank-deposits/guide-on-the-tokenisation-of-bank-deposits_18-nov-2026vf.pdf")
+S_BAKER_TD = ("Baker McKenzie: Singapore, MAS issues guide on the tokenisation of bank deposits (December 2026)", "https://www.bakermckenzie.com/en/insight/publications/2026/12/singapore-mas-issues-guide-on-the-tokenisation-of-bank-deposits")
+S_RT_TD = ("Rajah & Tann Asia: MAS issues guide on the tokenisation of bank deposits (December 2026)", "https://www.rajahtannasia.com/viewpoints/mas-issues-guide-on-the-tokenisation-of-bank-deposits/")
+S_FNS_TD = ("Fintech News Singapore: MAS tokenisation guide and digital wallets (25 November 2026)", "https://fintechnews.sg/142347/e-wallets/mas-tokenisation-guide-digital-wallets/")
+
+LONG["mas-tokenised-deposits-guide-singapore-what-banks-need-to-know"] = {"updated": "2026-12", "style": "trend", "body": lead(
+ "Singapore has answered a question that banks building on blockchain have been asking for years: when is a digital token a bank deposit? The Monetary Authority of Singapore (MAS) issued its Guide on the Tokenisation of Bank Deposits on 18 November 2026, and law firms in Singapore have spent December explaining what it means. "
+ "The guide is short, but it settles the legal character of tokenised deposits, how they must be described to customers and how on-chain records must be kept. This report sets out three shifts it brings for banks in Singapore and for regional banks watching Singapore as a model.")
+ + keys("MAS's guide, issued on 18 November 2026, explains when a digital token represents or constitutes a deposit under Singapore's Banking Act 1970.",
+        "The test is substance, not technology or label: tokenisation does not by itself change the legal or economic nature of a product.",
+        "A tokenised deposit must stay account-based; MAS does not expect bearer instruments to be tokenised deposits.",
+        "Banks should not call a product a deposit unless it qualifies, and must disclose transfer conditions, error handling and which record prevails.",
+        "Deposit insurance, insolvency and resolution treatment follow the product's legal character as a deposit.")
+ + define("Tokenised deposit", "A bank deposit represented or constituted as a digital token using distributed ledger or similar technology. In Singapore, it remains a claim on the issuing bank under an account relationship, and is treated as a deposit under the Banking Act 1970.")
+ + h2n(1, "From technology questions to a substance test")
+ + p("Until now, banks in Singapore exploring tokenised deposits had to work out for themselves whether a token sitting on a ledger was still a deposit, with all that implies for regulation, deposit insurance and resolution. MAS's answer is that the existing definitions in the Banking Act and its Guidelines on the Definition of a Deposit still apply. What matters is the substance of the arrangement, not the technology used or the name it is given.")
+ + quote("tokenisation does not, in and of itself, determine or alter the legal or economic nature of a product", "MAS, Guide on the Tokenisation of Bank Deposits, paragraph 2.2")
+ + p("MAS describes the account-based nature of a deposit as a fundamental characteristic and points to three features. The depositor's right to repayment comes from the account terms, not from holding the token. The bank keeps an ongoing account relationship and can identify the depositor and what it owes. And transfers need the bank's consent, given either for each transfer or in advance. Transfers between banks are supported by a separate interbank settlement arrangement, while each bank's tokenised deposits stay within its own account relationships.")
+ + flow("Four arrangements MAS uses to illustrate the guide",
+        ("Example 1", "Tokens mirror existing deposits; core banking records stay authoritative"),
+        ("Example 2", "Native tokenised deposit; transfers executed on the ledger with bank consent", "key"),
+        ("Example 3", "As Example 2, with transfers allowed under advance consent"),
+        ("Example 4", "Internal operational token; not a tokenised deposit"),
+        cap="Source: MAS, Guide on the Tokenisation of Bank Deposits (18 November 2026), Appendix.")
+ + h2n(2, "From marketing freedom to naming discipline")
+ + p("The second shift is about what banks can call their products. MAS says a bank should not describe a product as a deposit if it does not qualify under the Banking Act, and should refrain from using the words tokenised deposit where it is not certain. Banks that are unsure should engage MAS early. This matters in a market where stablecoins, tokenised money market funds and other digital money products are competing for the same customers and the same wallets.")
+ + p("The guide also sets out what banks must tell depositors where a tokenised deposit differs from a conventional one: the conditions, timing and reversibility of transfers; how erroneous or unauthorised transactions are handled; which record prevails if the ledger and the bank's books disagree; what happens if the technology fails; and any fees. Depositors must also be told about their rights and protections, including deposit insurance.")
+ + compare("What MAS expects, and what it does not", "Fits the guide", "Does not fit",
+           ("Nature", "Account-based claim on the bank", "Bearer instrument held by whoever has the token"),
+           ("Transfers", "With bank consent, per transfer or in advance", "Freely transferable without the bank"),
+           ("Naming", "Called a deposit only if it qualifies", "Deposit label on an uncertain product"),
+           ("Records", "Reconciled, correctable, entitlements preserved", "Ledger as the only, unreconciled record"),
+           cap="Source: MAS, Guide on the Tokenisation of Bank Deposits, sections 2 to 5.")
+ + h2n(3, "From pilots to operating discipline on-chain")
+ + p("The third shift is operational. Banks must maintain on-chain records with proper reconciliation, have procedures to correct errors, and make sure depositors' entitlements are preserved if the authoritative record becomes unavailable or unreliable. For banks that have run tokenisation pilots in Singapore, this moves the conversation from whether the technology works to whether it can be run with the controls expected of any deposit system.")
+ + p("Fintech News Singapore noted that, in MAS's native examples, each customer's digital wallet on the ledger constitutes their deposit account. That framing is worth noting: in Singapore, a wallet can be a bank account, provided the bank keeps the account relationship.")
+ + callout("Regional angle", "Why Singapore's approach travels", "The guide does not create a new licence or rulebook; it applies existing deposit law to new technology. That makes it a practical reference for supervisors and banks across Southeast Asia, the Gulf and Australia that are weighing tokenised deposits against stablecoins. Our earlier analysis compares <a href=\"tokenized-deposits-vs-stablecoins.html\">tokenised deposits and stablecoins</a>.")
+ + h2("What This Means for Banks")
+ + p("For banks in Singapore, the guide gives the legal clarity needed to move tokenised deposits from pilots towards products. For regional banks with Singapore operations, and for technology firms building tokenisation platforms, it is a design specification: account-based, consent-driven, reconciled to the core and clearly described.")
+ + actions("Five steps for banks considering tokenised deposits",
+           ("Test the design", "Check each token design against MAS's three account-based features."),
+           ("Choose the model", "Decide whether tokens will mirror core balances, as in Example 1, or be native, as in Examples 2 and 3."),
+           ("Fix the record", "Define which record prevails and how ledger and core banking are reconciled."),
+           ("Write disclosures", "Prepare customer disclosures on transfers, errors, failures, fees and deposit insurance."),
+           ("Engage early", "Talk to MAS before launch where the deposit label is uncertain."))
+ + faqs(("What is MAS's Guide on the Tokenisation of Bank Deposits?", "It is guidance issued by the Monetary Authority of Singapore on 18 November 2026 explaining when a digital token represents or constitutes a deposit under the Banking Act 1970, how such products should be described and disclosed, and how on-chain records should be maintained."),
+        ("Are tokenised deposits covered by deposit insurance in Singapore?", "MAS says the treatment of a tokenised deposit under deposit insurance, insolvency and resolution frameworks follows its legal character as a deposit, and that banks should disclose depositors' rights and protections, including deposit insurance."),
+        ("Can a tokenised deposit be a bearer token?", "No. MAS does not expect bearer instruments to be tokenised deposits. A tokenised deposit must remain account-based, with the bank able to identify the depositor and with transfers requiring the bank's consent."))
+ + end("The Bottom Line", "Singapore has chosen continuity over novelty: a tokenised deposit is a deposit, with the same protections and the same obligations. That clarity removes an obstacle to building real products, and puts the burden on banks to prove their ledgers can be run like any other deposit system.")
+ + sources(S_MAS_TD, S_BAKER_TD, S_RT_TD, S_FNS_TD)}
