@@ -14,6 +14,7 @@ import growth as G  # calls to action, checklists, market pages, self-check
 
 SITE = "https://regalweiseconsulting.in"
 WA = "https://wa.me/919380237423"
+SHOW_CONSULTING_TAB = False  # Set to True to show the Consulting link in the top menu and footer again (the consulting page itself stays online)
 CONSULTING = False  # Set to True and run build.py to show it again. False hides the consulting section: no nav/footer/CTA links; consulting, services and industries URLs redirect to the blog
 MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"]
 FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">'
@@ -77,7 +78,7 @@ def nav(active):
     a = lambda n: ' class="active"' if n == active else ""
     if not CONSULTING:
         return f'''<nav><a class="logo" href="index.html"><img src="logo-horizontal.svg" alt="RegalWeise"></a>
-<div class="nav-links"><a href="index.html"{a("blog")}>Insights</a><a href="markets/index.html"{a("markets")}>Markets</a><a href="checklists/index.html"{a("res")}>Resources</a><a href="consulting.html"{a("consult")}>Consulting</a><a class="nav-cta" href="{WA}" target="_blank" rel="noopener">💬 Chat with Us</a></div></nav>'''
+<div class="nav-links"><a href="index.html"{a("blog")}>Insights</a><a href="markets/index.html"{a("markets")}>Markets</a><a href="checklists/index.html"{a("res")}>Resources</a>{f'<a href="consulting.html"{a("consult")}>Consulting</a>' if SHOW_CONSULTING_TAB else ""}<a class="nav-cta" href="{WA}" target="_blank" rel="noopener">💬 Chat with Us</a></div></nav>'''
     return f'''<nav><a class="logo" href="index.html"><img src="logo-horizontal.svg" alt="RegalWeise Consulting"></a>
 <div class="nav-links"><a href="index.html"{a("blog")}>Blog</a><a href="markets/index.html"{a("markets")}>Markets</a><a href="checklists/index.html"{a("res")}>Resources</a><a href="consulting.html">Consulting</a>
 <a href="consulting.html#contact">Contact</a><a class="nav-cta" href="{WA}" target="_blank" rel="noopener">💬 Talk to Us</a></div></nav>'''
@@ -85,7 +86,7 @@ def nav(active):
 def footer():
     if not CONSULTING:
         return f'''<footer><div>© {datetime.now().year} RegalWeise. All rights reserved.</div>
-<div class="links"><a href="index.html">Insights</a><a href="markets/index.html">Markets</a><a href="checklists/index.html">Free checklists</a><a href="self-check/stablecoin-readiness.html">Self-check</a><a href="consulting.html">Consulting</a><a href="feed.xml">RSS</a></div></footer>'''
+<div class="links"><a href="index.html">Insights</a><a href="markets/index.html">Markets</a><a href="checklists/index.html">Free checklists</a><a href="self-check/stablecoin-readiness.html">Self-check</a>{'<a href="consulting.html">Consulting</a>' if SHOW_CONSULTING_TAB else ""}<a href="feed.xml">RSS</a></div></footer>'''
     return f'''<footer><div>© {datetime.now().year} RegalWeise Consulting. All rights reserved.</div>
 <div class="links"><a href="index.html">Blog</a><a href="markets/index.html">Markets</a><a href="checklists/index.html">Free checklists</a><a href="self-check/stablecoin-readiness.html">Self-check</a><a href="consulting.html">Consulting</a><a href="consulting.html#services">Services</a><a href="consulting.html#industries">Industries</a><a href="consulting.html#contact">Contact</a><a href="feed.xml">RSS</a></div></footer>'''
 
