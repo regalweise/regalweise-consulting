@@ -107,6 +107,30 @@ LEADER_VIEW = {
              ("Chief AI Officer", "AI governance in banks is moving from policy documents to evidence supervisors can test.")],
 }
 LEADER_VIEW_POST = {
+ "ai-powered-cyber-attacks-banks-regulators-us-malaysia-india": [
+  ("CEO", "Supervisors in the US, Malaysia and India now treat AI-accelerated cyber attacks as a board-level resilience issue rather than a technology matter."),
+  ("CTO", "AI tools that find software flaws quickly turn decades of legacy code into a live exposure, which puts patching speed under supervisory scrutiny."),
+  ("CDO", "Repeated attacks and temporary service limits show that customer data and the channels around it are now the main target of AI-assisted intrusions."),
+  ("CISO", "The time between a weakness being found and being exploited is shrinking from weeks to hours, and regulators are measuring banks against that new pace."),
+  ("Chief AI Officer", "AI now sits on both sides of bank security, as the attacker's accelerator and the defender's tool, and both fall within AI governance."),
+  ("Head of Product", "Cyber alerts are already translating into transfer caps and paused digital services, so resilience shapes the customer experience directly."),
+  ("BFSI Practice Head", "US moves to supervise core processors and technology providers more directly signal closer scrutiny of every firm that runs critical bank services.")],
+ "digital-euro-agreement-what-banks-need-to-know": [
+  ("CEO", "The digital euro deal turns a long policy debate into a multi-year programme whose holding limit and fee caps will shape deposit and payment economics."),
+  ("CTO", "Banks will need to run wallets, onboarding and offline payments on a new Eurosystem rail alongside their existing payment infrastructure."),
+  ("CDO", "Privacy by design and the ECB's lack of access to identities leave banks holding the customer data and the AML obligations that come with it."),
+  ("CISO", "Offline payments and a new public payment platform add fresh fraud and device security considerations to bank threat models."),
+  ("Chief AI Officer", "Centralised fraud detection on the digital euro platform sits alongside banks' own monitoring, raising questions about how the two will work together."),
+  ("Head of Product", "Free basic services and capped merchant fees make the digital euro a product banks must distribute but cannot price freely."),
+  ("BFSI Practice Head", "A pilot with 36 providers in 2027 and at least 24 months of preparation after an issuance decision define a long delivery window across the euro area.")],
+ "australia-at1-phase-out-1-january-2027-what-changes-for-banks": [
+  ("CEO", "From 1 January 2027 Australian bank capital rests on equity and Tier 2, which changes how banks plan issuance and talk to investors."),
+  ("CTO", "Capital, leverage and large exposure calculations move to new bases, which touches regulatory reporting and risk engines at once."),
+  ("CDO", "The March 2027 quarter is the first test of whether capital and reporting data are aligned with APRA's new definitions."),
+  ("CISO", "The AT1 change is not a security matter in itself, but it arrives in a period when APRA is also pressing hard on cyber and operational resilience."),
+  ("Chief AI Officer", "Capital planning models and their data feeds will need revalidation as AT1 drops out of the Tier 1 calculations they rely on."),
+  ("Head of Product", "The end of bank hybrids removes a familiar retail investment product from the Australian market and leaves investors looking for alternatives."),
+  ("BFSI Practice Head", "A capital framework without AT1 and a coming three-tier proportionality regime make Australia a reference point for regulators elsewhere.")],
  "hsbc-bars-third-party-ai-agents-what-banks-should-learn": [
   ("CEO", "Large banks are signalling that customer trust and liability now outweigh the convenience of letting outside AI agents act on accounts."),
   ("CTO", "The line banks are drawing runs between agents using customers' credentials and agents using access routes the bank controls, which puts APIs and consent at the centre of agent strategy."),

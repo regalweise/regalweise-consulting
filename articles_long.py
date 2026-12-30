@@ -1780,3 +1780,182 @@ LONG["mas-tokenised-deposits-guide-singapore-what-banks-need-to-know"] = {"updat
         ("Can a tokenised deposit be a bearer token?", "No. MAS does not expect bearer instruments to be tokenised deposits. A tokenised deposit must remain account-based, with the bank able to identify the depositor and with transfers requiring the bank's consent."))
  + end("The Bottom Line", "Singapore has chosen continuity over novelty: a tokenised deposit is a deposit, with the same protections and the same obligations. That clarity removes an obstacle to building real products, and puts the burden on banks to prove their ledgers can be run like any other deposit system.")
  + sources(S_MAS_TD, S_BAKER_TD, S_RT_TD, S_FNS_TD)}
+
+S_FEDSCOOP_CYB = ("FedScoop: Financial regulators confident on bank security, mostly mum on technical details (15 December 2026)", "https://fedscoop.com/ai-agents-banking-system-cybersecurity-risks-occ-fed-fdic/")
+S_BD_CYB = ("Banking Dive: Senators press regulators on banks' cyber preparedness (17 December 2026)", "https://www.bankingdive.com/news/senators-press-regulators-on-banks-cyber-preparedness/886135/")
+S_STAR_CYB = ("Reuters via The Star: US regulators tell Congress consumers' money is safe amid rising cyber risks (16 December 2026)", "https://www.thestar.com.my/tech/tech-news/2026/12/16/us-regulators-tell-congress-consumers039-money-is-safe-amid-rising-cyber-risks")
+S_HILL_AI = ("The Hill: Lawmakers question regulators on AI, bank failures in House hearing (1 December 2026)", "https://thehill.com/business/6252037-house-ai-banking-risks/")
+S_BNM_RES = ("Bank Negara Malaysia: Strengthening the Resilience of Our Systems (public notice, 18 December 2026)", "https://www.bnm.gov.my/news/strengthening-the-resilience-of-our-systems/")
+S_WIRE_IN = ("The Wire: Govt puts banks on alert for AI-driven cybersecurity risks after spate of attacks in December (29 December 2026)", "https://m.thewire.in/article/banking/govt-puts-banks-on-alert-for-ai-driven-cybersecurity-risks-after-spate-of-attacks-in-december")
+S_BT_IN = ("Business Today: After Bank of Maharashtra cyber attack, finance ministry works with RBI and IBA to strengthen safeguards (22 December 2026)", "https://www.businesstoday.in/industry/banks/story/after-bank-of-maharashtra-cyber-attack-finance-ministry-works-with-rbi-and-iba-to-strengthen-safeguards-575084-2026-12-22")
+
+LONG["ai-powered-cyber-attacks-banks-regulators-us-malaysia-india"] = {"updated": "2026-12", "style": "spotlight", "body": lead(
+ "December 2026 has been a hard month for bank security. In Washington, the heads of the OCC, the Federal Reserve and the FDIC spent a Senate hearing on 15 December answering questions about attacks powered by artificial intelligence. In Kuala Lumpur, Bank Negara Malaysia told financial institutions on 18 December to raise their cyber guard after the national threat level was increased. And on 28 December India's finance ministry met the heads of public sector banks after nearly a dozen lenders were hit by cyber attacks. "
+ "Three very different regulators, one common driver: AI is making attacks faster and cheaper. This spotlight compares how each market is responding and what it means for banks everywhere.")
+ + keys("US regulators told the Senate Banking Committee on 15 December that AI is driving a rise in attacks, and that the Fed and OCC had paused cyber exams in May so banks could patch vulnerabilities exposed by a new AI model.",
+        "The Comptroller of the Currency asked Congress to confirm regulators' power to supervise core processors and other technology providers.",
+        "Bank Negara Malaysia instructed financial institutions on 18 December to heighten cyber vigilance and preparedness, and is working with the National Cyber Security Agency.",
+        "In India, the Department of Financial Services met public sector bank heads on 28 December and issued a directive focused on response and recovery plans, according to The Wire.",
+        "The common thread is speed: AI shortens the time from finding a weakness to exploiting it, which puts patching, third-party oversight and recovery at the top of supervisors' lists.")
+ + regions("Three markets, one month: how regulators responded",
+           ("🇺🇸", "United States", "Senate hearing, 15 Dec", "Exams resumed after an AI-driven pause; push for powers over tech providers and faster post-quantum moves"),
+           ("🇲🇾", "Malaysia", "BNM notice, 18 Dec", "Institutions told to heighten vigilance; some digital services may be temporarily affected"),
+           ("🇮🇳", "India", "Ministry meeting, 28 Dec", "Public sector banks told to focus on response and recovery after a run of December attacks"),
+           cap="Sources: FedScoop and Banking Dive (US); Bank Negara Malaysia public notice of 18 December 2026; The Wire (29 December 2026).")
+ + h2("United States: AI Moves Into the Supervisory Agenda")
+ + p("At the Senate Banking Committee on 15 December, Comptroller Jonathan Gould, Fed Vice Chair for Supervision Michelle Bowman and FDIC Chairman Travis Hill told senators that customers' money was safe, while acknowledging that AI is raising the level of attacks. FedScoop reported that the Fed and the OCC had paused cyber examinations in May, after the release of Anthropic's Mythos model, to give banks time to fix the vulnerabilities such tools can find. Bowman and Gould said exams have since resumed.")
+ + quote("banks are in a process of remediating, in some cases, a half century worth of software bugs", "Jonathan Gould, Comptroller of the Currency, Senate Banking Committee, 15 December 2026 (via FedScoop)")
+ + p("Two requests stood out. Gould asked Congress to affirm regulators' authority under the Bank Service Company Act to supervise and take action against core processors and other third-party providers, according to Banking Dive. And Senator Mark Warner pressed for a timeline on post-quantum cryptography after the US National Security Agency urged on 2 December that the transition be accelerated. Hill told the hearing that the move to post-quantum needed to speed up dramatically, Reuters reported, though no deadline was given. Gould also said the OCC plans a technology framework for examiners during 2027, building on the AI framework it published in November.")
+ + timeline("December 2026: AI and cyber risk in bank supervision",
+            ("1 Dec", "US House hearing on AI and bank risk"),
+            ("2 Dec", "NSA urges faster post-quantum transition"),
+            ("15 Dec", "Senate Banking Committee cyber hearing"),
+            ("18 Dec", "Bank Negara Malaysia resilience notice"),
+            ("22 Dec", "India: ministry, RBI and IBA step up safeguards"),
+            ("28 Dec", "India: ministry meets public sector bank heads", "now"),
+            ("2027", "OCC technology framework for examiners", "next"),
+            cap="Sources: The Hill (1 December 2026); Banking Dive (17 December 2026); Bank Negara Malaysia (18 December 2026); Business Today (22 December 2026); The Wire (29 December 2026).")
+ + h2("Malaysia: A National Alert Reaches the Banks")
+ + p("Malaysia's response has been driven by a rise in the National Cyber Security Threat Level. In a public notice dated 18 December 2026, Bank Negara Malaysia said it had instructed financial institutions to heighten cyber vigilance and preparedness and further strengthen their security, and that specific digital services could be temporarily affected. The central bank said it was working with the National Cyber Security Agency and warned the public against requests for personal information, banking details or login credentials.")
+ + p("The notice does not mention AI, but it shows how quickly a national alert turns into operational limits for customers. Our earlier analysis covers <a href=\"malaysia-cyber-alert-rm10000-transfer-cap-what-banks-should-learn.html\">Malaysia's RM10,000 transfer cap</a> and what it means for Malaysian banks.")
+ + h2("India: AI-Driven Risk Prompts a Ministry Directive")
+ + p("India saw the sharpest run of incidents. The Wire reported on 29 December that nearly a dozen public and private sector lenders had faced cyber attacks in December, some coordinated, and that several had temporarily suspended digital banking. The Department of Financial Services met the heads of public sector banks on 28 December and issued a directive to focus on response and recovery plans, while the Reserve Bank of India had warned banks before the Christmas holiday about possible coordinated attacks.")
+ + p("Business Today reported on 22 December that the Indian Banks' Association had formed a working group with banks to study risks from AI, and cited a December briefing from K7 CyberSecurity describing an AI-assisted intrusion in September 2026 that took under ten hours, work responders estimated would once have taken skilled operators weeks.")
+ + flow("How AI is changing the attack chain",
+        ("Find", "Scan code and systems for weaknesses faster"),
+        ("Build", "Write and adapt exploits and malicious code", "key"),
+        ("Automate", "Run parts of the attack with less human effort"),
+        ("Compress", "Hours, not weeks, from entry to impact"),
+        cap="Based on the AI capabilities described in Business Today (22 December 2026) and the K7 CyberSecurity briefing it cites.")
+ + callout("Regional angle", "Why the Gulf, Singapore and Australia should pay attention", "The same AI tools are available to attackers everywhere. Supervisors in the UAE have already begun a post-quantum readiness push, and Australia's APRA used a cyber scenario in its 2026 stress test. See our pieces on <a href=\"uae-post-quantum-cryptography-banks-cbuae.html\">the UAE's post-quantum push</a> and <a href=\"apra-2026-bank-stress-test-results-cet1-cyber-scenario.html\">APRA's 2026 stress test</a>.")
+ + h2("What This Means for Banks")
+ + p("The lesson from all three markets is that AI does not create new kinds of attack so much as it speeds up the old ones. Banks with old code, slow patching and weak oversight of technology providers are the most exposed, and supervisors are responding by asking about remediation speed, third-party risk and recovery rather than prevention alone.")
+ + actions("Five priorities for banks",
+           ("Shorten patch cycles", "Measure how long known vulnerabilities stay open, especially in legacy and core systems."),
+           ("Map providers", "Know which core processors and service providers could stop critical services, as US regulators are now asking."),
+           ("Rehearse recovery", "Test response and recovery plans for coordinated attacks over holidays and weekends, as India now requires of its public sector banks."),
+           ("Plan for quantum", "Start a cryptographic inventory; US and UAE authorities are pressing for faster post-quantum moves."),
+           ("Govern AI defences", "Bring AI used for detection and response under the same model risk and governance rules as other AI."))
+ + faqs(("Are AI-powered cyber attacks on banks increasing?", "US bank regulators told the Senate Banking Committee on 15 December 2026 that AI is contributing to an increasing level of attacks, and Indian reporting in December described AI making it easier to find weaknesses and write exploits. Regulators said customer funds remained safe."),
+        ("Why did US regulators pause cyber exams in 2026?", "According to FedScoop, the Federal Reserve and the OCC paused cyber examinations in May 2026 after the release of an advanced AI model able to find software vulnerabilities, so that banks could focus on patching. Both agencies said the exams have since resumed."),
+        ("What did Bank Negara Malaysia ask banks to do?", "In a public notice of 18 December 2026, Bank Negara Malaysia said it had instructed financial institutions to heighten cyber vigilance and preparedness and further strengthen security, and that some digital services might be temporarily affected."))
+ + end("The Bottom Line", "From Washington to Kuala Lumpur to New Delhi, December showed supervisors converging on the same message: AI has shortened the time banks have to fix weaknesses. Speed of remediation, control of technology providers and tested recovery plans are now the measures that matter.")
+ + sources(S_FEDSCOOP_CYB, S_BD_CYB, S_STAR_CYB, S_HILL_AI, S_BNM_RES, S_WIRE_IN, S_BT_IN)}
+
+S_CON_DE = ("Council of the EU: Digital euro (policy page, reviewed 10 December 2026)", "https://www.consilium.europa.eu/en/policies/digital-euro")
+S_CON_DE_TL = ("Council of the EU: Digital euro timeline", "https://www.consilium.europa.eu/en/policies/digital-euro/timeline/")
+S_WF_DE = ("William Fry: Digital euro agreed under Irish presidency (15 December 2026)", "https://www.williamfry.com/knowledge/digital-euro-agreed-under-irish-presidency/")
+S_DEC_DE = ("Decrypt: EU strikes deal to create digital euro, ban 'no cash' signs (10 December 2026)", "https://decrypt.co/384930/eu-strikes-deal-to-create-digital-euro-ban-no-cash-signs")
+S_TNW_DE = ("TNW: EU agrees digital euro law with holding caps and free basic payments (10 December 2026)", "https://thenextweb.com/news/eu-digital-euro-legal-framework-agreement")
+S_BS_DE = ("Brussels Signal: EU agrees digital euro with holding cap and mandatory acceptance for most businesses (December 2026)", "https://brusselssignal.eu/2026/12/eu-agrees-digital-euro-with-holding-cap-and-mandatory-acceptance-for-most-businesses/")
+
+LONG["digital-euro-agreement-what-banks-need-to-know"] = {"updated": "2026-12", "style": "tracker", "body": lead(
+ "After three and a half years of negotiation, the EU has a deal on the digital euro. In the early hours of 10 December 2026, the Council of the EU and the European Parliament reached a political agreement on a law that would let the European Central Bank issue a digital form of cash, alongside stronger safeguards for paper money. The texts still need formal adoption, and the ECB has not set a launch date. "
+ "For banks in the euro area, and for international banks and fintechs that serve EU customers, the deal turns a policy debate into a programme. This tracker sets out what has been agreed, what is still open and the dates to plan around.")
+ + keys("The political agreement of 10 December 2026 covers both the digital euro and a separate regulation protecting the use of cash in the EU.",
+        "Individual holdings will be capped: the ECB sets the limit within a ceiling fixed by the Council, reviewable every two years. No figure is in the agreed text.",
+        "Basic services, including holding, sending and receiving digital euros, will be free for consumers; merchant and inter-provider fees will be capped.",
+        "Most businesses will have 18 months from launch to accept the digital euro; 'no cash' signs will be banned.",
+        "The ECB plans a 12-month pilot with 36 payment service providers in the second half of 2027; any issuance decision would be followed by at least 24 months of preparation.")
+ + tracker("Digital euro: where each piece stands",
+           ("Jun 2023", "European Commission proposal for the digital euro", "final"),
+           ("19 Dec 2025", "Council negotiating position", "final"),
+           ("9 Jul 2026", "European Parliament position confirmed", "final"),
+           ("10 Dec 2026", "Political agreement between Council and Parliament", "final"),
+           ("2027", "Formal adoption of the legal texts", "pending"),
+           ("H2 2027", "ECB pilot with 36 payment service providers", "proposed"),
+           ("Not set", "ECB decision to issue", "pending"),
+           cap="Sources: Council of the EU, Digital euro policy page and timeline; William Fry (15 December 2026); Decrypt (10 December 2026). Adoption timing is RegalWeise's expectation; no date has been announced.")
+ + h2("What Was Agreed")
+ + p("The digital euro would be a central bank digital currency issued by the ECB, backed like cash and worth its face value, according to the Council. People would hold it in a wallet that can be funded from an ordinary bank account, and it would work both online and offline, including without an internet connection. The Council describes a high level of privacy that still complies with anti-money-laundering rules, and William Fry reports that the ECB will have no access to users' identities.")
+ + p("The deal also strengthens cash. Shops and businesses in the EU will have to accept euro banknotes and coins except in a few specific cases, 'no cash' signs will be banned, and member states must guarantee effective access to cash and prepare for severe disruption to electronic payments.")
+ + quote("Today's agreement on the future of our single currency is truly historic", "Simon Harris, Irish Deputy Prime Minister and Finance Minister, 10 December 2026 (via Decrypt)")
+ + h2("The Holding Limit and What It Means for Deposits")
+ + p("For banks, the most important number is the one the law does not contain. The agreement provides for a cap on how much digital euro a person can hold, so that it serves mainly as a means of payment rather than a store of value. The ECB will set the limit within a ceiling that the Council fixes on the ECB's recommendation, and the ceiling can be reviewed every two years.")
+ + p("ECB President Christine Lagarde has suggested a figure of about €3,000 per person, Brussels Signal and TNW reported, but it is not in the text. Brussels Signal also cited ECB simulations, reported by Reuters, showing that euro-area depositors could move up to €699 billion out of banks with a €3,000 limit. That is the scale of deposit outflow banks in the EU will need to model for liquidity and funding plans.")
+ + stats("The digital euro in four numbers",
+         ("€3,000", "holding limit suggested by the ECB President; not in the text"),
+         ("18 months", "for most businesses to accept it after launch"),
+         ("36", "payment service providers in the ECB pilot"),
+         ("24 months", "minimum preparation after any issuance decision"),
+         cap="Sources: Brussels Signal and TNW (Lagarde's suggestion); William Fry and Decrypt (acceptance, pilot and preparation).")
+ + h2("Costs, Fees and the Business Model")
+ + p("Banks and other payment service providers will distribute the digital euro, open wallets and handle customer checks. Basic services must be free for consumers, though providers may charge for additional services. Merchant fees and fees between providers will be capped across the euro area, first by reference to other digital payment methods and later by reference to the actual costs of the digital euro, according to William Fry.")
+ + bars("How much will the digital euro cost banks?",
+        ("Banking associations (PwC study)", 18, "€18bn"),
+        ("ECB estimate, upper end", 5.8, "€4bn to €5.8bn"),
+        cap="Estimated implementation cost for euro-area banks, billions of euros. Source: Brussels Signal (December 2026), citing a PwC study for banking associations and ECB estimates.")
+ + p("The gap between the two estimates shows how much depends on design choices still to be made. TNW notes that about two-thirds of euro-area card payments run through non-European schemes, which is the strategic case the EU is making for a public payment option that works across all euro-area countries.")
+ + callout("Regional angle", "Why banks outside the EU should care", "International banks with EU subsidiaries will be distributors, and global card schemes, wallet providers and fintechs will face a new competitor on European tills. Central banks in the Gulf, Southeast Asia and Australia are watching the holding-limit and compensation model closely. Our earlier pieces compare <a href=\"cbdc-india-digital-rupee.html\">India's e-rupee</a> and <a href=\"tokenized-deposits-vs-stablecoins.html\">tokenised deposits and stablecoins</a>.")
+ + h2("What This Means for Banks")
+ + p("The deal removes the political uncertainty but leaves the hard numbers, the holding limit and the fee caps, to be set later. Banks in the euro area that wait for those numbers will have little time once the ECB decides to issue; those that start now can shape their wallet, onboarding and liquidity plans around a range of outcomes.")
+ + actions("Five steps for euro-area banks",
+           ("Model outflows", "Test liquidity and funding under holding limits around and above €3,000 per person."),
+           ("Plan distribution", "Decide how the digital euro wallet fits into existing apps, onboarding and AML checks."),
+           ("Price the change", "Build a business case on capped fees, free basic services and implementation cost."),
+           ("Prepare offline", "Assess what offline payments and outage resilience mean for devices and fraud controls."),
+           ("Track the texts", "Follow formal adoption and the ECB's pilot to fix the dates that matter."))
+ + faqs(("Has the digital euro been approved?", "The Council of the EU and the European Parliament reached a political agreement on 10 December 2026. Both must still formally adopt the legal texts, and the ECB must then decide whether and when to issue."),
+        ("What is the digital euro holding limit?", "The law provides for a cap on individual holdings, set by the ECB within a ceiling fixed by the Council and reviewable every two years. No figure is in the agreed text; ECB President Christine Lagarde has suggested about €3,000."),
+        ("When will the digital euro launch?", "No launch date is fixed. The ECB plans a 12-month pilot with 36 payment service providers in the second half of 2027, and any decision to issue would be followed by at least 24 months of preparation. Some reports cite a 2029 target, but William Fry notes there is no committed date."))
+ + end("The Bottom Line", "The EU has decided that it wants a digital euro; it has not yet decided how big it will be or what banks will earn from it. The banks that use 2027 to model the holding limit, the fees and their wallet strategy will be ready for whatever numbers the ECB chooses.")
+ + sources(S_CON_DE, S_CON_DE_TL, S_WF_DE, S_DEC_DE, S_TNW_DE, S_BS_DE)}
+
+S_APRA_AT1_FIN = ("APRA: APRA finalises changes to phase out Additional Tier 1 capital instruments (4 December 2025)", "https://www.apra.gov.au/news-and-publications/apra-finalises-changes-to-phase-out-additional-tier-1-capital-instruments")
+S_APRA_AT1_LTR = ("APRA: Letter to banks, Finalising removal of Additional Tier 1 capital", "https://www.apra.gov.au/finalising-removal-of-additional-tier-1-capital")
+S_APRA_AT1_2024 = ("APRA: APRA to phase out AT1 as eligible bank capital (9 December 2024)", "https://www.apra.gov.au/news-and-publications/apra-to-phase-out-at1-as-eligible-bank-capital")
+S_APRA_TIERS = ("APRA: APRA consults on formalising a three-tiered approach to proportionality in banking", "https://www.apra.gov.au/news-and-publications/apra-consults-on-formalising-a-three-tiered-approach-to-proportionality")
+S_CORRS_AT1 = ("Corrs Chambers Westgarth via Mondaq: APRA finalises AT1 phase-out and proposes new three-tier prudential framework", "https://www.mondaq.com/australia/compliance/1720832/apra-finalises-at1-phase-out-and-proposes-new-three-tier-prudential-framework")
+
+LONG["australia-at1-phase-out-1-january-2027-what-changes-for-banks"] = {"updated": "2026-12", "style": "briefing", "body": lead(
+ "On 1 January 2027, Australia becomes one of the first major banking markets to stop counting Additional Tier 1 (AT1) capital towards bank capital requirements. The Australian Prudential Regulation Authority (APRA) decided in December 2024 that AT1 hybrids do not do their job in a crisis, finalised the rules in December 2025, and the new prudential standards take effect in two days. "
+ "This briefing sets out what changes for banks in Australia on day one, what happens to the AT1 already on issue and why banks elsewhere are watching.")
+ + brief("At a glance",
+         "APRA's new prudential standards and guidance removing AT1 from the capital framework take effect on 1 January 2027.",
+         "Large banks replace the 1.5% of risk-weighted assets previously met with AT1 by 1.25% Tier 2 and 0.25% Common Equity Tier 1 (CET1); smaller banks can use Tier 2 for the whole amount.",
+         "Existing AT1 is phased out gradually, with all bank-issued AT1 expected to be gone by 2032.",
+         "The minimum leverage ratio is set at 3.25% on a CET1 basis, lower than the 3.5% APRA proposed in July 2025.",
+         "Banks must meet the updated reporting requirements for the March 2027 quarter.")
+ + define("Additional Tier 1 (AT1) capital", "Hybrid securities that sit between equity and debt and are designed to absorb losses by converting into shares or being written off when a bank is in trouble. In Australia they have been widely held by retail investors and are often called bank hybrids.")
+ + h2n(1, "Why APRA is removing AT1")
+ + p("APRA's view, set out when it announced the phase-out in December 2024, is that AT1 does not reliably stabilise a bank under stress or support an orderly resolution. It pointed to the complexity of triggering conversion or write-off, the risk of legal challenge and the contagion seen in overseas cases. Removing AT1, APRA argues, gives Australia a simpler framework built on capital that is more certain to absorb losses.")
+ + quote("Simpler and more effective capital instruments mean that Australia's banking system will be better positioned to withstand future financial shocks.", "APRA, letter to banks finalising the removal of AT1")
+ + h2n(2, "What changes on 1 January 2027")
+ + p("The headline change is in the capital stack. Under APRA's design, the largest banks replace their 1.5% AT1 requirement with 1.25% Tier 2 and 0.25% CET1, while smaller banks can replace AT1 entirely with Tier 2, with a matching reduction in their Tier 1 requirement. APRA said in 2024 that there would be no overall increase in capital requirements for banks.")
+ + compare("The capital stack, before and after 1 January 2027", "Before", "From 1 Jan 2027",
+           ("AT1 layer", "1.5% of RWA in AT1 hybrids", "No longer recognised; phased out"),
+           ("Large banks", "AT1 counts towards Tier 1", "1.25% Tier 2 plus 0.25% CET1"),
+           ("Smaller banks", "AT1 counts towards Tier 1", "Tier 2 for the full amount, lower Tier 1 requirement"),
+           ("Leverage ratio", "3.5% proposed in July 2025", "3.25% minimum on a CET1 basis"),
+           cap="Sources: APRA (9 December 2024 announcement; letter finalising the removal of AT1); Corrs Chambers Westgarth via Mondaq.")
+ + p("Several details changed after consultation. APRA lowered the minimum leverage ratio to 3.25% on a CET1 basis, to avoid an unintended tightening once AT1 drops out of Tier 1. It kept large exposure limits on a CET1 basis, retained the option for Tier 2 to convert or be written off, and clarified the treatment of internal Tier 2 and loss-absorbing capacity issuance in APS 111.")
+ + stats("Australia's AT1 phase-out in numbers",
+         ("1 Jan 2027", "new standards take effect"),
+         ("1.25% + 0.25%", "Tier 2 and CET1 replacing 1.5% AT1 at large banks"),
+         ("3.25%", "minimum leverage ratio, CET1 basis"),
+         ("2032", "all bank-issued AT1 expected to be phased out"),
+         cap="Sources: APRA letter finalising the removal of AT1; APRA announcements of 9 December 2024 and 4 December 2025.")
+ + h2n(3, "What happens to AT1 already on issue")
+ + p("Existing AT1 does not disappear overnight. APRA's letter says the final rules aim to ensure existing AT1 continues to operate as intended through the transition. Transitional AT1 stays in Total Capital rather than being reclassified as Tier 2, and APRA does not expect to approve regulatory calls before an instrument's first call date. The legal terms of existing instruments are unchanged, and APRA expects all bank-issued AT1 to be phased out by 2032 as instruments reach their call dates.")
+ + timeline("From decision to phase-out",
+            ("Dec 2024", "APRA decides to phase out AT1"),
+            ("Jul 2025", "Draft standards for consultation"),
+            ("4 Dec 2025", "Final standards published"),
+            ("1 Jan 2027", "New standards take effect", "now"),
+            ("Mar 2027", "First quarter of updated reporting", "next"),
+            ("2032", "Bank-issued AT1 expected to be gone"),
+            cap="Sources: APRA announcements of 9 December 2024 and 4 December 2025; APRA letter finalising the removal of AT1.")
+ + callout("Regional angle", "Proportionality comes next", "The AT1 change sits alongside APRA's plan to formalise three tiers of banks: the largest above A$300 billion in assets, significant institutions from A$30 billion, and the rest. APRA consulted on the proposal until February 2026 and expects to finalise it in 2026. For international regulators, Australia is now a live test of a capital framework without AT1, and of a hybrids market that has to find new homes for retail investors.")
+ + h2("What This Means for Banks")
+ + p("For Australian banks, the hard work of the decision is done; what remains is execution. Treasury teams need to manage call dates and Tier 2 issuance, finance and regulatory reporting teams need to deliver the March 2027 quarter on the new basis, and boards need to confirm capital targets under the new stack. For banks in other markets, Australia offers a working model of what a capital framework without AT1 looks like.")
+ + actions("Five priorities for Australian banks",
+           ("Confirm targets", "Restate capital targets and buffers on the new Tier 1, Tier 2 and CET1 basis."),
+           ("Plan issuance", "Map AT1 call dates to 2032 and schedule Tier 2 replacement issuance."),
+           ("Deliver reporting", "Make sure systems and data are ready for the March 2027 quarter returns."),
+           ("Check the leverage ratio", "Recalculate leverage on a CET1 basis against the 3.25% minimum."),
+           ("Watch the tiers", "Assess where the bank will sit in APRA's proposed three-tier framework."))
+ + faqs(("When does Australia's AT1 phase-out start?", "APRA's new prudential standards and guidance removing AT1 from the bank capital framework take effect on 1 January 2027, and banks must meet updated reporting requirements for the March 2027 quarter."),
+        ("What replaces AT1 for Australian banks?", "Under APRA's design, the largest banks replace the 1.5% of risk-weighted assets previously met with AT1 by 1.25% Tier 2 and 0.25% CET1. Smaller banks can replace AT1 entirely with Tier 2, with a lower Tier 1 requirement."),
+        ("What happens to existing bank hybrids in Australia?", "Existing AT1 is phased out gradually. Transitional AT1 remains in Total Capital, APRA does not expect to approve calls before first call dates, and it expects all bank-issued AT1 to be phased out by 2032."))
+ + end("The Bottom Line", "From 1 January 2027, Australia's bank capital will rest on equity and Tier 2, not hybrids. The change is designed to be capital-neutral, but it reshapes issuance plans, leverage calculations and reporting, and it gives regulators everywhere a real-world test of life after AT1.")
+ + sources(S_APRA_AT1_FIN, S_APRA_AT1_LTR, S_APRA_AT1_2024, S_APRA_TIERS, S_CORRS_AT1)}

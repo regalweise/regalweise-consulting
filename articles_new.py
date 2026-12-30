@@ -2,6 +2,36 @@
 # Each: slug, cat, emoji, date (YYYY-MM), title, lead, sections[(h2, para, [bullets])], end=(heading, text)
 
 NEW = [
+dict(slug="ai-powered-cyber-attacks-banks-regulators-us-malaysia-india", cat="Risk Management", emoji="🛡️", date="2026-12",
+ title="AI-Powered Cyber Attacks on Banks: How Regulators in the US, Malaysia and India Are Responding",
+ lead="In December 2026 US supervisors faced the Senate over AI-driven attacks, Bank Negara Malaysia raised its guard and India's finance ministry met bank heads. What the responses share and what banks should do.",
+ sections=[
+ ("What Happened", "Three regulators responded to AI-era cyber risk in one month.", [
+  "US Senate Banking Committee hearing on bank cyber risk (15 December 2026)",
+  "Bank Negara Malaysia instructs institutions to heighten vigilance (18 December 2026)",
+  "India's finance ministry meets public sector bank heads (28 December 2026)",
+  "AI shortens the time from finding a weakness to exploiting it"])],
+ end=("The Bottom Line", "Supervisors are converging on one message: AI has shortened the time banks have to fix weaknesses.")),
+dict(slug="digital-euro-agreement-what-banks-need-to-know", cat="Digital Assets", emoji="💶", date="2026-12",
+ title="The EU Agrees the Digital Euro: A Tracker of What Is Settled and What Banks Still Don't Know",
+ lead="The Council and Parliament agreed the digital euro law on 10 December 2026. Holding limits, free basic services, capped fees, an 18-month acceptance window and a 2027 pilot: what is settled and what is still open for banks.",
+ sections=[
+ ("What Was Agreed", "Political agreement reached on 10 December 2026.", [
+  "Holding limit set by the ECB within a Council ceiling",
+  "Free basic services for consumers; capped merchant fees",
+  "18 months for most businesses to accept it after launch",
+  "ECB pilot with 36 payment service providers in the second half of 2027"])],
+ end=("The Bottom Line", "The EU wants a digital euro; how big it will be and what banks will earn from it are still to be set.")),
+dict(slug="australia-at1-phase-out-1-january-2027-what-changes-for-banks", cat="Risk Management", emoji="🏦", date="2026-12",
+ title="Australia Ends AT1 Bank Capital on 1 January 2027: What Changes for Banks",
+ lead="APRA's removal of Additional Tier 1 capital takes effect on 1 January 2027. The new capital stack, the 3.25% leverage ratio, March 2027 reporting and the run-off of existing hybrids to 2032.",
+ sections=[
+ ("What Changes", "APRA's new standards take effect on 1 January 2027.", [
+  "1.5% AT1 replaced by 1.25% Tier 2 and 0.25% CET1 at large banks",
+  "Minimum leverage ratio of 3.25% on a CET1 basis",
+  "Updated reporting from the March 2027 quarter",
+  "Bank-issued AT1 expected to be phased out by 2032"])],
+ end=("The Bottom Line", "Australia's bank capital will rest on equity and Tier 2, not hybrids.")),
 dict(slug="hsbc-bars-third-party-ai-agents-what-banks-should-learn", cat="Agentic AI", emoji="🚫", date="2026-12",
  title="HSBC Shuts Out Third-Party AI Agents: What It Means for Banks and Their Customers",
  lead="HSBC has barred third-party AI agents from customer accounts, BBVA is changing its terms and the FCA says responsibility stays with firms. What banks should settle now.",
