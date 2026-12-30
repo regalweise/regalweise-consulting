@@ -1,8 +1,8 @@
 # Search-engine title tags (<= 60 chars) and meta descriptions (<= 160 chars) per post.
 # The on-page H1 keeps the full article title. Edit freely, then run `python3 build.py`.
 SEO = {
- "ai-powered-cyber-attacks-banks-regulators-us-malaysia-india": ("AI Cyber Attacks on Banks: US, Malaysia and India Respond",
-  "How US supervisors, Bank Negara Malaysia and India's finance ministry responded to AI-driven cyber attacks on banks in December 2026, and what it means."),
+ "ai-powered-cyber-attacks-banks-regulators-us-malaysia-india": ("AI Cyber Attacks on Banks: How Six Regulators Respond",
+  "How MAS, the ECB, the UAE, US supervisors, Bank Negara Malaysia and India responded to AI-driven cyber attacks on banks in December 2026."),
  "digital-euro-agreement-what-banks-need-to-know": ("Digital Euro Deal: What Banks Need to Know (Tracker)",
   "The EU agreed the digital euro on 10 December 2026: holding limits, free basic services, capped fees, an 18-month acceptance window and a 2027 pilot."),
  "australia-at1-phase-out-1-january-2027-what-changes-for-banks": ("Australia's AT1 Phase-Out: What Changes on 1 January 2027",

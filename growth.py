@@ -108,13 +108,13 @@ LEADER_VIEW = {
 }
 LEADER_VIEW_POST = {
  "ai-powered-cyber-attacks-banks-regulators-us-malaysia-india": [
-  ("CEO", "Supervisors in the US, Malaysia and India now treat AI-accelerated cyber attacks as a board-level resilience issue rather than a technology matter."),
+  ("CEO", "Supervisors in Singapore, the EU, the UAE, the US, Malaysia and India now treat AI-accelerated cyber attacks as a board-level resilience issue rather than a technology matter."),
   ("CTO", "AI tools that find software flaws quickly turn decades of legacy code into a live exposure, which puts patching speed under supervisory scrutiny."),
   ("CDO", "Repeated attacks and temporary service limits show that customer data and the channels around it are now the main target of AI-assisted intrusions."),
   ("CISO", "The time between a weakness being found and being exploited is shrinking from weeks to hours, and regulators are measuring banks against that new pace."),
   ("Chief AI Officer", "AI now sits on both sides of bank security, as the attacker's accelerator and the defender's tool, and both fall within AI governance."),
   ("Head of Product", "Cyber alerts are already translating into transfer caps and paused digital services, so resilience shapes the customer experience directly."),
-  ("BFSI Practice Head", "US moves to supervise core processors and technology providers more directly signal closer scrutiny of every firm that runs critical bank services.")],
+  ("BFSI Practice Head", "The ECB's focus on third-party reliance and US moves to supervise core processors directly signal closer scrutiny of every firm that runs critical bank services.")],
  "digital-euro-agreement-what-banks-need-to-know": [
   ("CEO", "The digital euro deal turns a long policy debate into a multi-year programme whose holding limit and fee caps will shape deposit and payment economics."),
   ("CTO", "Banks will need to run wallets, onboarding and offline payments on a new Eurosystem rail alongside their existing payment infrastructure."),

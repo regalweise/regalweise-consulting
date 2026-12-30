@@ -3,12 +3,15 @@
 
 NEW = [
 dict(slug="ai-powered-cyber-attacks-banks-regulators-us-malaysia-india", cat="Risk Management", emoji="🛡️", date="2026-12",
- title="AI-Powered Cyber Attacks on Banks: How Regulators in the US, Malaysia and India Are Responding",
- lead="In December 2026 US supervisors faced the Senate over AI-driven attacks, Bank Negara Malaysia raised its guard and India's finance ministry met bank heads. What the responses share and what banks should do.",
+ title="AI-Powered Cyber Attacks on Banks: How Regulators in Six Markets Are Responding",
+ lead="In December 2026 regulators in Singapore, the EU, the UAE, the US, Malaysia and India all responded to AI-driven cyber attacks on banks. How their responses compare and what banks should do.",
  sections=[
- ("What Happened", "Three regulators responded to AI-era cyber risk in one month.", [
+ ("What Happened", "Six regulators responded to AI-era cyber risk in one month.", [
+  "MAS puts Singapore's financial sector on heightened alert (3 December 2026)",
+  "ECB collects AI cyber action plans from all supervised banks (10 December 2026)",
   "US Senate Banking Committee hearing on bank cyber risk (15 December 2026)",
   "Bank Negara Malaysia instructs institutions to heighten vigilance (18 December 2026)",
+  "UAE Cyber Security Council: report attacks without delay (26 December 2026)",
   "India's finance ministry meets public sector bank heads (28 December 2026)",
   "AI shortens the time from finding a weakness to exploiting it"])],
  end=("The Bottom Line", "Supervisors are converging on one message: AI has shortened the time banks have to fix weaknesses.")),
