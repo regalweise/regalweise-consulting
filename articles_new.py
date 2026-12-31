@@ -2,6 +2,36 @@
 # Each: slug, cat, emoji, date (YYYY-MM), title, lead, sections[(h2, para, [bullets])], end=(heading, text)
 
 NEW = [
+dict(slug="bank-of-england-ai-consortium-report-agentic-ai-failure-mechanisms", cat="Agentic AI", emoji="🧭", date="2026-12",
+ title="How Agentic AI Fails in Banks: Three Shifts in the Bank of England's AI Consortium Report",
+ lead="The Bank of England and FCA's AI Consortium Report 2026 proposes a failure mechanism library for AI that acts, and says deployment should advance only as fast as firms can show control. Three shifts for banks.",
+ sections=[
+ ("What the Report Says", "Published on 3 December 2026 by the Bank of England and the FCA.", [
+  "Govern the whole AI model system, not just the model",
+  "A failure mechanism library for agents that act",
+  "Concentration on a few AI providers can leave the sector exposed",
+  "Voluntary sharing of AI failures and near misses suggested"])],
+ end=("The Bottom Line", "Banks will need to prove what their AI did, stop it safely and survive a failure at a shared provider.")),
+dict(slug="mas-aml-penalties-six-payment-institutions-singapore-psn01", cat="Compliance", emoji="🔎", date="2026-12",
+ title="MAS Fines Six Payment Firms S$1.32 Million: What Singapore's AML Penalties Show Banks",
+ lead="MAS fined six cross-border remittance firms S$1.32 million on 23 December 2026 for AML/CFT failures under Notice PSN01. The data on what failed, and what it means for banks in Singapore.",
+ sections=[
+ ("What Happened", "MAS imposed composition penalties on six major payment institutions.", [
+  "S$1,320,000 in total; largest penalty S$430,000",
+  "Five of six firms failed screening; five failed wire-transfer originator data",
+  "Second round after five firms were fined S$960,000 in June 2025",
+  "MAS to publish an information paper on common issues"])],
+ end=("The Bottom Line", "Basic screening and complete payment data are not optional, and MAS is checking the remittance sector firm by firm.")),
+dict(slug="what-is-duitnow-malaysia-real-time-payments-explained", cat="Payments Transformation", emoji="📲", date="2026-12",
+ title="What Is DuitNow? Malaysia's Real-Time Payment System Explained for Banks",
+ lead="DuitNow is Malaysia's national real-time payment brand, run by PayNet. How proxies, QR, Request and AutoDebit work, the 2025 numbers, cross-border links and what it means for banks.",
+ sections=[
+ ("DuitNow in Brief", "Malaysia's instant payments, explained.", [
+  "Pay to a mobile number, identity card or business registration number",
+  "Four services: Transfer, QR, Request and AutoDebit",
+  "DuitNow QR volumes doubled to 3 billion in 2025",
+  "QR links with Singapore, Thailand, Indonesia, China and Cambodia"])],
+ end=("The Bottom Line", "DuitNow is now core infrastructure that banks must run safely, at scale and without interruption.")),
 dict(slug="ai-powered-cyber-attacks-banks-regulators-us-malaysia-india", cat="Risk Management", emoji="🛡️", date="2026-12",
  title="AI-Powered Cyber Attacks on Banks: How Regulators in Six Markets Are Responding",
  lead="In December 2026 regulators in Singapore, the EU, the UAE, the US, Malaysia and India all responded to AI-driven cyber attacks on banks. How their responses compare and what banks should do.",

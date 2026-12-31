@@ -107,6 +107,30 @@ LEADER_VIEW = {
              ("Chief AI Officer", "AI governance in banks is moving from policy documents to evidence supervisors can test.")],
 }
 LEADER_VIEW_POST = {
+ "bank-of-england-ai-consortium-report-agentic-ai-failure-mechanisms": [
+  ("CEO", "UK supervisors' advisers now frame agentic AI as a question of whether a bank can prove control, which makes the pace of AI adoption a board-level matter."),
+  ("CTO", "The report shifts scrutiny from the model to the whole AI system, so prompts, tools, guardrails and integrations all come under governance."),
+  ("CDO", "Replayable evidence trails turn AI logging and data lineage into something banks must be able to produce on demand."),
+  ("CISO", "Control plane compromise and silent vendor drift place the infrastructure around AI agents squarely within security risk."),
+  ("Chief AI Officer", "A shared failure mechanism library gives AI governance a common vocabulary that supervisors and banks are likely to adopt."),
+  ("Head of Product", "Agents that act on customers' behalf will be judged by their limits, fallbacks and safe states as much as by their features."),
+  ("BFSI Practice Head", "Concentration on a few model and cloud providers puts every AI supplier to banks under closer attention on transparency and switching.")],
+ "mas-aml-penalties-six-payment-institutions-singapore-psn01": [
+  ("CEO", "MAS's second round of remittance-firm penalties in 18 months shows that AML failures at payment partners are a live reputational risk for the banks that serve them."),
+  ("CTO", "Screening and wire-transfer data gaps that ran for years point to systems that did not enforce basic controls by design."),
+  ("CDO", "Missing originator information and incomplete customer addresses show that AML outcomes in Singapore depend on data completeness more than on analytics."),
+  ("CISO", "Payment flows that pass through firms with weak screening widen the attack surface for financial crime in banks' payment chains."),
+  ("Chief AI Officer", "Supervisors are still penalising the absence of basic screening, which sets the baseline any AI-driven monitoring has to clear."),
+  ("Head of Product", "Cross-border transfer products in Singapore are being judged on the quality of the payment data they carry, not only on speed and price."),
+  ("BFSI Practice Head", "MAS's systematic examination of payment institutions signals sustained demand for evidence that screening and travel-rule controls work.")],
+ "what-is-duitnow-malaysia-real-time-payments-explained": [
+  ("CEO", "DuitNow has made real-time payments the default in Malaysia, so availability and trust in instant payments now shape a bank's franchise there."),
+  ("CTO", "Proxy lookups, near real-time settlement and ISO 20022 data make PayNet connectivity core infrastructure rather than a peripheral channel."),
+  ("CDO", "Billions of instant and QR payments create a rich, near real-time data stream on how Malaysian consumers and businesses spend."),
+  ("CISO", "The December 2026 transfer cap showed that instant payment rails are where cyber threats and customer impact meet first."),
+  ("Chief AI Officer", "Fraud and mule detection on DuitNow has to work within the seconds an instant payment takes, which favours real-time models over batch review."),
+  ("Head of Product", "QR, Request and AutoDebit give Malaysian banks building blocks for merchant, billing and cross-border products beyond simple transfers."),
+  ("BFSI Practice Head", "DuitNow's regional links to Singapore, Thailand, Indonesia, China and Cambodia, with an India link agreed, extend Malaysian payment programmes across borders.")],
  "ai-powered-cyber-attacks-banks-regulators-us-malaysia-india": [
   ("CEO", "Supervisors in Singapore, the EU, the UAE, the US, Malaysia and India now treat AI-accelerated cyber attacks as a board-level resilience issue rather than a technology matter."),
   ("CTO", "AI tools that find software flaws quickly turn decades of legacy code into a live exposure, which puts patching speed under supervisory scrutiny."),

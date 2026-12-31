@@ -1,6 +1,12 @@
 # Search-engine title tags (<= 60 chars) and meta descriptions (<= 160 chars) per post.
 # The on-page H1 keeps the full article title. Edit freely, then run `python3 build.py`.
 SEO = {
+ "bank-of-england-ai-consortium-report-agentic-ai-failure-mechanisms": ("BoE AI Consortium Report: How Agentic AI Fails in Banks",
+  "The Bank of England and FCA AI Consortium Report 2026: a failure mechanism library for agentic AI, AI model systems and concentration risk for banks."),
+ "mas-aml-penalties-six-payment-institutions-singapore-psn01": ("MAS Fines Six Payment Firms S$1.32m: AML Lessons for Banks",
+  "MAS fined six Singapore remittance firms S$1.32 million on 23 December 2026 for PSN01 AML breaches. Which controls failed and what it means for banks."),
+ "what-is-duitnow-malaysia-real-time-payments-explained": ("What Is DuitNow? Malaysia's Real-Time Payments Explained",
+  "DuitNow explained: how Malaysia's real-time payments work, proxies, QR, Request, AutoDebit, 2025 volumes, cross-border links and what it means for banks."),
  "ai-powered-cyber-attacks-banks-regulators-us-malaysia-india": ("AI Cyber Attacks on Banks: How Six Regulators Respond",
   "How MAS, the ECB, the UAE, US supervisors, Bank Negara Malaysia and India responded to AI-driven cyber attacks on banks in December 2026."),
  "digital-euro-agreement-what-banks-need-to-know": ("Digital Euro Deal: What Banks Need to Know (Tracker)",

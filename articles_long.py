@@ -1979,3 +1979,206 @@ LONG["australia-at1-phase-out-1-january-2027-what-changes-for-banks"] = {"update
         ("What happens to existing bank hybrids in Australia?", "Existing AT1 is phased out gradually. Transitional AT1 remains in Total Capital, APRA does not expect to approve calls before first call dates, and it expects all bank-issued AT1 to be phased out by 2032."))
  + end("The Bottom Line", "From 1 January 2027, Australia's bank capital will rest on equity and Tier 2, not hybrids. The change is designed to be capital-neutral, but it reshapes issuance plans, leverage calculations and reporting, and it gives regulators everywhere a real-world test of life after AT1.")
  + sources(S_APRA_AT1_FIN, S_APRA_AT1_LTR, S_APRA_AT1_2024, S_APRA_TIERS, S_CORRS_AT1)}
+
+# ---- Daily posts, 31 December 2026 ----
+S_BOE_AIC = ("Bank of England: Artificial Intelligence Consortium Report 2026 (3 December 2026)", "https://www.bankofengland.co.uk/report/2026/artificial-intelligence-consortium-report-2026")
+S_NRF_AIC = ("Norton Rose Fulbright, Regulation Tomorrow: AI Consortium Report 2026 (3 December 2026)", "https://www.regulationtomorrow.com/2026/12/ai-consortium-report-2026/")
+S_AOS_AIC = ("A&O Shearman: AI Consortium report for 2026", "https://finreg.aoshearman.com/ai-consortium-report-for-2026")
+S_FST_AIC = ("FStech: Bank of England report warns AI could amplify financial system risks (4 December 2026)", "https://fstech.co.uk/fst/Bank_Of_England_Report_Warns_AI_Could_Amplify_Financial_System_Risks.php")
+S_TUK_AIC = ("techUK: Round-up of the Bank of England's AI Consortium report (23 December 2026)", "https://www.techuk.org/insights/policy-views/techuk-round-up-of-the-bank-of-englands-ai-consortium")
+
+LONG["bank-of-england-ai-consortium-report-agentic-ai-failure-mechanisms"] = {"updated": "2026-12", "style": "trend", "body": lead(
+ "Most AI guidance for banks starts with the model. The Bank of England and Financial Conduct Authority's AI Consortium Report 2026, published on 3 December, starts somewhere else. It looks at what happens when AI systems act, when many firms lean on the same few providers, and when an error in one place travels quickly through the financial system. "
+ "The report is not guidance; it sets out the observations and options of a panel of practitioners. But it is the clearest picture yet of how a major supervisor's advisers think agentic AI will fail in banks, and it points to three shifts that matter well beyond the UK.")
+ + keys("The AI Consortium, set up by the Bank of England and the FCA in May 2025, brought together 26 members from financial institutions, technology providers and academia, chosen from more than 300 applications.",
+        "It proposes a 'failure mechanism library' for AI that acts, naming patterns such as incomplete evidence trails and delegated action runaway.",
+        "Its central principle is that deployment should advance only as fast as firms can show adequate testing and effective control.",
+        "The report is explicit that it does not represent the views of the Bank or the FCA; any policy would follow through normal consultation.")
+ + stats("The AI Consortium at a glance",
+         ("May 2025", "Consortium established by the Bank of England and FCA"),
+         ("300+", "applications to join"),
+         ("26", "members selected from firms, tech providers and academia"),
+         ("4", "workshop themes in the 2026 report"),
+         cap="Source: Bank of England, Artificial Intelligence Consortium Report 2026.")
+ + p("The Consortium succeeds the AI Public-Private Forum the two authorities ran from 2020, with HM Treasury, the ICO, the CMA and Ofcom as observers. Members took part in a personal capacity.")
+ + h2n(1, "From the model to the AI model system")
+ + p("The first workshop looked at explainability and transparency in generative AI. It defines explainability as being able to understand why an output was produced, and transparency as having visibility into whether a system is working as expected. Its main argument is that governance has to extend beyond the individual model to the wider system around it: the data, prompts, tools, guardrails and third-party components that together produce an outcome.")
+ + p("The report says generative AI materially heightens the challenge of meeting the PRA's model risk principles (SS1/23), especially with closed-weight models firms cannot inspect. Its answer is tiering by materiality, outcome-based validation and traceability, and it warns that a model's explanations of its own reasoning should be tested, not taken at face value.")
+ + define("AI model system", "The report's term for a generative AI deployment governed as a whole, covering the model and the data, prompts, tools, controls and suppliers around it, with clear ownership, a live inventory, proportionate validation and tested fallbacks.")
+ + h2n(2, "From rare edge case to everyday agent")
+ + p("The second theme is what the report calls edge cases: material AI deployments that act or materially shape action, where existing governance does not adequately evidence or control the risk. Agentic systems are, in the report's words, the clearest example. It names six risk patterns, from AI as an advisor to third-party black-box models.")
+ + p("Its most practical idea is a proposed failure mechanism library, a shared vocabulary for how AI that acts goes wrong: incomplete evidence trails, where a firm cannot reconstruct what an agent did; delegated action runaway, where an agent keeps acting beyond what was intended; control plane compromise; silent vendor drift, where a supplier changes a model without the firm noticing; monoculture correlation; and inference without evidence. Each is paired with evidence a firm would need to show it is in control.")
+ + quote("Deployment should advance only as fast as firms can demonstrate adequate testing and effective control.", "Bank of England and FCA AI Consortium Report 2026")
+ + p("It also argues that human oversight only works where authority, timing, intervention points and fallbacks are defined in advance, and that complete shutdown is not always the safest response.")
+ + matrix("Where agentic AI sits on the risk map (RegalWeise's view)", ("Low autonomy", "High autonomy"), ("Firm-specific", "Shared dependency"),
+          ("Correlated advice", "Many firms using similar models to inform decisions; errors can align across the market."),
+          ("System edge case", "Agents acting on shared models or platforms; the report's contagion concerns concentrate here."),
+          ("Assisted work", "Copilots and drafting tools inside one firm; existing model risk controls largely apply."),
+          ("Firm edge case", "Agents acting inside one firm's processes; evidence trails and action limits matter most."),
+          cap="RegalWeise's view, drawing on the factors the report uses (autonomy, shared dependencies and criticality). Not data.")
+ + h2n(3, "From firm risk to system risk")
+ + p("The last two themes move from the single bank to the sector. Banks depend on a few foundation model developers, cloud providers and managed AI platforms, often through other suppliers. The report notes that the ability to switch may lag adoption, and that using different systems does not necessarily remove shared dependencies.")
+ + quote("Individual firms may therefore manage their own exposure while leaving the sector collectively vulnerable.", "Bank of England and FCA AI Consortium Report 2026")
+ + p("On contagion, the report says AI does not create contagion as a phenomenon, but may change its speed, scale and pathways, through fast outage-driven cascades or slower correlated errors. Because each firm sees only its own failures, it suggests voluntary, aggregated sharing of AI failure mechanisms and near misses may merit further exploration.")
+ + flow("The report's four areas for action, from firm to system",
+        ("Govern the system", "Treat material generative AI as an AI model system with ownership, inventory, validation and fallbacks."),
+        ("Bound autonomy", "Set failure triggers, keep replayable evidence, enforce action limits and design the safe state first.", "key"),
+        ("Map dependencies", "Improve supply chain transparency, test switching and diversify where practical."),
+        ("Watch the system", "Combine firm monitoring with dependency mapping, cross-firm visibility and exercises."),
+        cap="Source: Bank of England, Artificial Intelligence Consortium Report 2026, executive summary.")
+ + h2("What This Means for Banks")
+ + p("UK banks should read the report as a preview of likely supervisory questions, though it sets no new rules. Banks elsewhere should read it as a practical companion to the AI guidance their own regulators have issued, and to the FSB's sound practices on responsible AI adoption published in October 2026. The direction is the same everywhere: governance that follows the whole AI system, evidence that an agent stayed within its limits, and an honest view of how many institutions depend on the same few providers.")
+ + actions("Five priorities the report points to",
+           ("Inventory", "Keep a live register of AI systems that act or shape action, including those embedded in vendor products."),
+           ("Evidence", "Make sure every agent action can be reconstructed and replayed after the event."),
+           ("Limits", "Define tool access, action limits and approvals that cannot be delegated to an agent."),
+           ("Fallbacks", "Design and test the degraded or safe state before an agent goes live."),
+           ("Suppliers", "Map AI dependencies below the immediate vendor and test what happens if one changes or fails."))
+ + faqs(("What is the Bank of England's AI Consortium?", "A public-private group set up by the Bank of England and the FCA in May 2025 to gather input on AI in UK financial services. It has 26 members from financial institutions, technology providers and academia, who take part in a personal capacity."),
+        ("Is the AI Consortium Report 2026 regulatory guidance?", "No. The report says it sets out workshop observations and options and should not be read as the views of the Bank of England or the FCA. Any new policy would come through normal consultation."),
+        ("What is an AI edge case in the report?", "A material AI deployment that acts or materially shapes action where existing governance does not adequately evidence or control the risk. Agentic AI is the clearest example."))
+ + end("The Bottom Line", "The AI Consortium's report moves the conversation from whether a model can be explained to whether a bank can prove what its AI did, stop it safely and survive a failure at a shared provider. Banks that can answer those three questions will be ready for whatever formal rules follow.")
+ + sources(S_BOE_AIC, S_NRF_AIC, S_AOS_AIC, S_FST_AIC, S_TUK_AIC)}
+
+S_MAS_MPI26 = ("MAS: MAS imposes composition penalties against six major payment institutions (23 December 2026)", "https://www.mas.gov.sg/regulation/enforcement/enforcement-actions/2026/mas-imposes-composition-penalties-against-six-major-payment-institutions")
+S_MAS_MPI25 = ("MAS: MAS imposes composition penalties against five major payment institutions (27 June 2025)", "https://www.mas.gov.sg/regulation/enforcement/enforcement-actions/2025/mas-imposes-composition-penalties-against-five-major-payment-institutions")
+S_COMSURE_MPI = ("Comsure: Six MPIs fined S$1.32m by MAS for AML/CFT failures (26 December 2026)", "https://www.comsuregroup.com/news/six-mpis-fined-s-132m-by-mas-for-amlcft-failures-key-lessons-learned/")
+
+LONG["mas-aml-penalties-six-payment-institutions-singapore-psn01"] = {"updated": "2026-12", "style": "data", "body": lead(
+ "Two days before Christmas, the Monetary Authority of Singapore (MAS) fined six cross-border remittance firms a combined S$1.32 million for failing basic anti-money laundering and counter-terrorist financing (AML/CFT) checks. It is the second such round in 18 months: in June 2025 MAS fined five similar firms S$960,000. "
+ "The amounts are small by global standards, but the pattern in the breaches is not. This data story sets out what MAS found, which controls failed most often and why Singapore's banks, which provide accounts and payment rails to these firms, should take note.")
+ + keys("On 23 December 2026 MAS imposed composition penalties totalling S$1,320,000 on six major payment institutions licensed for cross-border money transfers.",
+        "The breaches, found in MAS examinations of compliance with MAS Notice PSN01, ran between March 2020 and August 2023.",
+        "Five of the six firms failed to screen customers or related parties properly, and five failed to include originator information in cross-border wire transfers.",
+        "The largest penalty was S$430,000; the 2025 round's largest was S$280,000.",
+        "MAS will publish an information paper on common issues, its supervisory expectations and areas for improvement.")
+ + h2("What MAS found")
+ + p("All six firms hold major payment institution licences in Singapore for cross-border money transfer services. MAS examined their compliance with Notice PSN01, its AML/CFT notice for payment service providers, and found failures that, in its words, exposed the firms to the risk of being used as conduits for financial crime. Each breach of the notice is an offence carrying a maximum fine of S$1 million per offence; MAS chose to compound the offences instead of prosecuting them.")
+ + bars("Fast and Safe Remittance received the largest penalty in Singapore's latest round",
+        ("Fast and Safe Remittance", 430000, "S$430,000"),
+        ("Bez Impex (JC Global)", 350000, "S$350,000"),
+        ("Atlantic Partners Asia", 190000, "S$190,000"),
+        ("ATT Remit", 140000, "S$140,000"),
+        ("OFX Singapore", 120000, "S$120,000"),
+        ("Payoutt Frontier", 90000, "S$90,000"),
+        cap="Composition penalties by firm. Source: MAS enforcement action, 23 December 2026.")
+ + p("The penalties broadly track the length and breadth of each firm's failures. The breach periods vary, from seven months at Payoutt Frontier to more than three years at Fast and Safe Remittance, which MAS says breached the notice from March 2020 to August 2023.")
+ + h2("The controls that failed most often")
+ + p("Reading MAS's findings firm by firm shows that the failures cluster in a few basic controls rather than in sophisticated typologies. Screening customers and related parties against money laundering and terrorist financing information sources was missing or inadequate at five of the six firms. Including originator information in cross-border wire transfers, the core of what is often called the travel rule under FATF Recommendation 16, was also missed at five.")
+ + bars("Screening and wire-transfer data were the most common failures in Singapore",
+        ("Screening customers and related parties", 5, "5 of 6"),
+        ("Originator information on wire transfers", 5, "5 of 6"),
+        ("Checks on higher-risk customers or PEP-linked owners", 3, "3 of 6"),
+        ("Obtaining customer addresses", 2, "2 of 6"),
+        ("Beneficial owner inquiries", 1, "1 of 6"),
+        ("Identifying people acting for customers", 1, "1 of 6"),
+        cap="Number of firms cited for each type of breach. Checks on higher-risk customers include source of wealth and funds and enhanced due diligence. RegalWeise count based on the MAS enforcement action of 23 December 2026.")
+ + p("Weaknesses in checks on higher-risk customers came next. Bez Impex, trading as JC Global, did not establish the source of wealth and funds of beneficial owners who were politically exposed persons or their family members. OFX Singapore did not establish source of wealth and funds for higher-risk customers, and Atlantic Partners Asia did not perform enhanced due diligence on them. Four of the six firms failed both screening and the wire-transfer requirement.")
+ + callout("Behind the numbers", "How we counted the breaches", "MAS lists the failures for each firm separately. We grouped similar findings: for example, source of wealth and funds checks on higher-risk customers, source of wealth and funds checks on politically exposed owners, and enhanced due diligence are counted together as checks on higher-risk customers. A firm is counted once per category even if MAS cites several related failures.")
+ + h2("A second round in 18 months")
+ + p("The December action follows almost the same template as MAS's June 2025 round, when it fined five cross-border money transfer firms a total of S$960,000 for failures in customer identification and verification, beneficial owner inquiries, screening and wire-transfer information. In both rounds, the examinations covered conduct up to 2023, and in both MAS promised an information paper on common issues.")
+ + stats("Singapore's two rounds of remittance-firm penalties compared",
+         ("S$0.96m", "five firms fined S$960,000, 27 June 2025"),
+         ("S$1.32m", "six firms fined, 23 December 2026"),
+         ("11", "cross-border transfer firms penalised across the two rounds"),
+         ("S$1m", "maximum fine per breach of Notice PSN01"),
+         cap="Sources: MAS enforcement actions of 27 June 2025 and 23 December 2026.")
+ + timeline("From breaches to penalties",
+            ("Mar 2020", "Earliest breach period begins (Fast and Safe Remittance)"),
+            ("Aug 2023", "Most breach periods end"),
+            ("27 Jun 2025", "MAS fines five transfer firms S$960,000"),
+            ("23 Dec 2026", "MAS fines six transfer firms S$1.32 million", "now"),
+            ("Next", "MAS information paper on common issues", "next"),
+            cap="Sources: MAS enforcement actions of 27 June 2025 and 23 December 2026. MAS has not given a date for the information paper.")
+ + h2("What This Means for Banks")
+ + p("Remittance firms in Singapore rely on banks for accounts, settlement and payment access. When MAS finds that a group of them did not screen customers or pass full originator data through their wire transfers, the banks that serve them inherit part of that risk. A bank receiving a payment from a remittance firm with incomplete originator data is exposed to the very gaps MAS has just penalised.")
+ + p("The findings also read as a checklist for banks' own controls. The failures MAS lists, from screening related parties to source of wealth checks on politically exposed owners, are obligations banks share. And for banks across Southeast Asia and the Gulf that work with Singapore remittance partners, the message is that MAS is examining this sector systematically and acting on what it finds.")
+ + actions("What Singapore's penalties point to for banks",
+           ("Review", "Revisit due diligence on payment institution clients, starting with screening and wire-transfer data quality."),
+           ("Test", "Sample incoming cross-border payments from remittance clients for complete originator information."),
+           ("Benchmark", "Compare the bank's own screening of related parties and PEP-linked owners against the failures MAS lists."),
+           ("Prepare", "Plan to map the forthcoming MAS information paper against bank and client controls as soon as it is published."))
+ + faqs(("Which firms did MAS fine on 23 December 2026?", "Fast and Safe Remittance (S$430,000), Bez Impex trading as JC Global (S$350,000), Atlantic Partners Asia (SG) (S$190,000), ATT Remit (S$140,000), OFX Singapore (S$120,000) and Payoutt Frontier (S$90,000), a total of S$1,320,000."),
+        ("What is MAS Notice PSN01?", "It is MAS's notice on preventing money laundering and countering the financing of terrorism for payment service providers, covering customer due diligence, screening and wire-transfer requirements. Each breach is an offence with a maximum fine of S$1 million."),
+        ("Why does this matter to banks in Singapore?", "Banks provide accounts and payment access to remittance firms. Gaps in those firms' screening and wire-transfer data flow into the banks' own payment chains, so the findings bear directly on how banks assess and monitor payment institution clients."))
+ + end("The Bottom Line", "Singapore's latest penalties are modest in size but consistent in message: basic screening and complete payment data are not optional, and MAS is checking the remittance sector firm by firm. Banks that serve these firms should treat the findings as a prompt to look harder at their own clients.")
+ + sources(S_MAS_MPI26, S_MAS_MPI25, S_COMSURE_MPI, S_FATF)}
+
+S_PAYNET_2025 = ("PayNet: 8.44 billion transactions processed in 2025 as digital payments become Malaysians' preferred way to pay (April 2026)", "https://paynet.my/about-us/media-centre/press-release/8-44-billion-transactions-processed-in-2025-as-digital-payments-become-malaysians-preferred-way-to-pay.html")
+S_BNM_AR25_PAY = ("Bank Negara Malaysia Annual Report 2025: Promoting safe and efficient payment and remittance services", "https://www.bnm.gov.my/en/publications/annual-report/annual-report-2025/our-roles/promoting-safe-efficient-payment-remittance-services/")
+S_PAYNET_2018 = ("PayNet: DuitNow, a new way to pay (press release, October 2018)", "https://www.paynet.my/press-release/2018/DuitNow-A-New-Way-to-Pay-Pay-to-Mobile-Numbers-Instantly.pdf")
+S_PAYNET_NAD = ("PayNet developer documentation: National Addressing Database overview", "https://docs.developer.paynet.my/docs/national-addressing-database/introduction/overview")
+S_PAYNET_DNT = ("PayNet knowledge base: What is DuitNow Transfer?", "https://knowledgebase.paynet.my/hc/en-us/articles/49480498637849-Overview")
+S_PAYNET_REQ = ("PayNet developer documentation: DuitNow Request overview", "https://docs.developer.paynet.my/docs/duitNow-request/introduction/overview")
+S_PAYNET_AD = ("PayNet knowledge base: What is DuitNow AutoDebit?", "https://knowledgebase.paynet.my/hc/en-us/articles/49723698978713-What-is-DuitNow-AutoDebit")
+S_ABS_PNDN = ("Association of Banks in Singapore: PayNow-DuitNow linkage fact sheet (November 2023)", "https://www.abs.org.sg/docs/library/pndn-factsheet.pdf")
+S_BT_QR = ("Business Today: How QR payments are boosting Malaysia's tourism economy (3 December 2026)", "https://www.businesstoday.com.my/2026/12/03/how-qr-payments-are-boosting-malaysias-tourism-economy/")
+S_ENT_WISE = ("Entrepreneur Asia Pacific: Wise plugs into Malaysia's PayNet as DuitNow QR payments hit 3 billion (31 July 2026)", "https://apac.entrepreneur.com/business-news/wise-plugs-into-malaysias-paynet-as-duitnow-qr-payments-hit-3-bn")
+
+LONG["what-is-duitnow-malaysia-real-time-payments-explained"] = {"updated": "2026-12", "style": "explainer", "body": lead(
+ "In 2025 Malaysians made 3 billion payments by scanning a DuitNow QR code, twice as many as a year earlier. Behind those codes sits DuitNow, the brand for Malaysia's national real-time payment services, run by Payments Network Malaysia (PayNet) on its Real-time Retail Payments Platform. "
+ "This guide explains what DuitNow is, how it works, the four DuitNow services banks offer, how far it now reaches across borders, and what it means for banks and fintechs doing business in Malaysia.")
+ + brief("At a glance",
+         "DuitNow lets people and businesses in Malaysia send money instantly, 24 hours a day, using a mobile number, identity card number or business registration number instead of an account number.",
+         "It covers four services: DuitNow Transfer, DuitNow QR, DuitNow Request and DuitNow AutoDebit.",
+         "DuitNow QR volumes doubled to 3 billion transactions in 2025, according to Bank Negara Malaysia.",
+         "Malaysia's QR payments link to Singapore, Thailand, Indonesia, China and Cambodia, with an India link agreed in 2026.",
+         "For banks, DuitNow is now core infrastructure: availability, fraud controls and limits on it are watched by customers and regulators alike.")
+ + define("DuitNow", "The brand for Malaysia's national real-time payment services, operated by PayNet. Payments move between participating banks and e-wallets in real time, at any time of day.")
+ + h2("What DuitNow is")
+ + p("PayNet, Malaysia's national payments network, announced DuitNow in October 2018, describing it as a new way to pay using a mobile number and planning a public launch that December. The idea was simple: instead of asking for a bank name and account number, a payer could send money to an identifier the recipient already uses every day. PayNet's knowledge base describes DuitNow Transfer as available 24/7 through internet banking and participating e-wallets.")
+ + p("Underneath, DuitNow runs on PayNet's Real-time Retail Payments Platform (RPP), which Bank Negara Malaysia (BNM) describes as Malaysia's instant payment system. Since BNM's upgraded RENTAS+ system went live on 29 September 2025, RPP transactions can settle between banks in near real time. BNM also reports that Malaysia was the first country to fully adopt ISO 20022 for cross-border payments.")
+ + h2("How a DuitNow transfer works")
+ + p("The key piece is the National Addressing Database (NAD), which lets customers link an account to a proxy of their choosing. According to PayNet's developer documentation, each proxy points to one account, while one account can have several proxies. The proxies PayNet lists are a mobile number, an identity card (NRIC) number, a passport number, an army or police number and, for registered businesses, a business registration number.")
+ + flow("How a DuitNow Transfer moves money",
+        ("Register", "The recipient links an account to a proxy, such as a mobile number, in the National Addressing Database."),
+        ("Look up", "The payer enters the proxy in a banking or e-wallet app, which looks up the linked account."),
+        ("Confirm", "The recipient's name is shown so the payer can check it before sending.", "key"),
+        ("Pay", "The payment moves through PayNet's Real-time Retail Payments Platform in real time."),
+        ("Settle", "Banks settle with each other through RENTAS+ in near real time."),
+        cap="Sources: PayNet developer documentation (National Addressing Database); Bank Negara Malaysia Annual Report 2025; Entrepreneur Asia Pacific.")
+ + define("Proxy", "An identifier, such as a mobile number or business registration number, that stands in for a bank account number. In DuitNow, proxies are registered in PayNet's National Addressing Database.")
+ + h2("The four DuitNow services")
+ + p("DuitNow started as a person-to-person transfer service but now covers most of the ways money moves in a modern economy, from paying a hawker to collecting a monthly subscription.")
+ + table(["Service", "What it does", "Typical use"],
+         ["DuitNow Transfer", "Instant transfers to a proxy or account number, 24/7", "Paying friends, suppliers or staff"],
+         ["DuitNow QR", "A national QR standard accepted by banks and e-wallets", "Paying at shops, stalls and online"],
+         ["DuitNow Request", "Merchants and billers send payment requests to customers' banking apps", "Bills and invoices"],
+         ["DuitNow AutoDebit", "Real-time recurring collections based on one-time customer consent", "Subscriptions, instalments, utilities"])
+ + p("PayNet describes DuitNow AutoDebit as a real-time recurring payment collection service that collects payments on the basis of a one-time consent from the customer. DuitNow Request lets merchants and billers send a request that appears in the customer's internet or mobile banking inbox. Together, these give Malaysian billers an alternative to card-based recurring payments and paper-based direct debits.")
+ + h2("DuitNow in numbers")
+ + stats("Malaysia's digital payments in 2025",
+         ("18.4bn", "e-payment transactions in Malaysia, up 25%"),
+         ("538", "e-payments per person, up from 432 in 2024"),
+         ("3bn", "DuitNow QR transactions, double 2024's 1.5 billion"),
+         ("29.7m", "cross-border QR transactions, up 2.5 times"),
+         cap="Sources: Bank Negara Malaysia Annual Report 2025; PayNet press release on 2025 transactions.")
+ + p("Growth has been fast and broad. PayNet processed 8.44 billion transactions in 2025, an average of 260 every second, with service availability of 99.995%. BNM reports almost three million registered DuitNow QR touchpoints at the end of 2025, and PayNet says 681,250 new acceptance points were added during the year, 267,780 of them among micro, small and medium enterprises. Non-urban transaction volumes in Terengganu, Kelantan and Kedah tripled.")
+ + bars("DuitNow QR volumes doubled in a year",
+        ("DuitNow QR, 2024", 1.5, "1.5bn"),
+        ("DuitNow QR, 2025", 3.0, "3.0bn"),
+        cap="Transactions per year. Source: Bank Negara Malaysia Annual Report 2025.")
+ + h2("DuitNow across borders")
+ + p("DuitNow is increasingly part of a regional network. The PayNow-DuitNow link with Singapore, launched in November 2023, lets customers of participating banks send money between the two countries using the recipient's mobile number, with funds arriving within minutes. On the QR side, Malaysian QR payments are interoperable with systems in Singapore, Thailand, Indonesia, China and Cambodia, and PayNet signed an agreement with NPCI International in February 2026 so that visitors from India can use UPI apps at DuitNow QR touchpoints.")
+ + timeline("Key dates for DuitNow",
+            ("Oct 2018", "PayNet announces DuitNow, planning a December 2018 launch"),
+            ("Nov 2023", "PayNow-DuitNow link with Singapore launched"),
+            ("Sep 2024", "Malaysia-Cambodia QR link phase 1"),
+            ("29 Sep 2025", "RENTAS+ goes live, enabling near real-time settlement of RPP payments"),
+            ("Feb 2026", "PayNet and NPCI International agree an India QR link"),
+            ("19 Dec 2026", "Temporary RM10,000 cap on instant transfers during a raised cyber threat level", "now"),
+            cap="Sources: PayNet (2018 press release); Association of Banks in Singapore PayNow-DuitNow fact sheet; Bank Negara Malaysia Annual Report 2025; Business Today; joint statement by Malaysia's banking associations and PayNet, 19 December 2026.")
+ + p("Business Today reported in December 2026 that Malaysia has 19 cross-border QR payment corridors covering 18 markets, and that visitor QR transactions rose from 3.3 million in the first quarter of 2025 to 6.1 million a year later. BNM counts 29 live instant payment linkages in the region, and Malaysia is one of the five countries in Project Nexus, which aims to connect national instant payment systems.")
+ + callout("Regional angle", "DuitNow and the December 2026 cyber alert", "When Malaysia raised its national cyber threat level in December 2026, the banking associations and PayNet applied a temporary cap of RM10,000 per transaction on DuitNow Transfer, DuitNow QR and instant transfers over the Shared ATM Network from 19 December, until further notice. The episode showed how central DuitNow has become: limits on it are felt immediately by consumers and businesses. Check with PayNet or your bank for the current position.")
+ + h2("What This Means for Banks")
+ + p("For banks in Malaysia, DuitNow is no longer a channel to support but infrastructure to run well. Availability, fraud detection and the speed of response to incidents are judged in real time by millions of customers. For foreign banks and fintechs entering Malaysia, connecting to PayNet's services and the National Addressing Database is part of the cost of doing business, as Wise's direct connection to PayNet in 2026 showed. For banks in Singapore, Thailand, Indonesia, the Gulf and beyond, DuitNow's cross-border links mean Malaysian customers increasingly expect to pay abroad the way they pay at home.")
+ + actions("What DuitNow means in practice",
+           ("Run it as core", "Treat DuitNow availability and incident response with the same rigour as core banking."),
+           ("Screen in real time", "Fraud and mule-account controls must work within the seconds an instant payment takes."),
+           ("Use the data", "ISO 20022 payment data from instant payments can feed screening, analytics and client insight."),
+           ("Plan for limits", "Design for the possibility of temporary caps or service restrictions during cyber alerts."))
+ + faqs(("What is DuitNow in Malaysia?", "DuitNow is the brand for Malaysia's national real-time payment services, run by PayNet. It lets people and businesses send money instantly at any time using a mobile number, identity card number, passport number or business registration number, and pay using a national QR standard."),
+        ("Is DuitNow free?", "When PayNet launched DuitNow in 2018 it said payments up to RM5,000 would be free for consumers and SMEs, and Bank Negara Malaysia reports that the government exempts service tax on fees for basic banking services, including DuitNow transfers. Terms can change, so check with your bank for current fees and limits."),
+        ("Can DuitNow be used outside Malaysia?", "Yes, in several markets. The PayNow-DuitNow link allows transfers to and from Singapore using a mobile number, and Malaysian QR payments are interoperable with Singapore, Thailand, Indonesia, China and Cambodia, with an India link agreed in 2026."))
+ + end("The Bottom Line", "DuitNow has turned Malaysia's payments system from account numbers and cheques into instant, proxy-based and QR payments that reach across Southeast Asia and beyond. For banks, the question is no longer whether to support it but how to run it safely, at scale and without interruption.")
+ + sources(S_BNM_AR25_PAY, S_PAYNET_2025, S_PAYNET_2018, S_PAYNET_NAD, S_PAYNET_DNT, S_PAYNET_REQ, S_PAYNET_AD, S_ABS_PNDN, S_BT_QR, S_ENT_WISE, S_MY_JOINT)}
