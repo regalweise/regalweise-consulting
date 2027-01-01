@@ -107,6 +107,30 @@ LEADER_VIEW = {
              ("Chief AI Officer", "AI governance in banks is moving from policy documents to evidence supervisors can test.")],
 }
 LEADER_VIEW_POST = {
+ "nydfs-agentic-ai-request-for-information-banks": [
+  ("CEO", "New York's regulator now treats AI agents that move customer money as a supervisory priority, which turns agent strategy into a question of regulatory standing as well as growth."),
+  ("CTO", "NYDFS's questions on telling agent traffic apart from human traffic place channel and API architecture at the centre of AI oversight."),
+  ("CDO", "The focus on stored prompts, training use and consumers' rights to deletion makes agent data handling a matter supervisors will examine directly."),
+  ("CISO", "NYDFS's API advisory of 21 December links agentic AI to faster discovery of weak interfaces, so agent enablement and API security are now one risk."),
+  ("Chief AI Officer", "Eleven of NYDFS's 26 questions concern agent actions and controls, signalling that evidence of authorisation and reasoning is the new test of AI governance."),
+  ("Head of Product", "Agent-enabled products will be judged on how clearly they show customers what they authorised and what the agent did on their behalf."),
+  ("BFSI Practice Head", "The questions on agents embedded in vendor products put every technology supplier to New York's banks within the scope of the conversation.")],
+ "qatar-open-banking-regulation-qcb-platform-what-banks-need-to-know": [
+  ("CEO", "Qatar's choice of a single central bank platform makes open banking an obligation with service standards rather than a commercial option for banks."),
+  ("CTO", "The ban on bilateral APIs and credential-based links for in-scope products redirects integration effort in Qatar towards one national platform."),
+  ("CDO", "The duty to share five years of account history, and to separate free data from derived data, gives data classification a direct commercial effect."),
+  ("CISO", "Moving authentication into the bank's own environment and barring providers from holding credentials reshapes where security responsibility sits."),
+  ("Chief AI Officer", "Consented, standardised access to customer data across Qatari institutions creates a cleaner foundation for data-driven and AI services."),
+  ("Head of Product", "With consent capped at 12 months and pricing rules set by the regulator, open banking products in Qatar are shaped as much by QCB as by the market."),
+  ("BFSI Practice Head", "Qatar now adds a third open banking design to the GCC beside the UAE and Saudi Arabia, each with its own platform and licensing model.")],
+ "eu-frtb-market-risk-rules-apply-1-january-2027-multiplier": [
+  ("CEO", "The EU's FRTB start keeps trading book capital broadly unchanged for three years, shifting the near-term burden from capital to operations."),
+  ("CTO", "Running FRTB and pre-FRTB calculations side by side adds lasting load to market risk platforms until at least the end of 2029."),
+  ("CDO", "Dual reporting for banks that use the multiplier makes consistent market and risk data across two frameworks a regulatory necessity."),
+  ("CISO", "Parallel calculation engines and reporting flows widen the set of critical risk systems that need protecting and testing."),
+  ("Chief AI Officer", "Eased internal model tests give banks a window in which model quality, rather than capital pressure, defines the market risk agenda."),
+  ("Head of Product", "Trading and treasury products in the EU keep their current capital footing for now, with the 2029 end of relief as the date that matters."),
+  ("BFSI Practice Head", "Divergent EU, UK and US market risk timelines create sustained demand for multi-jurisdiction risk and reporting capability.")],
  "bank-of-england-ai-consortium-report-agentic-ai-failure-mechanisms": [
   ("CEO", "UK supervisors' advisers now frame agentic AI as a question of whether a bank can prove control, which makes the pace of AI adoption a board-level matter."),
   ("CTO", "The report shifts scrutiny from the model to the whole AI system, so prompts, tools, guardrails and integrations all come under governance."),

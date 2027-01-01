@@ -2182,3 +2182,174 @@ LONG["what-is-duitnow-malaysia-real-time-payments-explained"] = {"updated": "202
         ("Can DuitNow be used outside Malaysia?", "Yes, in several markets. The PayNow-DuitNow link allows transfers to and from Singapore using a mobile number, and Malaysian QR payments are interoperable with Singapore, Thailand, Indonesia, China and Cambodia, with an India link agreed in 2026."))
  + end("The Bottom Line", "DuitNow has turned Malaysia's payments system from account numbers and cheques into instant, proxy-based and QR payments that reach across Southeast Asia and beyond. For banks, the question is no longer whether to support it but how to run it safely, at scale and without interruption.")
  + sources(S_BNM_AR25_PAY, S_PAYNET_2025, S_PAYNET_2018, S_PAYNET_NAD, S_PAYNET_DNT, S_PAYNET_REQ, S_PAYNET_AD, S_ABS_PNDN, S_BT_QR, S_ENT_WISE, S_MY_JOINT)}
+
+
+# ---- Daily posts, 1 January 2027 ----
+S_NYDFS_RFI = ("NYDFS Industry Letter: Request for Information Regarding Consumer-Facing Agentic AI (3 December 2026)", "https://www.dfs.ny.gov/industry-guidance/industry-letters/il20261203-Request-for-Information-Regarding-Consumer-Facing-Agentic-AI")
+S_NYDFS_PR = ("NYDFS press release: Acting Superintendent Asrow seeks information on the use and oversight of agentic AI in financial services (3 December 2026)", "https://www.dfs.ny.gov/reports_and_publications/press_releases/pr20261203")
+S_NYDFS_API = ("NYDFS Cybersecurity Advisory: Cybersecurity risks associated with application programming interfaces (21 December 2026)", "https://www.dfs.ny.gov/industry_guidance/industry_letters/il20261221-Cyber-Alert-APIs")
+S_DP_NYDFS = ("Davis Polk: NYDFS requests industry comment on consumer-facing agentic AI (11 December 2026)", "https://www.davispolk.com/insights/client-update/nydfs-requests-industry-comment-consumer-facing-agentic-ai")
+
+LONG["nydfs-agentic-ai-request-for-information-banks"] = {"updated": "2027-01", "style": "briefing", "body": lead(
+ "New York's financial regulator has asked the firms it supervises a direct question: when an AI agent moves a customer's money, who is it working for, and how would anyone prove it? On 3 December 2026 the New York State Department of Financial Services (NYDFS) published a request for information on consumer-facing agentic AI, with 26 questions and a response deadline of 16 February 2027. "
+ "This briefing sets out what NYDFS is asking, why it matters beyond New York, and what it signals for banks in the US and elsewhere.")
+ + brief("At a glance",
+         "NYDFS issued a request for information (RFI) on consumer-facing agentic AI on 3 December 2026, addressed to all regulated entities and interested stakeholders.",
+         "It asks 26 questions across five areas: background and use cases, data use and training, agent actions and controls, cybersecurity, and additional information.",
+         "The focus is AI agents used for financial purposes, such as making payments, purchases and dealings with financial institutions; back-office and defensive cybersecurity uses are not its focus.",
+         "Responses are due by 16 February 2027, by email to NYDFS.",
+         "Eighteen days later, on 21 December 2026, NYDFS warned that agentic AI is amplifying attacks on banks' APIs.")
+ + h2("What NYDFS is asking")
+ + p("The RFI describes an AI agent, at a high level, as a system that can take instructions from a consumer and use tools to carry them out with little or no human involvement. That is the line between a chatbot that recommends and an agent that acts, and NYDFS is clearly interested in the second. Its scope is agents used for financial purposes, read broadly: transactions, purchases, financial advice, dealings with financial institutions and managing money.")
+ + p("Most of the questions sit in one area. Eleven of the 26 deal with agent actions and controls: whether a firm can tell an agent's actions apart from a human's, how the reasoning behind an agent's action is recorded and who keeps it, how a consumer's authorisation is documented and protected from tampering, and how firms monitor their own agents, external agents and the agents embedded in their vendors' products.")
+ + bars("Most of NYDFS's questions concern what agents do and how they are controlled",
+        ("Agent actions and controls", 11),
+        ("Background and use cases", 7),
+        ("Data use and training", 3),
+        ("Additional information", 3),
+        ("Cybersecurity risks", 2),
+        cap="Number of questions in each section of the RFI. Source: NYDFS Industry Letter, 3 December 2026.")
+ + p("The data questions are pointed. NYDFS asks whether consumers' prompts are stored and used beyond the task, for example to train models or for what it calls surveillance pricing, and whether consumers can find out what is held about them, delete it and stop its future use. The risk section of the letter lists reward hacking, auditability, the question of who an agent works for, data privacy, cybersecurity, open-source agent development and systemic risk.")
+ + quote("Agentic AI is changing how consumers interact with financial institutions.", "Kaitlin Asrow, Acting Superintendent, NYDFS, 3 December 2026")
+ + h2("Why the timing matters")
+ + p("The RFI arrives as banks and AI firms disagree openly about agents acting on customer accounts. NYDFS's letter cites Wells Fargo's revised online access agreement, effective 24 November 2026, as one market response, and notes research on agent security weaknesses and the UK's recent work on the same theme. We covered a related move in the UK in our briefing on <a href=\"hsbc-bars-third-party-ai-agents-what-banks-should-learn.html\">HSBC barring third-party AI agents</a>.")
+ + p("NYDFS has also been building an AI record through existing rules rather than new ones. Its press release points to earlier guidance on AI and cybersecurity, AI in insurance pricing and customer service in virtual currency. Law firm Davis Polk reads the RFI as a sign that agents that execute payments and manage funds are a priority for NYDFS's 2027 supervisory agenda.")
+ + timeline("NYDFS and AI: recent steps",
+            ("16 Oct 2024", "Guidance on cybersecurity risks arising from AI"),
+            ("3 Dec 2026", "RFI on consumer-facing agentic AI, 26 questions", "now"),
+            ("21 Dec 2026", "API advisory warns that agentic AI amplifies attacks"),
+            ("16 Feb 2027", "Deadline for responses to the RFI", "next"),
+            cap="Sources: NYDFS Industry Letter and press release, 3 December 2026; NYDFS Cybersecurity Advisory, 21 December 2026; Davis Polk, 11 December 2026.")
+ + callout("Case in point", "The API advisory of 21 December", "NYDFS's advisory on application programming interfaces says insecure or misconfigured APIs are increasingly targeted to reach systems and non-public information, and that tools such as agentic AI amplify these risks by helping attackers find APIs quickly. It asks regulated entities to assess their exposure promptly and lists 11 areas of control, from API inventories and authentication to automated abuse prevention and third-party security. For banks, it is the other side of the agent question: the same technology that acts for customers can be turned against the interfaces those agents use.")
+ + h2("What This Means for Banks")
+ + p("An RFI is not a rule, but the questions show what NYDFS expects firms to be able to answer. Banks operating in New York should expect examiners to ask whether they can distinguish agent traffic from customer traffic, evidence what a customer actually authorised, and reconstruct why an agent took an action. Those are record-keeping and control questions as much as AI questions.")
+ + p("For banks outside the US, the value is in the framing. Supervisors in the UK, Singapore, the Gulf and the EU are watching the same shift, and NYDFS's five question areas are a practical map of where scrutiny is heading. Banks in the UAE, where agentic commerce pilots are already under way, and in Singapore and Malaysia, where AI governance guidance is maturing, will recognise the themes.")
+ + actions("What the NYDFS request points to",
+           ("Inventory", "List where AI agents touch customer money today, including agents inside vendor products."),
+           ("Evidence", "Check that customer authorisation and agent reasoning can be recorded, kept and retrieved."),
+           ("Distinguish", "Test whether agent activity can be told apart from customer activity in channels and APIs."),
+           ("Respond", "Decide whether to answer the RFI by 16 February 2027, alone or through an industry body."))
+ + faqs(("What is the NYDFS request for information on agentic AI?", "It is an industry letter issued on 3 December 2026 asking regulated entities and other stakeholders 26 questions about consumer-facing AI agents used for financial purposes, covering use cases, data, agent actions and controls, cybersecurity and other risks."),
+        ("When are responses due?", "NYDFS asks for responses by 16 February 2027, sent by email with the subject line given in the letter. Firms can ask for trade secrets and security-sensitive material to be kept confidential."),
+        ("Does the RFI create new rules for banks?", "No. It gathers information. But NYDFS says the information is essential to developing clear expectations, so the answers are likely to shape future guidance and examinations."))
+ + end("The Bottom Line", "NYDFS has turned the debate about AI agents and customer accounts into a set of concrete questions about authorisation, evidence and control. Banks that can already answer them will find the next round of supervision easier, in New York and beyond.")
+ + sources(S_NYDFS_RFI, S_NYDFS_PR, S_NYDFS_API, S_DP_NYDFS)}
+
+S_GT_QCB = ("Gulf Times: QCB issues Open Banking Regulation (6 December 2026)", "https://www.gulf-times.com/article/739602/business/qcb-issues-open-banking-regulation")
+S_CROWELL_QCB = ("Crowell: Qatar's Open Banking Regulation: market access, mandatory platform connectivity and customer protection (December 2026)", "https://www.crowell.com/en/insights/client-alerts/qatars-open-banking-regulation-market-access-mandatory-platform-connectivity-and-customer-protection")
+S_TAMIMI_QCB = ("Al Tamimi & Company: QCB introduces Open Banking Regulations (13 December 2026)", "https://www.tamimi.com/news/qcb-introduces-open-banking-regulations/")
+S_FF_QCB = ("FinTech Futures: Qatar Central Bank rolls out open banking framework (10 December 2026)", "https://www.fintechfutures.com/open-banking/qatar-central-bank-rolls-out-open-banking-framework")
+S_TP_QCB = ("The Paypers: Qatar Central Bank issues Open Banking Regulation (8 December 2026)", "https://thepaypers.com/regulations/news/qatar-central-bank-issues-open-banking-regulation")
+S_CBUAE_OF = ("CBUAE: Open Finance Regulation press release (27 June 2024)", "https://centralbank.ae/media/rxfeelkt/cbuaei-2.pdf")
+S_SAMA_OB = ("SAMA: SAMA issues the Open Banking Framework (November 2022)", "https://www.sama.gov.sa/en-us/mediacenter/news/pages/news-794.aspx")
+S_SAMA_LIC = ("SAMA: SAMA commences licensing of fintech companies to provide open banking services (26 March 2026)", "https://sama.gov.sa/en-US/MediaCenter/News/Pages/news-1135.aspx")
+
+LONG["qatar-open-banking-regulation-qcb-platform-what-banks-need-to-know"] = {"updated": "2027-01", "style": "spotlight", "body": lead(
+ "Qatar has chosen a different route to open banking from most of the world. Under the Open Banking Regulation announced by Qatar Central Bank (QCB) on 6 December 2026, data sharing and payment initiation between banks and fintechs in Qatar must pass through a single platform run by the central bank, not through direct connections between firms. "
+ "This market spotlight explains what Qatar's rules require, how they compare with the UAE and Saudi Arabia, and what they mean for banks in Qatar and the technology firms that serve them.")
+ + keys("QCB announced its Open Banking Regulation on 6 December 2026, in line with Qatar's Third Financial Sector Strategy and FinTech Strategy.",
+        "In-scope data sharing and service initiation must go through the Open Banking Platform operated by QCB; direct bank-to-fintech connections are prohibited for in-scope products unless QCB grants an exemption.",
+        "Third-party providers need a QCB licence, with minimum capital of QAR 500,000 for data sharing and QAR 1 million for payment initiation.",
+        "Customer consent must be explicit and lasts no more than 12 months before renewal; strong authentication happens in the bank's own environment.",
+        "Firms with existing direct connections must apply for a licence within three months and migrate within six months of the platform going live for each product.")
+ + h2("What Qatar has decided")
+ + p("QCB said the regulation sets the framework for data sharing and service initiation by financial institutions and third-party providers through its Open Banking Platform, with the customer's explicit consent. According to FinTech Futures, QCB described the aim as laying the foundation for greater interoperability across financial systems and services in Qatar. The scope is wide: law firm Crowell notes that it covers individuals and businesses, and goes beyond current and savings accounts to cards, e-wallets, prepaid cards and corporate accounts.")
+ + define("Open Banking Platform (Qatar)", "A central platform operated by Qatar Central Bank through which licensed third-party providers reach banks' data and payment services. It also handles authorisation and consent management, and QCB will declare it operational product by product.")
+ + p("The central platform is the defining choice. In many markets, banks publish their own APIs and fintechs connect to each bank separately. In Qatar, according to Crowell and Al Tamimi, all in-scope traffic between licensed providers and banks is routed through QCB's platform once it is live, and bilateral APIs, host-to-host links and methods that rely on customer passwords are not allowed for in-scope products. Al Tamimi notes that the platform is not yet live and that detailed technical standards will follow in a separate framework.")
+ + compare("How connections change under Qatar's regulation", "Before", "Under the regulation",
+           ("Route", "Bilateral links between a bank and each fintech", "One route through QCB's Open Banking Platform"),
+           ("Credentials", "Some services relied on customer log-in details", "Authentication in the bank's own environment; providers may not hold credentials"),
+           ("Consent", "Set by each firm", "Explicit, for a stated purpose, up to 12 months"),
+           ("Fintech status", "Varied", "QCB licence or permission required"),
+           cap="Sources: Crowell client alert and Al Tamimi & Company note on the QCB Open Banking Regulation, December 2026.")
+ + h2("Licences, capital and deadlines in Qatar")
+ + p("Third-party providers must hold a QCB licence in one or both of two categories: data sharing, which lets a provider view and combine a customer's information across institutions, and service initiation, which covers payment orders. Both FinTech Futures and Crowell report minimum capital of QAR 500,000 for data sharing and QAR 1 million for initiation. Crowell adds that applicants need a head office in Qatar, Qatar-resident key managers, professional indemnity insurance and a recent independent penetration test with critical findings fixed.")
+ + stats("Qatar's open banking rules in numbers",
+         ("QAR 0.5m", "minimum capital for data sharing"),
+         ("QAR 1m", "minimum capital for payment initiation"),
+         ("12 months", "maximum life of a customer consent"),
+         ("5 years", "account history banks must share"),
+         cap="Sources: FinTech Futures; Crowell; Al Tamimi & Company, December 2026.")
+ + p("The obligations on banks are just as concrete. Crowell says licensed financial institutions must give consent-based, read-only access through the platform with availability and performance equal to their own online channels, and provide five years of account activity and balances for in-scope products. Banks may not charge for data customers can already access digitally, though they may charge for derived or value-added data.")
+ + timeline("Key steps for Qatar's open banking regime",
+            ("6 Dec 2026", "QCB announces the Open Banking Regulation", "now"),
+            ("+3 months", "Firms with existing direct links apply for a licence"),
+            ("Platform live", "QCB declares the platform operational, product by product", "next"),
+            ("+6 months", "Existing direct connections migrated to the platform"),
+            cap="Periods run from the regulation's commencement and from QCB's declaration for each product; QCB has not published calendar dates for the platform. Sources: Crowell; Al Tamimi & Company.")
+ + h2("How Qatar compares across the GCC")
+ + p("Qatar's neighbours have taken different paths. The UAE issued an Open Finance Regulation on 27 June 2024, covering data sharing across sectors and built on a trust framework and an API hub, with participation mandatory for institutions the CBUAE supervises. Saudi Arabia's central bank, SAMA, issued its Open Banking Framework in November 2022 and began licensing fintech firms for open banking services in March 2026, after a sandbox phase.")
+ + regions("Open banking in the GCC",
+           ("🇶🇦", "Qatar", "Regulation, Dec 2026", "Single QCB-run platform; direct links banned for in-scope products"),
+           ("🇦🇪", "UAE", "Open finance, Jun 2024", "Cross-sector scope with a trust framework and API hub"),
+           ("🇸🇦", "Saudi Arabia", "Licensing since Mar 2026", "Framework issued 2022; fintechs licensed after the sandbox"),
+           cap="Sources: QCB via Gulf Times and Crowell; CBUAE press release, 27 June 2024; SAMA announcements of November 2022 and 26 March 2026.")
+ + callout("Regional angle", "Why a central platform matters in Qatar", "A central platform gives QCB a single point of control over consent, security and conformance, and saves each bank from building and certifying its own set of connections to every fintech. The trade-off is dependence on one piece of national infrastructure, whose availability and product-by-product rollout now set the pace for the whole Qatari market.")
+ + h2("What This Means for Banks")
+ + p("For banks in Qatar, open banking is now an obligation with service standards attached, not a voluntary channel. Integration with QCB's platform, performance equal to digital banking, five years of data and clear pricing rules all need work before each product goes live. Banks that already run direct links with fintechs face a firm migration path and, in some cases, the end of those links. For banks elsewhere in the Gulf with Qatari operations, and for technology firms selling open banking services across the GCC, Qatar's model adds a third design to plan for beside the UAE and Saudi Arabia.")
+ + actions("What Qatar's regulation points to for banks",
+           ("Map", "List every existing direct data or payment link with a third party and its product scope."),
+           ("Prepare", "Plan integration with QCB's platform at the same availability as the bank's online channels."),
+           ("Price", "Separate free customer data from derived or value-added data that may carry a charge."),
+           ("Track", "Follow QCB's technical framework and platform go-live notices product by product."))
+ + faqs(("What is Qatar's Open Banking Regulation?", "It is a Qatar Central Bank regulation, announced on 6 December 2026, that governs data sharing and payment initiation between financial institutions and licensed third-party providers through an Open Banking Platform operated by QCB, with customers' explicit consent."),
+        ("Can fintechs connect directly to banks in Qatar?", "Not for in-scope products once the platform is live, unless QCB grants a written exemption. Traffic must go through QCB's platform, and existing direct connections must be migrated or ended within the set periods."),
+        ("How much capital does an open banking provider in Qatar need?", "Reports of the regulation give minimum capital of QAR 500,000 for data sharing only and QAR 1 million for payment initiation or both, which QCB may adjust."))
+ + end("The Bottom Line", "Qatar has built open banking around a central bank platform rather than a web of bilateral links. That makes the rules clearer for banks and fintechs alike, but it also means QCB's platform rollout, product by product, will decide how quickly Qatar's open banking market grows.")
+ + sources(S_GT_QCB, S_CROWELL_QCB, S_TAMIMI_QCB, S_FF_QCB, S_TP_QCB, S_CBUAE_OF, S_SAMA_OB, S_SAMA_LIC)}
+
+S_EC_MR_NEWS = ("European Commission: EU temporarily amends prudential rules for banks' market risk (8 June 2026)", "https://finance.ec.europa.eu/news/eu-temporarily-amends-prudential-rules-banks-market-risk-2026-06-08_en")
+S_EC_MR_QA = ("European Commission: Questions and answers on amending market risk requirements to preserve the international level playing field (4 June 2026)", "https://finance.ec.europa.eu/publications/questions-and-answers-banking-package-amending-market-risk-requirements-preserve-international-level_en")
+S_RT_OJ = ("Regulation Tomorrow: Published in OJ, Delegated Regulation amending market risk requirements (September 2026)", "https://www.regulationtomorrow.com/2026/09/published-in-oj-delegated-regulation-amending-market-risk-requirements/")
+S_RT_2025 = ("Regulation Tomorrow: Commission proposes to postpone by one additional year the market risk prudential requirements under Basel III (June 2025)", "https://www.regulationtomorrow.com/2025/06/commission-proposes-to-postpone-by-one-additional-year-the-market-risk-prudential-requirements-under-basel-iii/")
+S_BUBA_MR = ("Deutsche Bundesbank: Market risk", "https://www.bundesbank.de/en/tasks/financial-supervision/individual-aspects/own-funds-requirements/market-risk-622884")
+
+LONG["eu-frtb-market-risk-rules-apply-1-january-2027-multiplier"] = {"updated": "2027-01", "style": "tracker", "body": lead(
+ "From today, 1 January 2027, the last major piece of Basel III in the EU finally applies: the Fundamental Review of the Trading Book (FRTB), the new market risk capital framework. But EU banks will not feel its full weight yet. After two postponements, the European Commission has wrapped the start in three years of temporary relief, including a multiplier that scales FRTB capital back to pre-FRTB levels. "
+ "This tracker sets out what applies in the EU from today, how the relief works, what the UK and US are doing, and what it means for banks' market risk programmes.")
+ + keys("The EU's FRTB market risk rules apply from 1 January 2027, two years after the rest of the EU's Basel III package (CRR3) started to apply in January 2025.",
+        "Commission Delegated Regulation (EU) 2026/1221, adopted on 4 June 2026 and published in the Official Journal on 11 September 2026, applies temporary relief alongside FRTB.",
+        "Banks may calibrate a multiplier so that FRTB capital, after the output floor, is scaled down to the level of their pre-FRTB requirements.",
+        "The relief also eases internal model tests, some standardised approach requirements and the treatment of funds, sovereign and hedged equity exposures.",
+        "The measures last three years, until the end of 2029, with the stated aim of keeping EU banks level with the UK and US.")
+ + h2("Where the EU's market risk rules stand")
+ + p("The EU's revised Capital Requirements Regulation started to apply on 1 January 2025, with one exception: the market risk requirements. The Commission delayed FRTB by a year in 2024 and by another year in June 2025, to 1 January 2027. In its words, those two delays exhausted the full two-year deferral period the law allowed, so a third outright postponement was not possible.")
+ + tracker("EU market risk rules: status on 1 January 2027",
+           ("Jan 2025", "CRR3 applies in the EU, except the FRTB market risk rules", "in force"),
+           ("Jun 2025", "Second one-year FRTB postponement, to 1 January 2027", "final"),
+           ("4 Jun 2026", "Delegated act with temporary targeted relief adopted", "final"),
+           ("11 Sep 2026", "Delegated Regulation (EU) 2026/1221 published in the Official Journal", "final"),
+           ("1 Jan 2027", "FRTB applies in the EU, with the temporary relief", "in force"),
+           ("End 2029", "Temporary relief expires", "pending"),
+           cap="Sources: European Commission news and Q&A, June 2026; Regulation Tomorrow, June 2025 and September 2026; Deutsche Bundesbank.")
+ + define("FRTB", "The Fundamental Review of the Trading Book: the Basel Committee's revised framework for market risk capital, with a new standardised approach, stricter conditions for internal models and a tighter boundary between the trading book and the banking book.")
+ + h2("How the EU's temporary relief works")
+ + p("Instead of a further delay, the Commission used a separate power in the Capital Requirements Regulation to make targeted, temporary changes. The centrepiece is a multiplier. Banks that use it calibrate it so that, after the targeted amendments and after the output floor, their FRTB capital requirements are scaled down to the level of their pre-FRTB requirements. The Commission's Q&A says banks should take account of the output floor and its phase-in when calibrating the multiplier.")
+ + compare("FRTB in the EU: the Basel design and what applies from 2027", "FRTB as designed", "EU from 1 January 2027",
+           ("Capital level", "Set by the new approaches", "May be scaled to pre-FRTB levels with a multiplier"),
+           ("Internal models", "Full P&amp;L attribution and risk factor eligibility tests", "Aspects of both tests temporarily relaxed"),
+           ("Standardised approach", "Applies in full", "Some requirements phased in"),
+           ("Trading book boundary", "New FRTB boundary", "Pre-FRTB boundary for banks using the multiplier"),
+           ("Reporting", "FRTB-based reporting", "Multiplier users also report on the version in force on 8 July 2024"),
+           cap="Sources: European Commission Q&A, 4 June 2026; European Commission news, 8 June 2026.")
+ + p("The relief goes further than the multiplier. Specific aspects of the internal model approach are eased, including the profit and loss attribution test and the risk factor eligibility test. There is more flexible treatment of investments in funds under both approaches, flexibility on default risk capital for sovereign exposures under internal models and for hedged equity under the standardised approach, and a temporary phase-in of some standardised requirements. The Bundesbank and the Commission both point to a European Banking Authority no-action letter on continued use of the older trading book boundary during the transition.")
+ + h2("Why the EU chose relief: the UK and US")
+ + p("The Commission was explicit that its main concern is the competitive position of EU banks in global capital markets. It noted that the UK will implement Basel III from 1 January 2027 but delay internal models for market risk by at least a year, and that US agencies published a new proposal for consultation only in March 2026, with an unclear timeline. Applying the full standard to EU banks alone, it argued, could push trading activity to less regulated international banks.")
+ + regions("Market risk rules across major markets, January 2027",
+           ("🇪🇺", "EU", "Applies, with relief", "FRTB from 1 January 2027; temporary measures to end-2029"),
+           ("🇬🇧", "UK", "Basel III from Jan 2027", "Internal models for market risk delayed by at least a year"),
+           ("🇺🇸", "US", "Proposal stage", "New proposal consulted on from March 2026; timing unclear"),
+           cap="Source: European Commission news, 8 June 2026.")
+ + callout("Behind the numbers", "What the Commission did not say", "Neither the Commission's news release nor its Q&A gives an estimate of the capital effect of FRTB or of the multiplier, or the number of EU banks expected to use it. The multiplier is designed to neutralise the capital increase relative to pre-FRTB rules, so its value will differ from bank to bank.")
+ + h2("What This Means for Banks")
+ + p("For EU banks, 1 January 2027 is a systems date more than a capital date. FRTB calculations now apply, but the capital outcome is tied to old rules through the multiplier, which means many banks need to run both the new and the pre-FRTB calculations side by side, and report on both bases where they use the multiplier. The internal model relief buys time to pass the tests that made internal models hard to approve. For banks outside the EU with European subsidiaries, including groups from the US, the UK, the Gulf and Asia, the split between EU, UK and US timelines adds complexity to group market risk reporting until at least 2029.")
+ + actions("What the EU's FRTB start points to for banks",
+           ("Calibrate", "Document how the multiplier is calibrated, including the effect of the output floor and its phase-in."),
+           ("Run both", "Keep FRTB and pre-FRTB calculations and reporting running in parallel where the multiplier is used."),
+           ("Use the window", "Use the eased internal model tests to close gaps before relief ends in 2029."),
+           ("Watch", "Follow the UK and US timelines and EBA guidance on the trading book boundary."))
+ + faqs(("Does FRTB apply in the EU from 1 January 2027?", "Yes. The market risk rules under CRR3 apply from 1 January 2027, together with temporary targeted relief set out in Commission Delegated Regulation (EU) 2026/1221, which applies from the same date."),
+        ("What is the FRTB multiplier?", "It is a factor that banks can calibrate so that their FRTB market risk capital, after the targeted amendments and the output floor, is scaled down to the level of their pre-FRTB capital requirements during the three-year relief period."),
+        ("How long does the EU's market risk relief last?", "Three years. The Commission says banks will apply the amended rules from January 2027 until the end of 2029."))
+ + end("The Bottom Line", "FRTB has finally arrived in the EU, but in a form designed to keep capital broadly unchanged while the UK and US catch up. For banks, the real work of the next three years is operational: running both frameworks, fixing internal models and being ready for the day the relief ends.")
+ + sources(S_EC_MR_NEWS, S_EC_MR_QA, S_RT_OJ, S_RT_2025, S_BUBA_MR)}

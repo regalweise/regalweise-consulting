@@ -2,6 +2,36 @@
 # Each: slug, cat, emoji, date (YYYY-MM), title, lead, sections[(h2, para, [bullets])], end=(heading, text)
 
 NEW = [
+dict(slug="nydfs-agentic-ai-request-for-information-banks", cat="Agentic AI", emoji="🗽", date="2027-01",
+ title="NYDFS Asks 26 Questions on Agentic AI: What New York's Request Means for Banks",
+ lead="New York's financial regulator has issued a request for information on consumer-facing AI agents, with 26 questions on authorisation, evidence, data and control. Responses are due by 16 February 2027.",
+ sections=[
+ ("What NYDFS Asked", "Issued on 3 December 2026 to all regulated entities and interested stakeholders.", [
+  "26 questions across five areas",
+  "Eleven questions on agent actions and controls",
+  "Focus on agents used for financial purposes",
+  "Responses due by 16 February 2027"])],
+ end=("The Bottom Line", "Banks should be able to show what a customer authorised, what an agent did and why.")),
+dict(slug="qatar-open-banking-regulation-qcb-platform-what-banks-need-to-know", cat="Payments Transformation", emoji="🇶🇦", date="2027-01",
+ title="Qatar's Open Banking Regulation: Why QCB's Central Platform Changes the Model for Banks",
+ lead="Qatar Central Bank's Open Banking Regulation routes data sharing and payment initiation through a single QCB-run platform and bans direct links for in-scope products. What it requires and how it compares across the GCC.",
+ sections=[
+ ("What Qatar Decided", "Announced by Qatar Central Bank on 6 December 2026.", [
+  "All in-scope traffic through QCB's Open Banking Platform",
+  "Licences for data sharing and payment initiation",
+  "Minimum capital of QAR 500,000 and QAR 1 million",
+  "Consent valid for up to 12 months"])],
+ end=("The Bottom Line", "QCB's platform rollout, product by product, will set the pace of open banking in Qatar.")),
+dict(slug="eu-frtb-market-risk-rules-apply-1-january-2027-multiplier", cat="Risk Management", emoji="📉", date="2027-01",
+ title="FRTB Applies in the EU from 1 January 2027: A Tracker of the Market Risk Rules and the Multiplier",
+ lead="The EU's FRTB market risk rules apply from 1 January 2027, with three years of temporary relief including a multiplier that scales capital back to pre-FRTB levels. Where the rules stand and what they mean for banks.",
+ sections=[
+ ("What Applies in the EU", "FRTB applies from 1 January 2027 under CRR3.", [
+  "Delegated Regulation (EU) 2026/1221 adds temporary relief",
+  "Multiplier scales capital to pre-FRTB levels",
+  "Eased internal model tests and phased standardised rules",
+  "Relief lasts until the end of 2029"])],
+ end=("The Bottom Line", "FRTB has arrived in the EU in a capital-neutral form; the operational work now begins.")),
 dict(slug="bank-of-england-ai-consortium-report-agentic-ai-failure-mechanisms", cat="Agentic AI", emoji="🧭", date="2026-12",
  title="How Agentic AI Fails in Banks: Three Shifts in the Bank of England's AI Consortium Report",
  lead="The Bank of England and FCA's AI Consortium Report 2026 proposes a failure mechanism library for AI that acts, and says deployment should advance only as fast as firms can show control. Three shifts for banks.",

@@ -81,4 +81,10 @@ SEO = {
   "Why IFRS 9 models built under deadline pressure struggle in audit, and how banks can close the gap between model design and audit readiness."),
  "next-gen-kyc-ai-onboarding": ("AI-Driven KYC: Faster Onboarding That Satisfies Regulators",
   "How AI-driven onboarding can cut KYC from weeks to minutes while satisfying regulators, with practical design principles for banks and fintechs."),
+ "nydfs-agentic-ai-request-for-information-banks": ("NYDFS Agentic AI Request: What It Means for Banks",
+  "New York's NYDFS asks 26 questions on consumer-facing AI agents: authorisation, evidence, data and control. Responses are due 16 February 2027."),
+ "qatar-open-banking-regulation-qcb-platform-what-banks-need-to-know": ("Qatar Open Banking Regulation: QCB's Central Platform",
+  "Qatar Central Bank's Open Banking Regulation routes all data sharing and payments through a QCB platform. Licences, capital, deadlines and GCC comparison."),
+ "eu-frtb-market-risk-rules-apply-1-january-2027-multiplier": ("EU FRTB from 1 January 2027: Market Risk Rules Tracker",
+  "FRTB applies in the EU from 1 January 2027 with three years of relief, including a multiplier that scales capital to pre-FRTB levels. What banks face."),
 }
