@@ -1399,41 +1399,43 @@ LONG["rba-payments-review-priorities-debit-amex-apple-pay"] = {"updated": "2026-
 S_FSB_AI = ("FSB: FSB finalises sound practices for the responsible adoption of AI (15 October 2026)", "https://www.fsb.org/2026/10/fsb-finalises-sound-practices-for-the-responsible-adoption-of-artificial-intelligence/")
 S_MAS_AI = ("MAS: Supervisory expectations on responsible AI adoption by financial institutions (7 October 2026)", "https://www.mas.gov.sg/news/media-releases/2026/mas-sets-out-supervisory-expectations-on-responsible-ai-adoption-by-financial-institutions")
 S_HKMA_ART = ("HKMA: \"ART\" Framework to promote responsible A.I. adoption (15 October 2026)", "https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/10/20261015-3/")
+S_HKMA_DPA = ("HKMA: Discussion Paper on Agentic A.I. Governance in the Banking Sector (November 2026)", "https://www.hkma.gov.hk/media/eng/doc/key-information/press-release/2026/20261102e3a1.pdf")
 S_EU_1744 = ("EUR-Lex: Regulation (EU) 2026/1744, Digital Omnibus on AI (8 July 2026)", "https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng/xhtml")
 S_FDIC_RFI = ("Federal Register: FDIC Request for Information Regarding Information Technology Exams (FR Doc. 2026-24372)", "https://public-inspection.federalregister.gov/2026-24372.pdf")
 S_CFM_RFI = ("Consumer Finance Monitor (Ballard Spahr): FDIC seeks public input on modernising IT examinations (18 December 2026)", "https://www.consumerfinancemonitor.com/2026/12/18/fdic-seeks-public-input-on-modernizing-it-examinations-and-addressing-emerging-technology-risks/")
 S_BIS_MACKLEM = ("BIS: Tiff Macklem, Financial stability in the age of AI (17 December 2026)", "https://www.bis.org/speeches/20261217-financial-stability-age-ai")
 
-LONG["ai-rules-for-banks-2027-tracker-fsb-mas-hkma-eu-fdic"] = {"updated": "2026-12", "style": "tracker", "body": lead(
+LONG["ai-rules-for-banks-2027-tracker-fsb-mas-hkma-eu-fdic"] = {"updated": "2027-01", "style": "tracker", "body": lead(
  "Banks go into 2027 with more AI rulebooks than ever, and most of them were written in the last six months. Global standard setters, Asian supervisors, the European Union and US examiners have each set out what they expect, and several clocks are now running. "
  "On 17 December the Bank for International Settlements published a speech by Bank of Canada Governor Tiff Macklem, who chairs the Financial Stability Board's vulnerabilities committee, describing the outlook for AI in finance as a flashing yellow light. This tracker sets out what is final, what has been delayed and what is still open.")
  + keys("The FSB finalised 12 sound practices for responsible AI adoption on 15 October 2026; they are not binding but boards are strongly encouraged to reference them.",
         "MAS Guidelines on AI Risk Management take effect on 7 October 2027, with later sections expected by 7 October 2028; MAS plans to consult on agentic AI guidance in 2027.",
         "The EU's Digital Omnibus on AI moved high-risk obligations for Annex III systems to 2 December 2027 and for Annex I systems to 2 August 2028.",
         "Comments on the FDIC's request for information on IT examinations, which asks about agentic AI, are due by 15 January 2027.",
-        "The HKMA has promised a discussion paper on supervising agentic AI, including a registry of material AI agents.")
+        "The HKMA published a discussion paper on agentic AI governance on 2 November 2026, proposing a registry of material AI agents; responses are due before 1 February 2027.")
  + tracker("AI rules for banks: status at the end of 2026",
            ("8 Jul 2026", "EU Digital Omnibus on AI adopted (Regulation 2026/1744)", "in force"),
            ("7 Oct 2026", "MAS Guidelines on AI Risk Management issued", "final"),
            ("15 Oct 2026", "FSB sound practices for responsible AI adoption", "final"),
-           ("15 Oct 2026", "HKMA ART framework; agentic AI discussion paper to follow", "proposed"),
+           ("15 Oct 2026", "HKMA ART framework announced", "final"),
+           ("2 Nov 2026", "HKMA discussion paper on agentic AI governance", "consultation"),
            ("4 Nov 2026", "OCC supervisory framework for generative and agentic AI", "final"),
            ("1 Dec 2026", "FDIC request for information on IT exams", "consultation"),
-           cap="Sources: Regulation (EU) 2026/1744; MAS media release (7 Oct 2026); FSB press release (15 Oct 2026); HKMA press release (15 Oct 2026); OCC Bulletin 2026-54; Federal Register Doc. 2026-24372.")
+           cap="Sources: Regulation (EU) 2026/1744; MAS media release (7 Oct 2026); FSB press release (15 Oct 2026); HKMA press releases (15 Oct and 2 Nov 2026); OCC Bulletin 2026-54; Federal Register Doc. 2026-24372.")
  + h2("The Global Baseline: the FSB's 12 Sound Practices")
  + p("The FSB's final report follows a consultation launched in June 2026. It groups 12 practices into two sets. The first covers organisation-wide governance: the role of the board and senior management, a governance framework, building AI into risk management and documentation, and continuous learning. The second covers the lifecycle of each use: materiality assessment, technology selection, data governance, explainability, performance evaluation, human oversight, AI-related cyber and ICT risk, and dependencies on third-party AI.")
  + p("The practices are described as a toolkit that institutions can tailor, not a rulebook. Their weight comes from who wrote them: national supervisors from the FSB's member jurisdictions, who are likely to use them as a reference point when they write or apply their own expectations.")
  + quote("It's a flashing yellow light.", "Tiff Macklem, Governor of the Bank of Canada, in a speech published by the BIS on 17 December 2026")
  + h2("Asia: Singapore Sets Dates, Hong Kong Turns to Agents")
  + p("MAS has gone furthest in Asia. Its Guidelines on AI Risk Management, issued on 7 October 2026 after a consultation in November 2025, apply to all financial institutions and all forms of AI. Institutions should meet the expectations in Sections 3 and 4 from 7 October 2027, and those in Sections 5 and 6 by 7 October 2028. MAS expects an inventory of AI use, an assessment of each use case's risk materiality and controls in proportion to the risk. It does not require a dedicated AI committee, and it is clear that firms stay accountable for AI supplied by third parties.")
- + p("The HKMA's ART framework, announced on 15 October and standing for accountability, resilience and trust, takes a different route. It pairs new supervisory guidance on responsible AI adoption with further testing of agentic AI in its sandbox, where more than 60% of second-cohort use cases explored agentic AI. A discussion paper is due on a proposed supervisory framework for agentic AI governance, covering intent-anchored accountability, a registry of material AI agents and intervention mechanisms. No date has been given.")
+ + p("The HKMA's ART framework, announced on 15 October and standing for accountability, resilience and trust, takes a different route. It pairs new supervisory guidance on responsible AI adoption with further testing of agentic AI in its sandbox, where more than 60% of second-cohort use cases explored agentic AI. It followed on 2 November with a Discussion Paper on Agentic A.I. Governance in the Banking Sector, covering intent-anchored accountability, a registry of material AI agents and intervention mechanisms, with responses due before 1 February 2027. We look at it in detail in our <a href=\"hkma-agentic-ai-governance-discussion-paper-material-ai-agent-registry.html\">trend report on the HKMA's agentic AI paper</a>.")
  + regions("Where each regime stands",
            ("🌐", "FSB", "12 practices", "Final; non-binding reference for boards"),
            ("🇸🇬", "Singapore", "7 Oct 2027", "MAS guidelines take effect; agentic AI consultation in 2027"),
-           ("🇭🇰", "Hong Kong", "Paper pending", "HKMA discussion paper on agentic AI governance"),
+           ("🇭🇰", "Hong Kong", "1 Feb 2027", "Responses due on HKMA agentic AI discussion paper"),
            ("🇪🇺", "EU", "2 Dec 2027", "Annex III high-risk obligations apply"),
            ("🇺🇸", "US", "15 Jan 2027", "FDIC comment deadline on IT exams"),
-           cap="Sources: FSB (15 Oct 2026); MAS (7 Oct 2026); HKMA (15 Oct 2026); Regulation (EU) 2026/1744; Consumer Finance Monitor (18 Dec 2026).")
+           cap="Sources: FSB (15 Oct 2026); MAS (7 Oct 2026); HKMA (15 Oct and 2 Nov 2026); Regulation (EU) 2026/1744; Consumer Finance Monitor (18 Dec 2026).")
  + h2("Europe: More Time, Same Destination")
  + p("The EU did not soften the AI Act's high-risk regime; it moved the dates. Regulation (EU) 2026/1744, adopted on 8 July 2026, says the high-risk obligations apply from 2 December 2027 for systems classified as high-risk under Article 6(2) and Annex III, and from 2 August 2028 for those under Article 6(1) and Annex I. Annex III is where most bank uses sit, including the assessment of individuals' creditworthiness. The amendment also reshapes the AI literacy duty and simplifies registration of some systems.")
  + define("Annex III high-risk system", "An AI system used in one of the areas listed in Annex III of the EU AI Act, such as credit decisions about individuals, which must meet requirements on risk management, data, documentation, human oversight and accuracy before use.")
@@ -1459,7 +1461,7 @@ LONG["ai-rules-for-banks-2027-tracker-fsb-mas-hkma-eu-fdic"] = {"updated": "2026
         ("When do the MAS AI risk management guidelines take effect?", "On 7 October 2027. Financial institutions should meet the expectations in Sections 3 and 4 from that date, and those in Sections 5 and 6 by 7 October 2028."),
         ("Has the EU delayed the AI Act for banks?", "The Digital Omnibus on AI moved the application date of high-risk obligations. For Annex III systems, which include credit decisions about individuals, they now apply from 2 December 2027."))
  + end("The Bottom Line", "AI regulation for banks is converging on the same few controls, even as dates and legal forms differ. Banks that treat 2027 as one programme, built around a good inventory and a clear view of each system's autonomy, will meet each deadline as it arrives.")
- + sources(S_FSB_AI, S_MAS_AI, S_HKMA_ART, S_EU_1744, S_FDIC_RFI, S_CFM_RFI, S_OCC_SI, S_BIS_MACKLEM)}
+ + sources(S_FSB_AI, S_MAS_AI, S_HKMA_ART, S_HKMA_DPA, S_EU_1744, S_FDIC_RFI, S_CFM_RFI, S_OCC_SI, S_BIS_MACKLEM)}
 
 S_BNM_RMIT_NEWS = ("Bank Negara Malaysia: Revised Policy Document on Risk Management in Technology (RMiT)", "https://www.bnm.gov.my/news/revised-policy-document-on-risk-management-in-technology-rmit/")
 S_BNM_RMIT_PD = ("Bank Negara Malaysia: Risk Management in Technology (RMiT) policy document, BNM/RH/PD 028-98", "https://www.bnm.gov.my/documents/20124/938039/pd-rmit-sep26.pdf")
@@ -2354,7 +2356,6 @@ LONG["eu-frtb-market-risk-rules-apply-1-january-2027-multiplier"] = {"updated": 
  + end("The Bottom Line", "FRTB has finally arrived in the EU, but in a form designed to keep capital broadly unchanged while the UK and US catch up. For banks, the real work of the next three years is operational: running both frameworks, fixing internal models and being ready for the day the relief ends.")
  + sources(S_EC_MR_NEWS, S_EC_MR_QA, S_RT_OJ, S_RT_2025, S_BUBA_MR)}
 
-S_HKMA_DPA = ("HKMA: Discussion Paper on Agentic A.I. Governance in the Banking Sector (November 2026)", "https://www.hkma.gov.hk/media/eng/doc/key-information/press-release/2026/20261102e3a1.pdf")
 S_HKMA_SAGE = ("HKMA: HKMA launches Project SAGE and establishes Expert Group for agentic finance (2 November 2026)", "https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/11/20261102-4/")
 S_HKMA_FTW = ("HKMA: Hong Kong FinTech Week 2026 (2 November 2026)", "https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/11/20261102-3/")
 S_CSA_HKMA = ("Cloud Security Alliance: Registering the Agent Fleet, HKMA's proposed material AI agent registry (28 November 2026)", "https://labs.cloudsecurityalliance.org/research/csa-research-note-hkma-material-ai-agent-registry-20261128-c/")
