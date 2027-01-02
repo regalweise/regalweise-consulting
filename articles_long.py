@@ -2353,3 +2353,177 @@ LONG["eu-frtb-market-risk-rules-apply-1-january-2027-multiplier"] = {"updated": 
         ("How long does the EU's market risk relief last?", "Three years. The Commission says banks will apply the amended rules from January 2027 until the end of 2029."))
  + end("The Bottom Line", "FRTB has finally arrived in the EU, but in a form designed to keep capital broadly unchanged while the UK and US catch up. For banks, the real work of the next three years is operational: running both frameworks, fixing internal models and being ready for the day the relief ends.")
  + sources(S_EC_MR_NEWS, S_EC_MR_QA, S_RT_OJ, S_RT_2025, S_BUBA_MR)}
+
+S_HKMA_DPA = ("HKMA: Discussion Paper on Agentic A.I. Governance in the Banking Sector (November 2026)", "https://www.hkma.gov.hk/media/eng/doc/key-information/press-release/2026/20261102e3a1.pdf")
+S_HKMA_SAGE = ("HKMA: HKMA launches Project SAGE and establishes Expert Group for agentic finance (2 November 2026)", "https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/11/20261102-4/")
+S_HKMA_FTW = ("HKMA: Hong Kong FinTech Week 2026 (2 November 2026)", "https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/11/20261102-3/")
+S_CSA_HKMA = ("Cloud Security Alliance: Registering the Agent Fleet, HKMA's proposed material AI agent registry (28 November 2026)", "https://labs.cloudsecurityalliance.org/research/csa-research-note-hkma-material-ai-agent-registry-20261128-c/")
+
+LONG["hkma-agentic-ai-governance-discussion-paper-material-ai-agent-registry"] = {"updated": "2027-01", "style": "trend", "body": lead(
+ "Hong Kong's banks have one month left to tell their regulator how AI agents should be governed. The Hong Kong Monetary Authority (HKMA) published its Discussion Paper on Agentic A.I. Governance in the Banking Sector on 2 November 2026, and wants the first round of responses before 1 February 2027. "
+ "The paper sets no binding rules. But it is one of the most detailed views any banking supervisor has yet given of how agents should be controlled, and it proposes something no major regulator has done so far: a central registry of material AI agents. This trend report sets out the three shifts in the paper and what they mean for banks in Hong Kong and beyond.")
+ + keys("The HKMA released the discussion paper on 2 November 2026, during Hong Kong FinTech Week, alongside Project SAGE, a programme on agentic finance.",
+        "Its core idea is intent-anchored accountability: each agent should act only for an approved business intent, within a defined delegation of authority.",
+        "It proposes that banks keep records of material AI agents and submit them to a centralised registry, such as one maintained by the HKMA.",
+        "It also proposes a risk-based Know Your Agent approach for agents that act for customers or counterparties.",
+        "The paper creates no new obligations; responses are due to the HKMA's Banking Supervision Department before 1 February 2027.")
+ + stats("Hong Kong's agentic AI agenda in numbers",
+         ("60%+", "of use cases in the second GenAI Sandbox cohort explored agentic AI"),
+         ("3", "lifecycle stages the paper uses to govern an agent"),
+         ("4", "focus areas of Project SAGE"),
+         ("1 Feb", "2027: first-round responses due"),
+         cap="Sources: HKMA press release on the ART framework (15 October 2026); HKMA discussion paper and Project SAGE press release (2 November 2026).")
+ + h2("Why Hong Kong is moving now")
+ + p("The HKMA has been building towards this paper for several months. On 15 October 2026 it announced its ART framework, standing for accountability, resilience and trust, to promote responsible AI adoption, and said the paper was on its way. The same announcement noted that more than 60% of the use cases in the second cohort of its GenAI Sandbox explored agentic AI. In other words, Hong Kong banks are already testing agents in numbers that make governance a practical question, not a theoretical one.")
+ + p("The paper is careful about its status. It says it does not itself introduce binding supervisory requirements, and that it creates no new obligations and does not modify or interpret existing ones. It is a request for views, organised around ten sections that run from a definition of agentic AI, through a three-band view of risk, to proposals on accountability, lifecycle governance, controls, a registry and dealings with external agents.")
+ + quote("Agentic finance has the potential to transform how financial services are delivered and utilised.", "Eddie Yue, Chief Executive, HKMA, 2 November 2026")
+ + h2n(1, "From the model to the agent's intent")
+ + p("Most AI governance starts with the model. The HKMA starts with what the agent is for. Before an agent is deployed, the paper expects the bank to set out its approved business intent: the objective, the tasks and decisions it may take, the authority delegated to it, what is prohibited or must be escalated, its limits, who may use it and when its authority should be reviewed or withdrawn. Accountability then sits with named business, technical and control owners, and the paper says it should not be diluted by the use of external models, cloud services or other third-party components.")
+ + define("Agent intent", "The HKMA's term for the approved purpose and boundaries of an AI agent. In the paper's words, an agent should operate only in pursuit of an approved business intent, within a defined delegation of authority.")
+ + flow("How the paper governs an agent across its life",
+        ("Design and development", "Define the intent, owners and limits; test before use."),
+        ("Deployment and activation", "Switch on within the approved authority, with controls in the harness.", "key"),
+        ("Operations and retirement", "Monitor, review, change or withdraw the agent, and keep the record."),
+        cap="Source: HKMA, Discussion Paper on Agentic A.I. Governance in the Banking Sector, section 6.")
+ + h2n(2, "From prompts to the harness and the stop button")
+ + p("The second shift is about where controls live. The paper proposes a risk-integrated agent harness: the instructions, permissions, tools, velocity limits, deterministic checks and approval gates around an agent. The point is that risk appetite is turned into technical controls that the agent cannot talk its way past, rather than left to the wording of a prompt.")
+ + p("The paper also describes an effective stop mechanism, often called a kill switch, that lets a bank bring an agent to a safe state promptly when risk thresholds are breached. Alongside it sit softer forms of intervention: correcting, restricting, pausing or rolling back an agent, or switching to a fallback. Human oversight, in this reading, is only real if someone can actually step in.")
+ + h2n(3, "From internal inventory to a central registry")
+ + p("The proposal that will draw most attention is the registry. Under the proposed approach, banks would keep up-to-date internal records of material AI agents and submit relevant information on them to a centralised registry, such as one maintained by the HKMA. The suggested fields include the agent's purpose and status, its owners and users, its capabilities and the data it reaches, its dependencies, its stop mechanism and where its logs are kept, its history of changes and suspensions, and why it was judged material.")
+ + p("Materiality is tested in two steps, as the Cloud Security Alliance's analysis of the paper describes it: first, whether an agent has significant reach over positions, obligations or operations; second, whether a genuine human approval stands between each of its actions and any harm. The paper treats notification as the default and, according to the same analysis, does not intend it to become a general pre-approval process. It also lists proposed incident triggers, such as an agent acting beyond its authority or a stop mechanism failing.")
+ + matrix("Which agents are likely to be 'material' (RegalWeise's view)", ("Human approves each action", "No per-action approval"), ("Limited reach", "Reach over positions or operations"),
+          ("Watch closely", "Wide reach, but a person genuinely approves each step; irreversible actions may still count."),
+          ("Material", "Agents that move money, take on obligations or run critical operations on their own."),
+          ("Low concern", "Assistants that draft or summarise for staff who decide."),
+          ("Review case by case", "Autonomous agents with narrow reach; a critical dependency can still make them material."),
+          cap="RegalWeise's reading of the two-step test described in the HKMA paper and the Cloud Security Alliance analysis. A framing, not data.")
+ + p("Beyond the bank, the paper turns to agents that arrive from outside: customers' own assistants, counterparties' agents and vendors' tools. It proposes a risk-based Know Your Agent approach to establish an agent's identity, its principal and its delegated authority. Project SAGE, launched the same day, takes this further with four focus areas: use cases, agent identity, interoperability standards, and legal and regulatory frameworks, supported by an Agentic Finance Expert Group of banks, technology providers, professional firms and academics.")
+ + timeline("Hong Kong's path to agentic AI governance",
+            ("15 Oct 2026", "ART framework announced; discussion paper promised"),
+            ("2 Nov 2026", "Discussion paper and Project SAGE launched at FinTech Week", "now"),
+            ("1 Feb 2027", "First-round responses due to the HKMA", "next"),
+            cap="Sources: HKMA press releases of 15 October and 2 November 2026; HKMA discussion paper, section 10.")
+ + h2("What This Means for Banks")
+ + p("For banks in Hong Kong, the immediate question is whether to respond by 1 February, and with what evidence. The paper rewards banks that can show how they already define an agent's purpose, where its controls sit and how they would stop it. Those that cannot yet list their agents, including those inside vendor products, will find the registry proposal the hardest part.")
+ + p("For banks elsewhere, the paper is a useful reference point. It sits beside the questions New York's regulator is asking in its <a href=\"nydfs-agentic-ai-request-for-information-banks.html\">request for information on agentic AI</a> and the failure patterns in the <a href=\"bank-of-england-ai-consortium-report-agentic-ai-failure-mechanisms.html\">Bank of England's AI Consortium report</a>. Three supervisors, three formats, one direction: banks will be asked to prove what an agent was allowed to do, what it did and how it was stopped.")
+ + actions("What the HKMA paper points to",
+           ("Define", "Write down each agent's intent, owners and limits before it goes live."),
+           ("Engineer", "Put limits and approval gates in the harness, not only in prompts."),
+           ("Stop", "Test that every material agent can be brought to a safe state quickly."),
+           ("Record", "Keep an internal register of agents that could feed a supervisory registry."),
+           ("Respond", "Decide whether to answer the HKMA by 1 February 2027, alone or through an industry body."))
+ + faqs(("What is the HKMA discussion paper on agentic AI?", "It is the Discussion Paper on Agentic A.I. Governance in the Banking Sector, published on 2 November 2026. It sets out proposals on accountability, lifecycle governance, controls, a registry of material AI agents and Know Your Agent practices, and asks banks and others for views."),
+        ("Does the paper create new rules for Hong Kong banks?", "No. The HKMA says it does not introduce binding supervisory requirements and creates no new obligations. The responses will inform the way forward."),
+        ("When are responses due?", "The first round of responses should reach the HKMA's Banking Supervision Department before 1 February 2027."))
+ + end("The Bottom Line", "The HKMA has moved the agentic AI debate from principles to plumbing: an intent for every agent, controls in the harness, a stop button that works and a registry the supervisor can see. Banks that can already show those four things will shape the rules rather than follow them.")
+ + sources(S_HKMA_DPA, S_HKMA_SAGE, S_HKMA_FTW, S_HKMA_ART, S_CSA_HKMA)}
+
+S_AAWSAT_PG = ("Asharq Al-Awsat: Saudi Arabia overhauls banking product governance to strengthen sector stability (23 December 2026)", "https://english.aawsat.com/business/5356042-saudi-arabia-overhauls-banking-product-governance-strengthen-sector-stability")
+S_ARGAAM_PG1 = ("Argaam: SAMA updates banking product governance framework, eases launch requirements (24 December 2026)", "https://www.argaam.com/en/article/articledetail/id/1963357")
+S_ARGAAM_PG2 = ("Argaam: SAMA eases banking product launch rules, allows bonus clawbacks (24 December 2026)", "https://www.argaam.com/en/article/articledetail/id/1963446")
+
+LONG["sama-banking-products-services-governance-framework-saudi-banks"] = {"updated": "2027-01", "style": "briefing", "body": lead(
+ "Saudi Arabia's banks are about to get more freedom to launch products, and more responsibility for getting them right. The Saudi Central Bank (SAMA) has issued a Banking Products and Services Governance Framework that, according to Argaam and Asharq Al-Awsat, removes several notice periods banks in Saudi Arabia had to observe, narrows the cases that need SAMA's prior non-objection, and in return asks for tighter internal assessment, a central product register and pay that can be clawed back. "
+ "This briefing sets out what has changed, as reported in the Saudi press in late December 2026, and what it means for banks and their technology partners.")
+ + brief("At a glance",
+         "SAMA has directed all local banks in Saudi Arabia to implement a new Banking Products and Services Governance Framework, reported on 23 and 24 December 2026.",
+         "It covers the whole life of a product, from design and approval to launch, monitoring, change, suspension and withdrawal.",
+         "Argaam reports that it removes the 10-business-day pre-launch notice and the 45-business-day notice before withdrawing a product.",
+         "Prior written non-objection from SAMA is kept for three cases only, including treasury products.",
+         "Banks must complete at least seven assessments before launch, and bonuses of those responsible can be deferred, adjusted or clawed back.",
+         "The framework takes effect 60 business days after publication.")
+ + stats("The framework in four numbers",
+         ("60", "business days from publication to effect"),
+         ("3", "cases still needing SAMA's prior non-objection"),
+         ("7", "mandatory assessments before launch, at a minimum"),
+         ("10 → 0", "business days of pre-launch notice to SAMA"),
+         cap="Source: Argaam, 24 December 2026.")
+ + h2("What SAMA has changed")
+ + p("The framework replaces SAMA's earlier instructions on new banking products, which Argaam dates to November 2023. Under the old approach, banks in Saudi Arabia notified SAMA ten business days before launching products subject to notification, gave 45 business days' notice before suspending or withdrawing a product, and needed an annual independent maturity assessment to decide whether they could rely on notification at all. Banks that fell short of the maturity requirements needed SAMA's non-objection for every product.")
+ + p("Those steps have gone, as Argaam reports the framework. Prior written non-objection now applies only to three cases: products offered to retail customers for the first time, treasury products, and products covered by the implementing regulations of the Real Estate Finance Law and the Finance Lease Law. Other products move to a lighter route. The stated aim is a risk-based approach: more flexibility at launch, matched by stronger oversight inside the bank.")
+ + compare("Old rules and new framework, side by side", "Before", "New framework",
+           ("Launch notice", "10 business days' notice to SAMA", "Removed"),
+           ("Withdrawal notice", "45 business days' notice to SAMA", "Removed"),
+           ("Maturity test", "Annual independent assessment", "Removed"),
+           ("Non-objection", "All products for banks below maturity", "Three cases only"),
+           ("Before launch", "Bank's own process", "At least seven set assessments"),
+           cap="Source: Argaam, 24 December 2026, reporting on the SAMA framework.")
+ + h2("What banks must now do themselves")
+ + p("The trade is clear. According to Asharq Al-Awsat, each bank needs an approved internal framework for new products, with policies, procedures and a delegation of authority matrix, defined roles and approval mechanisms, and rules for review, monitoring and escalation. Oversight must be proportionate to each product's nature, complexity, risk and scope. Banks must identify and manage credit, market and operational risk, money laundering and terrorist financing risk, fraud risk and legal risk across the product's life.")
+ + p("Argaam adds three practical tools: a single central register of products, the option of a phased or limited launch, and quantitative early-warning thresholds that can trigger a review or a suspension. After launch, banks compare actual performance with their launch estimates and deal with material gaps. SAMA can still ask for reports at intervals it sets and, according to Asharq Al-Awsat, require remedial action, impose restrictions, or suspend or discontinue a product where it finds shortcomings.")
+ + callout("Behind the numbers", "Why the clawback matters", "The element most likely to change behaviour is remuneration. Argaam reports that bonuses of those responsible for products must be linked to compliance with governance requirements, and that banks need ways to review, defer, adjust or claw them back if a product is launched without the required assessments and approvals, or if governance rules are breached. That turns product governance from a compliance file into something executives in Saudi Arabia will feel personally.")
+ + timeline("From the 2023 instructions to the new framework",
+            ("Nov 2023", "SAMA instructions on new banking products"),
+            ("23–24 Dec 2026", "New framework reported in the Saudi press", "now"),
+            ("+60 days", "Takes effect 60 business days after publication", "next"),
+            cap="Sources: Argaam and Asharq Al-Awsat, 23 and 24 December 2026.")
+ + h2("What This Means for Banks")
+ + p("For banks in Saudi Arabia, speed to market should improve, but only for banks whose internal machinery is ready. The seven assessments, the register and the early-warning thresholds all need owners, data and systems. A bank that launches faster without them risks both a SAMA suspension and its own executives' bonuses.")
+ + p("For the wider Gulf, the direction is familiar. Across the region regulators are giving banks more room to innovate while expecting them to prove control, as Qatar's central bank has done in a very different way with its <a href=\"qatar-open-banking-regulation-qcb-platform-what-banks-need-to-know.html\">open banking platform</a>. Technology firms that help banks in Saudi Arabia manage the product lifecycle, from risk assessment to monitoring, will find the new framework sets out their customers' requirements in unusual detail.")
+ + actions("What the framework points to",
+           ("Map", "Sort the current product pipeline into the three non-objection cases and the rest."),
+           ("Build", "Set up the seven pre-launch assessments with named owners and evidence."),
+           ("Register", "Create one product register that risk, compliance and business teams all use."),
+           ("Measure", "Agree early-warning thresholds for each product before it launches."),
+           ("Align", "Link product governance to remuneration policy, including clawback terms."))
+ + faqs(("What is SAMA's Banking Products and Services Governance Framework?", "It is a framework from the Saudi Central Bank that sets minimum requirements and controls for banks across the life of their products and services, from design and approval to launch, monitoring and withdrawal. It replaces SAMA's earlier instructions on new banking products."),
+        ("Which products still need SAMA's prior non-objection?", "According to Argaam, three cases: products offered to retail customers for the first time, treasury products, and products covered by the implementing regulations of the Real Estate Finance Law and the Finance Lease Law."),
+        ("When does the framework take effect?", "Argaam reports that it takes effect 60 business days after it is published on SAMA's website."))
+ + end("The Bottom Line", "SAMA is swapping notice periods for internal discipline. Banks in Saudi Arabia gain speed, but only if their own assessments, registers and pay policies can carry the weight the regulator has moved onto them.")
+ + sources(S_ARGAAM_PG1, S_ARGAAM_PG2, S_AAWSAT_PG)}
+
+S_BNM_PF = ("Bank Negara Malaysia: Policy Document on Personal Financing (issued 30 September 2025)", "https://www.bnm.gov.my/news/policy-document-on-personal-financing/")
+S_FTN_PF = ("Fintech News Malaysia: BNM just tightened Malaysia's personal financing policy, here's what changed (7 October 2025)", "https://fintechnews.my/54404/regtech-fintech-regulation-malaysia/bnm-just-tightened-malaysias-personal-financing-policy-heres-what-changed/")
+S_RP_PF = ("RinggitPlus: Why Bank Negara set a RM100,000 limit for personal loans (11 November 2025)", "https://ringgitplus.com/en/blog/personal-finance-news/why-bank-negara-set-a-rm100000-limit-for-personal-loans.html")
+
+LONG["bnm-personal-financing-rules-1-january-2027-flat-rate-ban-malaysia"] = {"updated": "2027-01", "style": "explainer", "body": lead(
+ "Since 1 January 2027, a personal loan in Malaysia can no longer be priced on a flat rate. On the same day, anyone applying for personal financing of more than RM100,000 must first complete a short financial education module, and property-secured borrowing used for personal spending is held to a 10-year maximum tenure. "
+ "These are the parts of Bank Negara Malaysia's (BNM) Policy Document on Personal Financing that were held back until this year. This explainer sets out what changed, why BNM did it, and what it means for banks and Islamic banks in Malaysia and the technology firms that run their lending platforms.")
+ + brief("At a glance",
+         "BNM issued its Policy Document on Personal Financing on 30 September 2025; most of it applied at once, but paragraphs 10.3 to 10.13 and 10.17 to 10.18 took effect on 1 January 2027.",
+         "Personal financing priced with a flat rate or the Rule of 78 method is now prohibited; interest or profit must be calculated on a reducing balance.",
+         "Lenders must disclose the effective interest or profit rate to customers.",
+         "Applicants for personal financing above RM100,000 must attend and complete a financial education module, offered through the lender or AKPK.",
+         "Property-secured financing used for personal purposes is subject to a 10-year maximum tenure.")
+ + define("Flat rate and Rule of 78", "A flat rate charges interest on the original loan amount for the whole term, even as the balance falls, so the true cost is higher than the quoted rate. The Rule of 78 front-loads interest into the early months, which makes early settlement expensive. Both are now banned for personal financing in Malaysia.")
+ + define("Effective interest rate", "The rate that reflects the actual cost of borrowing on the reducing balance. BNM expects lenders to disclose it as the effective interest rate (EIR) or, for Islamic financing, the effective profit rate (EPR).")
+ + h2("Who the rules apply to")
+ + p("According to Fintech News Malaysia, the policy document covers licensed banks, licensed Islamic banks and prescribed development financial institutions that offer personal financing. It does not cover financing for property or vehicles, or credit cards, charge cards and revolving credit with no fixed tenure, but salary deduction schemes stay in scope. It replaces BNM's earlier personal financing policy of December 2023 and a January 2025 letter on consumer safeguards.")
+ + h2("What changed on 1 January 2027")
+ + compare("Personal financing in Malaysia, before and after", "Before 2027", "From 1 Jan 2027",
+           ("Pricing", "Flat rate and Rule of 78 allowed", "Reducing balance only"),
+           ("Disclosure", "Expected under earlier guidance", "Effective rate (EIR or EPR) reinforced"),
+           ("Large loans", "No education step", "Module required above RM100,000"),
+           ("Property top-ups", "Could run on home financing terms", "Personal use capped at 10 years"),
+           cap="Sources: BNM, Policy Document on Personal Financing; Fintech News Malaysia; RinggitPlus.")
+ + p("The pricing change is the largest. A flat rate looks lower than the equivalent reducing-balance rate, which makes offers hard to compare. From this year, all new personal financing has to be calculated on a reducing balance, and the cost has to be shown as an effective rate, so customers can compare offers on a like-for-like basis.")
+ + p("The tenure rule closes a gap. RinggitPlus explains that when a top-up or refinancing of a property loan releases cash for personal spending, that money is now treated as personal financing with a 10-year maximum, instead of being spread over the longer tenure of a home loan. Fintech News notes that such borrowing also falls under the same debt service ratio calculations as other personal loans.")
+ + h2("How the RM100,000 education step works")
+ + p("The financial education requirement is new for Malaysia. RinggitPlus describes it as a short online module of about 15 minutes with a self-assessment, available through banks or AKPK, the agency that provides credit counselling and debt management. It reports that the RM100,000 threshold was chosen to match the bankruptcy threshold under the Insolvency Act 1967: a borrower who cannot repay a loan of that size is at real risk of bankruptcy.")
+ + flow("A large personal financing application in Malaysia from 2027",
+        ("Assess", "The lender carries out its affordability assessment, as before."),
+        ("Educate", "Above RM100,000, the applicant completes the module through the lender or AKPK.", "key"),
+        ("Disclose", "The offer shows the effective rate, total repayment and method of calculation."),
+        ("Price", "Interest or profit is calculated on a reducing balance; flat rates are not allowed."),
+        cap="RegalWeise's summary of the sequence, based on BNM's policy document, Fintech News Malaysia and RinggitPlus.")
+ + timeline("How Malaysia got here",
+            ("Dec 2023", "Earlier BNM policy document on personal financing"),
+            ("Jan 2025", "BNM letter on consumer safeguards"),
+            ("30 Sep 2025", "New policy document issued; most of it applies at once"),
+            ("1 Jan 2027", "Flat-rate ban, tenure limit, disclosure and education step apply", "now"),
+            cap="Sources: BNM, Policy Document on Personal Financing; Fintech News Malaysia.")
+ + callout("Regional angle", "Hire purchase is next", "The same shift is coming to car loans. RinggitPlus reports that amendments to Malaysia's Hire Purchase Act 1967 will abolish the Rule of 78 for early settlement, require reducing-balance calculations and require effective-rate disclosure, once gazetted and after an 18-month transition. Banks in Malaysia that lend through both channels will end up running the same pricing logic across their personal and vehicle books.")
+ + h2("What This Means for Banks")
+ + p("For banks in Malaysia, 1 January was a systems date as much as a policy date. Loan origination platforms, pricing engines, offer letters and advertisements all had to move from flat-rate quotes to reducing-balance calculations and effective-rate disclosure. Early settlement calculations change too, because the Rule of 78 is gone. Islamic banks have to carry the same logic through their profit-rate structures.")
+ + p("The RM100,000 module adds a new step to the customer journey, with evidence that it was completed. Banks that route applicants to AKPK need a reliable way to confirm completion before disbursement. And because property-secured personal borrowing now counts against the 10-year limit, product and credit teams need to identify the purpose of top-ups and refinancing more precisely than before.")
+ + actions("What the new rules point to",
+           ("Reprice", "Check every personal financing product and offer is on a reducing-balance basis."),
+           ("Disclose", "Show the effective rate, total repayment and method in offers and advertising."),
+           ("Evidence", "Record completion of the financial education module before disbursing above RM100,000."),
+           ("Classify", "Tag property-secured top-ups used for personal purposes and apply the 10-year limit."),
+           ("Prepare", "Plan for the same changes in hire purchase once the amendments are gazetted."))
+ + faqs(("Are flat-rate personal loans banned in Malaysia?", "Yes, from 1 January 2027. BNM's Policy Document on Personal Financing prohibits personal financing where interest or profit is computed using a flat rate or the Rule of 78 method."),
+        ("Who has to complete BNM's financial education module?", "Consumers applying for personal financing of more than RM100,000 must attend and complete a financial education module. It is offered through lenders or AKPK and takes about 15 minutes, according to RinggitPlus."),
+        ("Do the rules apply to car loans and credit cards?", "No. According to Fintech News Malaysia, the policy document excludes financing for property and vehicles, and credit cards, charge cards and revolving credit. Car loans are covered by separate hire purchase reforms."))
+ + end("The Bottom Line", "Malaysia has made the true cost of a personal loan visible and put a pause before the largest ones. For banks and Islamic banks in Malaysia, the work now is to prove in every offer, calculation and file that the new rules are being followed.")
+ + sources(S_BNM_PF, S_FTN_PF, S_RP_PF)}

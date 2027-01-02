@@ -2,6 +2,36 @@
 # Each: slug, cat, emoji, date (YYYY-MM), title, lead, sections[(h2, para, [bullets])], end=(heading, text)
 
 NEW = [
+dict(slug="hkma-agentic-ai-governance-discussion-paper-material-ai-agent-registry", cat="Agentic AI", emoji="🇭🇰", date="2027-01",
+ title="HKMA's Agentic AI Discussion Paper: A Registry of Material AI Agents and One Month to Respond",
+ lead="The Hong Kong Monetary Authority proposes intent-anchored accountability, controls in the agent harness, a kill switch and a central registry of material AI agents. Responses are due before 1 February 2027.",
+ sections=[
+ ("What the HKMA Proposed", "Published on 2 November 2026 with Project SAGE.", [
+  "Each agent tied to an approved business intent",
+  "Controls in the agent harness and a tested stop mechanism",
+  "A centralised registry of material AI agents",
+  "Know Your Agent for external agents"])],
+ end=("The Bottom Line", "Banks will be asked to prove what an agent may do, what it did and how it was stopped.")),
+dict(slug="sama-banking-products-services-governance-framework-saudi-banks", cat="Compliance", emoji="🇸🇦", date="2027-01",
+ title="Saudi Arabia's New Product Governance Framework: SAMA Trades Notice Periods for Internal Control",
+ lead="SAMA's Banking Products and Services Governance Framework removes launch and withdrawal notice periods for banks in Saudi Arabia, keeps prior non-objection for three cases and adds seven assessments, a product register and bonus clawbacks.",
+ sections=[
+ ("What SAMA Changed", "Reported in the Saudi press on 23 and 24 December 2026.", [
+  "10-day launch and 45-day withdrawal notices removed",
+  "Prior non-objection for three cases only",
+  "At least seven assessments before launch",
+  "Bonuses can be deferred, adjusted or clawed back"])],
+ end=("The Bottom Line", "Banks in Saudi Arabia gain speed if their own controls can carry the load.")),
+dict(slug="bnm-personal-financing-rules-1-january-2027-flat-rate-ban-malaysia", cat="Risk Management", emoji="🇲🇾", date="2027-01",
+ title="Malaysia's Personal Financing Rules from 1 January 2027: Flat Rates Banned and a Pause Above RM100,000",
+ lead="From 1 January 2027, Bank Negara Malaysia bans flat-rate and Rule of 78 pricing for personal financing, reinforces effective-rate disclosure, caps property-secured personal borrowing at 10 years and requires a financial education module above RM100,000.",
+ sections=[
+ ("What Changed in Malaysia", "Parts of BNM's Policy Document on Personal Financing took effect on 1 January 2027.", [
+  "Reducing-balance pricing only",
+  "Effective interest or profit rate disclosed",
+  "Financial education module above RM100,000",
+  "10-year limit on property-secured personal borrowing"])],
+ end=("The Bottom Line", "Malaysian lenders must now prove the true cost of every personal loan.")),
 dict(slug="nydfs-agentic-ai-request-for-information-banks", cat="Agentic AI", emoji="🗽", date="2027-01",
  title="NYDFS Asks 26 Questions on Agentic AI: What New York's Request Means for Banks",
  lead="New York's financial regulator has issued a request for information on consumer-facing AI agents, with 26 questions on authorisation, evidence, data and control. Responses are due by 16 February 2027.",

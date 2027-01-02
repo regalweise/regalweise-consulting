@@ -107,6 +107,30 @@ LEADER_VIEW = {
              ("Chief AI Officer", "AI governance in banks is moving from policy documents to evidence supervisors can test.")],
 }
 LEADER_VIEW_POST = {
+ "hkma-agentic-ai-governance-discussion-paper-material-ai-agent-registry": [
+  ("CEO", "The HKMA's proposed registry of material AI agents would give a supervisor direct sight of a bank's agent estate, making agent strategy a matter of regulatory standing."),
+  ("CTO", "Placing controls in the agent harness rather than in prompts makes agent architecture, not model choice, the centre of Hong Kong's governance approach."),
+  ("CDO", "The registry fields on data reached, dependencies and log locations turn agent data lineage into information a regulator may ask to see."),
+  ("CISO", "Know Your Agent for inbound agents and a tested stop mechanism bring agent identity and containment firmly into the security remit."),
+  ("Chief AI Officer", "Intent-anchored accountability makes the written purpose and limits of each agent the reference point against which its behaviour will be judged."),
+  ("Head of Product", "Agent-enabled products in Hong Kong will be shaped by how clearly their intent, limits and stop points can be defined before launch."),
+  ("BFSI Practice Head", "With vendor-provided agents in scope and accountability not diluted by third parties, suppliers' agent capabilities come under the same scrutiny as the bank's own.")],
+ "sama-banking-products-services-governance-framework-saudi-banks": [
+  ("CEO", "SAMA's framework moves the burden of product discipline from the regulator's desk to the bank's own governance, with executive pay now tied to it."),
+  ("CTO", "A single product register, phased launches and early-warning thresholds make product governance in Saudi Arabia a systems capability as much as a policy."),
+  ("CDO", "Comparing actual product performance with launch estimates requires product data that is consistent from approval through to monitoring."),
+  ("CISO", "Faster product launches without a regulatory notice period place more weight on security and fraud assessment inside the bank's own process."),
+  ("Chief AI Officer", "AI-driven products in Saudi Arabia will pass through the same seven pre-launch assessments, making model risk part of standard product governance."),
+  ("Head of Product", "Removing the 10-day launch notice shortens time to market for most products, but only as fast as the internal assessments allow."),
+  ("BFSI Practice Head", "The framework sets out in detail the lifecycle controls Saudi banks now need, defining the scope of what product governance technology must support.")],
+ "bnm-personal-financing-rules-1-january-2027-flat-rate-ban-malaysia": [
+  ("CEO", "Malaysia's ban on flat-rate pricing makes the true cost of personal loans visible, changing how lenders compete on price."),
+  ("CTO", "Reducing-balance pricing, new early settlement logic and effective-rate disclosure touch every layer of the loan origination and servicing stack."),
+  ("CDO", "Tagging the purpose of property-secured top-ups and recording completion of the education module create new data points lenders must hold."),
+  ("CISO", "Links between lenders and AKPK to confirm module completion add a new external integration to protect in the lending journey."),
+  ("Chief AI Officer", "Credit decisioning models in Malaysia must now work with new tenure limits and a mandatory education step for the largest personal loans."),
+  ("Head of Product", "Personal financing products in Malaysia now compete on an effective rate, removing the headline advantage that flat-rate offers once carried."),
+  ("BFSI Practice Head", "With hire purchase reforms to follow, Malaysian lenders face a second round of pricing and disclosure change across their vehicle books.")],
  "nydfs-agentic-ai-request-for-information-banks": [
   ("CEO", "New York's regulator now treats AI agents that move customer money as a supervisory priority, which turns agent strategy into a question of regulatory standing as well as growth."),
   ("CTO", "NYDFS's questions on telling agent traffic apart from human traffic place channel and API architecture at the centre of AI oversight."),

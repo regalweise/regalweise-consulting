@@ -87,4 +87,10 @@ SEO = {
   "Qatar Central Bank's Open Banking Regulation routes all data sharing and payments through a QCB platform. Licences, capital, deadlines and GCC comparison."),
  "eu-frtb-market-risk-rules-apply-1-january-2027-multiplier": ("EU FRTB from 1 January 2027: Market Risk Rules Tracker",
   "FRTB applies in the EU from 1 January 2027 with three years of relief, including a multiplier that scales capital to pre-FRTB levels. What banks face."),
+ "hkma-agentic-ai-governance-discussion-paper-material-ai-agent-registry": ("HKMA Agentic AI Paper: Registry of Material AI Agents",
+  "The HKMA proposes agent intent, harness controls, a kill switch and a registry of material AI agents. What banks should know before 1 February 2027."),
+ "sama-banking-products-services-governance-framework-saudi-banks": ("SAMA Product Governance Framework: What Changes for Banks",
+  "Saudi Arabia's SAMA removes product notice periods, keeps non-objection for three cases and adds seven assessments and bonus clawbacks for banks."),
+ "bnm-personal-financing-rules-1-january-2027-flat-rate-ban-malaysia": ("Malaysia Personal Financing Rules 2027: Flat Rate Ban",
+  "From 1 January 2027 BNM bans flat-rate personal loans, reinforces EIR disclosure, caps some tenures at 10 years and adds a module above RM100,000."),
 }
